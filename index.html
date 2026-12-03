@@ -56,6 +56,7 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .cpin-pulse{position:absolute;left:50%;bottom:0;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:rgba(206,17,38,.45)}
 @media(prefers-reduced-motion:no-preference){.cpin{animation:cpin-drop .52s cubic-bezier(.34,1.56,.64,1) both}.cpin-pulse{animation:cpin-pulse 1.8s ease-out infinite}@keyframes cpin-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}@keyframes cpin-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}}
 .leaflet-tooltip.cpin-label{background:#12245e;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:600 14px/1.3 Figtree,"Noto Sans SC",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);width:max-content;max-width:min(260px,70vw);white-space:normal;text-align:center}.leaflet-tooltip.cpin-label::before{border-top-color:#12245e}
+.pin.sel i{width:34px;height:34px;border-width:4px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .port b{display:block;width:12px;height:12px;margin:2px;background:#14201d;border:2px solid #fff;transform:rotate(45deg)}
 .alab{font:700 13px Figtree,sans-serif;color:#14201d;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .leaflet-popup-content{font:14px/1.45 Figtree,"Noto Sans SC",sans-serif;color:#14201d}.leaflet-container a.leaflet-popup-close-button{width:30px;height:30px}
@@ -310,7 +311,10 @@ function drawDist(fill){if(!GEO||!lmap)return;if(distLayer)distLayer.remove();
  distLayer=LF.geoJSON(GEO,{interactive:false,style:{color:'#0b2a6f',weight:fill?1.5:1.2,opacity:.7,fillColor:'#f6f3ea',fillOpacity:fill?1:0,dashArray:fill?null:'4 4'}}).addTo(lmap);if(fill)distLayer.bringToBack();
  if(fill)DIST.forEach(d=>LF.marker([d.la,d.lo],{interactive:false,icon:LF.divIcon({className:'alab',html:d.n,iconSize:[120,18]})}).addTo(lmap))}
 function fallback(){if(fellBack)return;fellBack=true;map.classList.add('notiles');drawDist(true)}
-function pinAt(b){if(!selLayer)return;selLayer.clearLayers();
+let selM=null;
+function pinAt(b,m){if(!selLayer)return;selLayer.clearLayers();
+ if(selM&&selM!==m&&selM._ico)selM.setIcon(selM._ico);
+ if(m){m._ico=m._ico||m.options.icon;m.setIcon(LF.divIcon({className:'pin sel',html:`<i style="background:${col(b)}"></i>`,iconSize:[34,34]}));selM=m}
  LF.marker([b.la,b.lo],{icon:LF.divIcon({className:'cpin-wrap',html:CPIN,iconSize:[40,52],iconAnchor:[20,50],tooltipAnchor:[0,-50]}),zIndexOffset:1000,keyboard:false,title:b.name})
   .bindTooltip(esc(b.name),{permanent:true,direction:'top',className:'cpin-label'}).addTo(selLayer);
  lmap.panInside([b.la,b.lo],{paddingTopLeft:[140,170],paddingBottomRight:[130,20]})}
@@ -343,8 +347,8 @@ function drawMap(fit){
  const z=fZone.value,s=fSch.value;
  const vis=B.filter(b=>(z===""||b.d===DIST[z].n)&&(s===""||b.s.includes(SCH[s].k)));
  const G=gaps();
- if(lmap){cl.clearLayers();gapLayer.clearLayers();selLayer.clearLayers();
-  cl.addLayers(vis.map(b=>LF.marker([b.la,b.lo],{title:b.name,icon:LF.divIcon({className:'pin',html:`<i style="background:${col(b)}"></i>`,iconSize:[20,20]})}).on('click',()=>{pinAt(b);showInfo(b)})));
+ if(lmap){cl.clearLayers();gapLayer.clearLayers();selLayer.clearLayers();selM=null;
+  cl.addLayers(vis.map(b=>LF.marker([b.la,b.lo],{title:b.name,icon:LF.divIcon({className:'pin',html:`<i style="background:${col(b)}"></i>`,iconSize:[20,20]})}).on('click',e=>{pinAt(b,e.target);showInfo(b)})));
   if(showGap)G.forEach(g=>LF.circle([g.a.la,g.a.lo],{radius:9000,color:'#d7262b',weight:2.5,dashArray:'7 6',fillColor:'#d7262b',fillOpacity:.12,className:'pulse'}).bindTooltip(g.a.n+' · '+(L==='en'?'gap':L==='zh'?'缺口':'jurang')).addTo(gapLayer));
   if(fit===true&&vis.length&&map.offsetWidth)lmap.fitBounds(LF.latLngBounds(vis.map(b=>[b.la,b.lo])).pad(.12),{maxZoom:14})}
  const used=SCH.filter(x=>B.some(b=>b.s.includes(x.k)));
