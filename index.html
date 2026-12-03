@@ -96,6 +96,7 @@ nav{box-shadow:0 2px 10px rgba(0,0,0,.06)}nav .wrap{max-width:1300px}.rolebtn{fl
 @media(max-width:700px){nav .lang{order:-1;margin-inline-start:0;margin-inline-end:6px}.homebtn{order:-2}.ctl{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+.gstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.gstat div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px}.gstat b{display:block;font-size:22px;line-height:1.1}.gstat span{font-size:12px;color:var(--mute);display:block}.btnl{display:inline-block;padding:6px 12px;border-radius:18px;background:var(--g);color:#fff!important;text-decoration:none;font-weight:600;font-size:14px}
 .tbox{background:light-dark(#e9f1f6,#13203f);height:clamp(360px,58vh,560px)}.tpanel{max-height:clamp(360px,58vh,560px);overflow:auto}
 .tlab{text-align:center;pointer-events:none;font:700 12px Figtree,sans-serif;color:#14201d;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .tlab b{display:block;margin:0 auto 2px;width:30px;height:30px;line-height:30px;border-radius:50%;background:#d0102e;color:#fff;font-size:15px;text-shadow:none;box-shadow:0 2px 6px #0004}
@@ -292,7 +293,7 @@ const ROLEK=b=>{const r=[L==='en'?'Halal Executive / Supervisor':L==='zh'?'清�
 const outletNote=b=>b.ch?`<p class="s" style="margin:6px 0 0">${L==='en'?'JAKIM publishes one menu list for all premises of this group, not only this outlet.':L==='zh'?'JAKIM 为该集团所有门店公布同一份菜单，并非仅此门店。':'JAKIM menyenaraikan menu yang sama untuk semua premis kumpulan ini, bukan outlet ini sahaja.'}</p>`:'';
 
 /* ---------- Peta Halal ---------- */
-const map=document.getElementById('map');let showGap=true;const LF=window.L;
+const JOHOR=[[1.25,102.48],[2.82,104.42]];const map=document.getElementById('map');let showGap=true;const LF=window.L;
 let lmap,cl,gapLayer,distLayer,fellBack=false;
 function showInfo(b){const pr=PROD&&PROD[b.id]?PROD[b.id].slice(0,8):[];
  document.getElementById('info').innerHTML=`<h3>${esc(b.name)}</h3><div class="tags">${b.s.map(k=>`<span class="tag">${sn(k)}</span>`).join('')}<span class="tag">${esc(b.a)}</span>${b.d&&b.d!==b.a?`<span class="tag">${esc(b.d)}</span>`:''}</div>
@@ -306,7 +307,7 @@ function drawDist(fill){if(!GEO||!lmap)return;if(distLayer)distLayer.remove();
 function fallback(){if(fellBack)return;fellBack=true;map.classList.add('notiles');drawDist(true)}
 function initMap(){
  if(!LF){map.innerHTML='<p class="s" style="padding:20px">Peta tidak dapat dimuatkan.</p>';return}
- lmap=LF.map(map,{scrollWheelZoom:false,zoomSnap:.5}).setView([1.95,103.35],8.5);
+ lmap=LF.map(map,{scrollWheelZoom:false,zoomSnap:.5,minZoom:5,maxBounds:[[-6,92],[14,125]]}).fitBounds(JOHOR,{animate:false});
  const tl=LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Daerah: <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC BY 4.0)'}).addTo(lmap);
  let errs=0;tl.on('tileerror',()=>{if(++errs===3)fallback()});
  cl=LF.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:c=>LF.divIcon({html:'<span>'+c.getChildCount()+'</span>',className:'cb',iconSize:[42,42]})}).addTo(lmap);
@@ -314,7 +315,19 @@ function initMap(){
  DEST.forEach(d=>LF.marker([d.la,d.lo],{icon:LF.divIcon({className:'port',html:'<b></b>',iconSize:[16,16]})}).bindTooltip(d.n).addTo(lmap));
  map.addEventListener('click',()=>lmap.scrollWheelZoom.enable(),{once:true})}
 const FOOD=["MM","PM","RS","OEM"];
-function gaps(){return DIST.map(a=>{const here=B.filter(b=>b.d===a.n&&!bad(b));return{a,food:here.filter(b=>b.s.some(k=>FOOD.includes(k))).length,lg:here.filter(b=>b.s.includes("LG")).length}}).filter(g=>g.food>=5&&g.lg===0)}
+function gaps(){return DIST.map(a=>{const here=B.filter(b=>b.d===a.n&&!bad(b)),food=here.filter(b=>b.s.some(k=>FOOD.includes(k)));
+ const by={};food.forEach(b=>b.s.filter(k=>FOOD.includes(k)).forEach(k=>by[k]=(by[k]||0)+1));
+ const lgAll=B.filter(b=>b.s.includes("LG")&&!bad(b)).map(b=>({b,d:km(a,b)})).sort((x,y)=>x.d-y.d);
+ return{a,food:food.length,by,lg:here.filter(b=>b.s.includes("LG")).length,near:lgAll[0],pers:here.reduce((t,b)=>t+b.o,0)}}).filter(g=>g.food>=5&&g.lg===0)}
+function gapCard(g){const T3=(m,e,z)=>L==='en'?e:L==='zh'?z:m;const cold=g.by.RS||g.by.MM;
+ const opp=cold?T3('Gudang sejuk &amp; pengangkutan halal bersijil','Certified halal cold storage &amp; transport','认证清真冷库与运输'):T3('Gudang &amp; pengangkutan halal bersijil','Certified halal warehousing &amp; transport','认证清真仓储与运输');
+ const ai=AREAS.findIndex(x=>x.d===g.a.n);
+ return`<div class="item gap"><h4 class="bad">${g.a.n} · ${T3('Peluang logistik halal','Halal logistics opportunity','清真物流投资机会')}</h4>
+ <div class="gstat"><div><b>${g.food}</b><span>${T3('pengeluar &amp; premis makanan bersijil','certified food producers &amp; premises','家认证食品生产商与餐饮')}</span></div><div><b class="bad">0</b><span>${T3('penyedia logistik halal bersijil','certified halal logistics providers','家认证清真物流商')}</span></div>${g.near?`<div><b>${dk(g.near.d)}</b><span>${T3('ke penyedia terdekat','to nearest provider','至最近服务商')} (${esc(g.near.b.a)})</span></div>`:''}</div>
+ <div class="tags">${Object.entries(g.by).map(([k,n])=>`<span class="tag">${n} ${sn(k)}</span>`).join('')}</div>
+ <p style="margin:8px 0 4px"><b>${T3('Peluang','Opportunity','机会')}:</b> ${opp}. ${T3('Pengeluar di sini kini bergantung pada logistik dari daerah lain.','Producers here now rely on logistics from other districts.','这里的生产商目前依赖其他县的物流。')}</p>
+ <p class="s" style="margin:0 0 8px">${T3('Skim Perkhidmatan Logistik (MPPHM 2020): SPHM sah 3 tahun. Dasar Johor 2026 mengutamakan kemudahan logistik halal Johor.','Logistics Services scheme (MPPHM 2020): SPHM valid 3 years. Johor\'s 2026 policy favours Johor halal logistics facilities.','物流服务类别（MPPHM 2020）：SPHM 有效期 3 年。柔佛 2026 年政策优先使用柔佛清真物流设施。')}</p>
+ <div class="chips" style="margin:0"><a class="btnl" href="#pelabur">${T3('Langkah pelabur','Investor steps','投资步骤')} →</a><a class="btnl" href="#logistik" data-from="${ai}">${T3('Lihat laluan logistik','See logistics routes','查看物流路线')} →</a></div></div>`}
 function drawMap(fit){
  const z=fZone.value,s=fSch.value;
  const vis=B.filter(b=>(z===""||b.d===DIST[z].n)&&(s===""||b.s.includes(SCH[s].k)));
@@ -322,13 +335,14 @@ function drawMap(fit){
  if(lmap){cl.clearLayers();gapLayer.clearLayers();
   cl.addLayers(vis.map(b=>LF.marker([b.la,b.lo],{title:b.name,icon:LF.divIcon({className:'pin',html:`<i style="background:${col(b)}"></i>`,iconSize:[20,20]})}).bindPopup(`<b>${esc(b.name)}</b><br>${schs(b)}<br>${esc(b.a)}<br>${st(b)} · ${fmt(b.exp)}`).on('click',()=>showInfo(b))));
   if(showGap)G.forEach(g=>LF.circle([g.a.la,g.a.lo],{radius:9000,color:'#d7262b',weight:2.5,dashArray:'7 6',fillColor:'#d7262b',fillOpacity:.12,className:'pulse'}).bindTooltip(g.a.n+' · '+(L==='en'?'gap':L==='zh'?'缺口':'jurang')).addTo(gapLayer));
-  if(fit===true&&vis.length)lmap.fitBounds(LF.latLngBounds(vis.map(b=>[b.la,b.lo])).pad(.12),{maxZoom:14})}
+  if(fit===true&&vis.length&&map.offsetWidth)lmap.fitBounds(LF.latLngBounds(vis.map(b=>[b.la,b.lo])).pad(.12),{maxZoom:14})}
  const used=SCH.filter(x=>B.some(b=>b.s.includes(x.k)));
  document.getElementById('legend').innerHTML=used.map(x=>`<span><i style="background:${x.c}"></i>${sn(x.k)}</span>`).join('')+`<span><i style="background:var(--ink);border-radius:0;transform:rotate(45deg)"></i>${L==='en'?'Port / border':L==='zh'?'港口 / 关卡':'Pelabuhan / sempadan'}</span><span class="s">${vis.length} ${L==='en'?'shown':L==='zh'?'个显示':'dipaparkan'}</span>`;
- document.getElementById('gaps').innerHTML=G.length?G.map(g=>`<div class="item"><h4 class="bad">${g.a.n}</h4>${g.food} ${L==='en'?'certified food producers and premises, 0 certified halal logistics providers. Investment opportunity.':L==='zh'?'家认证食品生产商与餐饮，0 家认证清真物流服务商。投资机会。':'pengeluar dan premis makanan bersijil, 0 penyedia logistik halal bersijil. Peluang pelaburan.'}</div>`).join('')+`<p class="s" style="margin:6px 0 0">${L==='en'?`Based on the ${B.length}-entry JAKIM sample.`:L==='zh'?`基于 ${B.length} 条 JAKIM 样本。`:`Berdasarkan sampel ${B.length} entiti JAKIM.`}</p>`:'<p class="s">—</p>';
+ document.getElementById('gaps').innerHTML=G.length?G.map(gapCard).join('')+`<p class="s" style="margin:6px 0 0">${L==='en'?`Based on the ${B.length}-entry JAKIM sample.`:L==='zh'?`基于 ${B.length} 条 JAKIM 样本。`:`Berdasarkan sampel ${B.length} entiti JAKIM.`}</p>`:'<p class="s">—</p>';
 }
 const fZone=document.getElementById('fZone'),fSch=document.getElementById('fSch');
-document.getElementById('gapBtn').onclick=e=>{showGap=!showGap;e.currentTarget.classList.toggle('on',showGap);e.currentTarget.setAttribute('aria-pressed',showGap);drawMap()};initMap();
+document.getElementById('gapBtn').onclick=e=>{showGap=!showGap;e.currentTarget.classList.toggle('on',showGap);e.currentTarget.setAttribute('aria-pressed',showGap);drawMap()};
+document.getElementById('gaps').addEventListener('click',e=>{const a=e.target.closest('[data-from]');if(a&&+a.dataset.from>=0){lFrom.value=a.dataset.from;drawLog()}});
 fZone.onchange=()=>drawMap(true);fSch.onchange=()=>drawMap();
 
 /* ---------- Direktori Skim + trilingual keyword search ---------- */
@@ -492,7 +506,7 @@ const ROLE={inv:{m:["pelabur","peta","logistik","bahan"],to:"pelabur"},job:{m:["
 function show(id){if(!document.getElementById(id))id='peta';document.body.classList.remove('home');
  document.querySelectorAll('main .mod').forEach(x=>x.classList.toggle('on',x.id===id));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
- if(id==='peta'&&lmap)setTimeout(()=>lmap.invalidateSize(),30);if(id==='bakat'&&tmap)setTimeout(()=>{tmap.invalidateSize();if(tLayer){tmap.fitBounds(tLayer.getBounds(),{padding:[8,8]});tmap._fit=1}},30);window.scrollTo(0,0)}
+ if(id==='peta'){if(!lmap){initMap();if(GEO)drawDist(fellBack);drawMap(fZone.value!==''||fSch.value!=='')}else setTimeout(()=>lmap.invalidateSize(),30)}if(id==='bakat'&&tmap)setTimeout(()=>{tmap.invalidateSize();if(tLayer){tmap.fitBounds(tLayer.getBounds(),{padding:[8,8]});tmap._fit=1}},30);window.scrollTo(0,0)}
 function enter(r,to){const R=ROLE[r];
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('hl',!!R&&R.m.includes(a.getAttribute('href').slice(1))));
  if(R&&R.sch!==undefined)fSch.value=R.sch;
