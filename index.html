@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halal GeoTracker JS-SEZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, welcoming civic guide for investors, business owners and travellers; plain words, three languages.
+   IDEA: a transit-style map of Johor Bahru where every halal business, worker and warehouse is a stop on one line.
+   PICTURE: a drawn map of the Johor Bahru coast and the Straits, live points coloured by halal scheme, gap halos.
+   COLOUR and TYPE: deep halal green field, white, Johor red accent, amber for warnings; Figtree 800 + Figtree, Noto Sans SC for 中文.
+   LAYOUT: sticky module bar, map first under a short title, then one band per module, footer with team and data notes. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1513);--ink:light-dark(#14201d,#e8f0ee);--mute:light-dark(#566661,#9fb2ad);--line:light-dark(#dbe4e1,#24332f);--card:light-dark(#f4f8f7,#13201d);--g:#0a6b52;--g2:light-dark(#0a6b52,#38b48f);--r:#d7262b;--a:#e8a200;--sea:light-dark(#d7ecf1,#0f2a33);--land:light-dark(#f6f3ea,#18231f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html[lang=zh]{--zh:1}html[lang=zh] body{font-family:"Noto Sans SC",Figtree,sans-serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:70ch}.lead{font-size:17px;color:var(--mute)}small,.s{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.top{background:var(--g);color:#fff}.top a{color:#fff}
+.demo{background:var(--a);color:#1d1600;font-size:14px;padding:8px max(5vw,16px);text-align:center;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:6px max(2vw,8px);overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:22px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+.lang{margin-inline-start:auto;display:flex;gap:4px;flex:none}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--g2);background:transparent;cursor:pointer;font-weight:600}
+button.on,button.pri{background:var(--g);border-color:var(--g);color:#fff}
+select,input,textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.stat b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}.stat span{font-size:13px;opacity:.85}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.list{display:grid;gap:10px}.item{background:var(--card);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.item h4{margin:0 0 2px;font-size:16px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:12px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.ok{color:var(--g2);font-weight:700}.warn{color:#b07a00;font-weight:700}.bad{color:var(--r);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sea);min-height:clamp(300px,52vw,560px)}
+.pt{cursor:pointer;stroke:#fff;stroke-width:1.5}.pt:hover{stroke:var(--ink);stroke-width:2.5}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--g2)}
+.steps{display:grid;gap:12px;counter-reset:s}.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.step:before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:4px}
+.msg{padding:10px 12px;border-radius:12px;max-width:90%}.me{align-self:flex-end;background:var(--g);color:#fff}.bot{background:var(--bg);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{min-height:36px;padding:4px 12px;font-size:14px;font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute)}
+td.n{text-align:end;white-space:nowrap}
+.alt{background:var(--card)}
+footer{background:var(--g);color:#e6f3ef}footer a{color:#fff}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.lang{order:-1;margin-inline-start:0;margin-inline-end:6px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="demo" data-i="demo">Prototaip pertandingan. Semua syarikat, kekosongan dan calon di peta ini ialah DATA CONTOH, bukan syarikat bersijil halal sebenar.</div>
+<header class="top band">
+ <div class="wrap hero">
+  <div>
+   <p style="margin:0 0 8px;font-weight:600;opacity:.9" data-i="kicker">Johor Innovation Challenge 2026 · Problem Statement 3: Talent for JS-SEZ Industries</p>
+   <h1 data-i="title">Halal GeoTracker JS-SEZ: Menghubungkan Bakat, Bekalan & Logistik Halal Johor</h1>
+   <p class="lead" style="color:#d9efe8" data-i="sub">Satu peta untuk mencari pembekal halal, pekerja halal dan logistik halal di Johor Bahru, dalam Bahasa Melayu, English dan 中文.</p>
+   <div class="stats">
+    <div class="stat"><b>2,470 → 5,000</b><span data-i="st1">syarikat bersijil halal Johor, sasaran 2030 (The Star, Sep 2025; PKHNJ 2030)</span></div>
+    <div class="stat"><b>RM88.83 bil</b><span data-i="st2">pelaburan JS-SEZ diluluskan, Jan 2025 hingga Jun 2026 (The Star, Nov 2026)</span></div>
+    <div class="stat"><b>2,500–5,000</b><span data-i="st3">anggaran pekerjaan halal baharu menjelang 2030 (anggaran pasukan)</span></div>
+    <div class="stat"><b>50–100</b><span data-i="st4">syarikat dalam perintis Johor Bahru (dana benih RM10,000)</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+<nav><div class="wrap">
+ <a href="#peta" data-i="m1">Peta Halal</a><a href="#skim" data-i="m2">Direktori Skim</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a><a href="#bakat" data-i="m4">Bakat Halal</a><a href="#logistik" data-i="m5">Logistik Halal</a><a href="#pelabur" data-i="m6">Investor Gateway</a>
+ <div class="lang" role="group" aria-label="Bahasa"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+</div></nav>
+
+<main>
+<section class="band" id="peta"><div class="wrap">
+ <h2 data-i="m1h">Peta Halal: siapa ada di mana</h2>
+ <p class="lead" data-i="m1p">Tapis ikut daerah, zon flagship JS-SEZ dan skim halal. Bulatan merah menunjukkan jurang: kawasan dengan banyak pengeluar makanan tetapi tiada rantaian sejuk halal.</p>
+ <div class="ctl">
+  <div><label for="fDist" data-i="lDist">Daerah</label><select id="fDist"><option>Johor Bahru (perintis)</option><option disabled>Kulai (fasa 2)</option><option disabled>Pontian (fasa 2)</option><option disabled>Kota Tinggi (fasa 2)</option></select></div>
+  <div><label for="fZone" data-i="lZone">Zon flagship JS-SEZ</label><select id="fZone"></select></div>
+  <div><label for="fSch" data-i="lSch">Skim halal</label><select id="fSch"></select></div>
+  <div style="align-self:end"><button id="gapBtn" class="on" aria-pressed="true" data-i="gapB">Tunjuk jurang</button></div>
+ </div>
+ <div class="grid2">
+  <div><div class="mapbox fig" id="map"></div><div class="legend" id="legend"></div></div>
+  <div>
+   <div class="card" id="info"><h3 data-i="pick">Pilih satu titik</h3><p class="s" data-i="pickp">Klik mana-mana titik pada peta untuk lihat skim, status sijil dan produk.</p></div>
+   <div class="card" style="margin-top:12px"><h3 data-i="gapH">Jurang yang dikesan</h3><div id="gaps" class="list"></div><p class="s" style="margin-top:8px" data-i="gapN">Prototaip: kiraan ringkas permintaan lawan bekalan setiap kawasan. Versi penuh: pengelompokan geospatial atas data sebenar.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="skim"><div class="wrap">
+ <h2 data-i="m2h">Direktori Skim: cari vendor, pesaing dan rakan kongsi</h2>
+ <p class="lead" data-i="m2p">Susun ikut skim halal JAKIM (MPPHM 2020, Prosedur 4). Taip carian biasa dalam mana-mana bahasa, contohnya "halal gelatin supplier near Pasir Gudang" atau "明胶 供应商".</p>
+ <div class="ctl" style="grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(160px,1fr))">
+  <div><label for="q" data-i="lQ">Carian</label><input id="q" placeholder="halal gelatin supplier near Pasir Gudang"></div>
+  <div><label for="dSch" data-i="lSch">Skim halal</label><select id="dSch"></select></div>
+  <div><label for="dSort" data-i="lSort">Susun ikut</label><select id="dSort"><option value="rel" data-i="oRel">Paling berkaitan</option><option value="name" data-i="oName">Nama</option><option value="exp" data-i="oExp">Sijil tamat dahulu</option></select></div>
+ </div>
+ <div class="chips" id="schChips"></div>
+ <p class="s" id="dCount"></p>
+ <div class="scroll"><table class="stack"><thead><tr><th data-i="tN">Syarikat (contoh)</th><th data-i="tS">Skim</th><th data-i="tA">Kawasan</th><th data-i="tP">Produk / perkhidmatan</th><th data-i="tE">Sijil halal</th></tr></thead><tbody id="dir"></tbody></table></div>
+</div></section>
+
+<section class="band" id="bahan"><div class="wrap">
+ <h2 data-i="m3h">Cari Bahan Mentah: dari ramuan ke pembekal bersijil</h2>
+ <p class="lead" data-i="m3p">Taip satu ramuan, atau tampal senarai ramuan dari label produk. Sistem padankan setiap ramuan dengan pembekal halal berdekatan, bersama status dan tarikh tamat sijil.</p>
+ <div class="grid2">
+  <div class="card">
+   <label for="ing" data-i="lIng">Ramuan atau senarai pada label</label>
+   <textarea id="ing" rows="3">Gelatin, tepung gandum, sos cili, pembungkusan</textarea>
+   <div class="chips"><button data-ex="Gelatin (E441), gula, perisa vanila">Label gula-gula</button><button data-ex="面粉, 鸡肉, 酱油">中文 label</button><button data-ex="Chicken, spices, cold storage">EN label</button></div>
+   <div class="ctl"><div><label for="near" data-i="lNear">Dekat dengan</label><select id="near"></select></div><div style="align-self:end"><button class="pri" id="ingGo" data-i="go">Cari pembekal</button></div></div>
+   <p class="s" data-i="m3n">Prototaip: padanan kata kunci tiga bahasa. Versi penuh: model bahasa membaca gambar label dan memadankan ramuan dengan rekod MYeHALAL.</p>
+  </div>
+  <div id="ingOut" class="list"></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="bakat"><div class="wrap">
+ <h2 data-i="m4h">Bakat Halal: Eksekutif, Penyelia dan Juruaudit Halal Dalaman</h2>
+ <p class="lead" data-i="m4p">Majikan iklankan jawatan halal; pencari kerja bina profil dengan latihan halal mereka. Sistem kira padanan dan cadangkan kursus yang diiktiraf JAKIM jika ada jurang kemahiran.</p>
+ <div class="stats" id="pool" style="color:var(--ink)"></div>
+ <div class="card" style="margin:16px 0;border-color:var(--g2)"><b data-i="cohortH">Kohort sebenar: Sijil Profesional Juruaudit Halal Dalaman, UTM CFiRST × JHDC, 10–16 Ogos 2026</b><p class="s" style="margin:4px 0 0" data-i="cohortP">22 peserta menamatkan latihan. Nama dan nombor kad pengenalan tidak dipaparkan; graduan boleh memilih untuk menyertai kumpulan bakat ini dengan persetujuan sendiri.</p></div>
+ <div class="grid2">
+  <div class="card">
+   <h3 data-i="profH">Profil saya</h3>
+   <div class="ctl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div><label for="pRole" data-i="lRole">Jawatan diminati</label><select id="pRole"><option>Eksekutif Halal</option><option>Penyelia Halal</option><option>Juruaudit Halal Dalaman</option></select></div>
+    <div><label for="pArea" data-i="lArea">Kawasan tinggal</label><select id="pArea"></select></div>
+    <div><label for="pExp" data-i="lExp">Pengalaman halal (tahun)</label><input id="pExp" type="number" min="0" max="40" value="1"></div>
+   </div>
+   <div id="quals" class="list" style="gap:4px"></div>
+   <button class="pri" id="matchGo" style="margin-top:12px" data-i="match">Padankan saya</button>
+  </div>
+  <div><h3 data-i="vacH">Kekosongan yang sepadan (contoh)</h3><div id="vac" class="list"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="logistik"><div class="wrap">
+ <h2 data-i="m5h">Logistik Halal: gudang, pengangkutan dan rantaian sejuk</h2>
+ <p class="lead" data-i="m5p">Pilih titik ambil, destinasi dan keperluan. Sistem cadangkan penyedia logistik halal mengikut laluan dan kapasiti.</p>
+ <div class="ctl">
+  <div><label for="lFrom" data-i="lFrom">Dari kawasan</label><select id="lFrom"></select></div>
+  <div><label for="lTo" data-i="lTo">Ke destinasi</label><select id="lTo"></select></div>
+  <div><label for="lType" data-i="lType">Perkhidmatan</label><select id="lType"><option value="">Semua</option><option>Gudang</option><option>Pengangkutan</option><option>Rantaian Sejuk</option></select></div>
+  <div><label for="lCap" data-i="lCap">Kapasiti minimum (palet)</label><input id="lCap" type="number" min="0" step="50" value="100"></div>
+ </div>
+ <div id="logOut" class="list"></div>
+ <p class="s" style="margin-top:10px" data-i="m5n">Jarak ialah anggaran garis lurus. Polisi Johor 2026: pengeluar, pengimport dan pengeksport yang memohon sijil halal Malaysia perlu menggunakan kemudahan logistik halal Johor (UTM News, 29 Jul 2026).</p>
+</div></section>
+
+<section class="band alt" id="pelabur"><div class="wrap">
+ <h2 data-i="m6h">Investor Gateway: dari sijil JAKIM ke cawangan di Johor</h2>
+ <p class="lead" data-i="m6p">Laluan langkah demi langkah untuk pelabur asing, terutamanya dari China, dalam tiga bahasa.</p>
+ <div class="grid2">
+  <div class="steps" id="steps"></div>
+  <div class="card">
+   <h3 data-i="botH">Tanya pembantu halal</h3>
+   <div class="chat" id="chat" aria-live="polite"></div>
+   <div class="chips" id="qs"></div>
+   <form id="askF" style="display:flex;gap:8px"><input id="ask" aria-label="Soalan" placeholder="Taip soalan…"><button class="pri" data-i="send">Hantar</button></form>
+   <p class="s" style="margin-top:8px" data-i="botN">Prototaip: jawapan berskrip. Versi penuh: chatbot RAG atas MPPHM 2020 dan panduan Invest Johor, setiap jawapan dengan rujukan. Sentiasa sahkan dengan JAKIM/JAINJ.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <h3>UTM CFiRST · Halal GeoTracker JS-SEZ</h3>
+ <p data-i="foot1">Pasukan: Norlila binti Amin Chng (ketua), Tyler Choke Ke Qing, Chua Kai Loon. Mentor: PM Dr Aminudin bin Hehsan, PM Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.</p>
+ <p data-i="foot2">Data contoh sahaja. Dalam perintis, setiap penyenaraian disahkan dengan nombor sijil halal JAKIM/JAINJ (MYeHALAL). Semak status sijil sebenar di laman rasmi JAKIM.</p>
+</div></footer>
+
+<script>
+{
+const T={
+en:{demo:"Competition prototype. Every company, vacancy and candidate on this map is SAMPLE DATA, not a real halal-certified business.",title:"Halal GeoTracker JS-SEZ: Connecting Johor's Halal Talent, Supply & Logistics",sub:"One map to find halal suppliers, halal workers and halal logistics in Johor Bahru, in Bahasa Melayu, English and 中文.",st1:"halal-certified companies in Johor, 2030 target (The Star, Sep 2025; PKHNJ 2030)",st2:"JS-SEZ investment approved, Jan 2025 to Jun 2026 (The Star, Nov 2026)",st3:"estimated new halal jobs by 2030 (team estimate)",st4:"companies in the Johor Bahru pilot (RM10,000 seed fund)",m1:"Halal Map",m2:"Scheme Directory",m3:"Find Raw Materials",m4:"Halal Talent",m5:"Halal Logistics",m6:"Investor Gateway",m1h:"Halal Map: who is where",m1p:"Filter by district, JS-SEZ flagship zone and halal scheme. Red rings mark gaps: areas with many food producers but no certified halal cold chain.",lDist:"District",lZone:"JS-SEZ flagship zone",lSch:"Halal scheme",gapB:"Show gaps",pick:"Pick a point",pickp:"Click any point on the map to see its scheme, certificate status and products.",gapH:"Gaps found",gapN:"Prototype: a simple demand-versus-supply count per area. Full version: geospatial clustering on real data.",m2h:"Scheme Directory: find vendors, competitors and partners",m2p:"Sort by JAKIM halal scheme (MPPHM 2020, Procedure 4). Search in any language, e.g. \"halal gelatin supplier near Pasir Gudang\" or \"明胶 供应商\".",lQ:"Search",lSort:"Sort by",oRel:"Most relevant",oName:"Name",oExp:"Certificate expiring first",tN:"Company (sample)",tS:"Scheme",tA:"Area",tP:"Products / services",tE:"Halal certificate",m3h:"Find Raw Materials: from ingredient to certified supplier",m3p:"Type one ingredient, or paste the ingredient list from a product label. Each ingredient is matched to nearby halal suppliers with certificate status and expiry.",lIng:"Ingredient or label list",lNear:"Near",go:"Find suppliers",m3n:"Prototype: trilingual keyword matching. Full version: a language model reads label photos and matches ingredients to MYeHALAL records.",m4h:"Halal Talent: Halal Executives, Supervisors and Internal Auditors",m4p:"Employers post halal roles; job seekers build a profile with their halal training. The system scores each match and suggests a JAKIM-recognised course where there is a skill gap.",cohortH:"Real cohort: Professional Certificate Internal Halal Auditor, UTM CFiRST × JHDC, 10–16 Aug 2026",cohortP:"22 participants completed the training. Names and IC numbers are not shown; graduates can opt in to this talent pool with their own consent.",profH:"My profile",lRole:"Role wanted",lArea:"Home area",lExp:"Halal experience (years)",match:"Match me",vacH:"Matching vacancies (sample)",m5h:"Halal Logistics: warehouses, transport and cold chain",m5p:"Choose pickup, destination and needs. The system recommends halal logistics providers by route and capacity.",lFrom:"From area",lTo:"To destination",lType:"Service",lCap:"Minimum capacity (pallets)",m5n:"Distances are straight-line estimates. Johor 2026 policy: producers, importers and exporters seeking Malaysian halal certification must use Johor's halal logistics facilities (UTM News, 29 Jul 2026).",m6h:"Investor Gateway: from JAKIM certificate to a Johor branch",m6p:"A step-by-step path for foreign investors, especially from China, in three languages.",botH:"Ask the halal assistant",send:"Send",botN:"Prototype: scripted answers. Full version: a RAG chatbot over MPPHM 2020 and Invest Johor guides, citing each source. Always confirm with JAKIM/JAINJ.",foot1:"Team: Norlila binti Amin Chng (lead), Tyler Choke Ke Qing, Chua Kai Loon. Mentors: Assoc Prof Dr Aminudin bin Hehsan, Assoc Prof Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.",foot2:"Sample data only. In the pilot every listing is verified by its JAKIM/JAINJ halal certificate number (MYeHALAL). Check real certificate status on JAKIM's official site."},
+zh:{demo:"比赛原型。本地图上的所有公司、职位和人选均为示例数据，并非真实的清真认证企业。",kicker:"2026 柔佛创新挑战赛 · 问题陈述 3：JS-SEZ 产业人才",title:"Halal GeoTracker JS-SEZ：连接柔佛清真人才、供应与物流",sub:"一张地图，找到新山的清真供应商、清真人才和清真物流。支持马来文、英文和中文。",st1:"柔佛清真认证公司，2030 年目标（The Star 2025年9月；PKHNJ 2030）",st2:"JS-SEZ 已批准投资，2025年1月至2026年6月（The Star 2026年11月）",st3:"预计到 2030 年新增清真岗位（团队估算）",st4:"新山试点公司数量（RM10,000 种子基金）",m1:"清真地图",m2:"认证类别目录",m3:"查找原料",m4:"清真人才",m5:"清真物流",m6:"投资者入口",m1h:"清真地图：谁在哪里",m1p:"按县、JS-SEZ 旗舰区和清真认证类别筛选。红圈表示缺口：食品生产商多但没有清真冷链的地区。",lDist:"县",lZone:"JS-SEZ 旗舰区",lSch:"清真认证类别",gapB:"显示缺口",pick:"请选择一个点",pickp:"点击地图上的任意点，查看认证类别、证书状态和产品。",gapH:"发现的缺口",gapN:"原型：按地区简单比较需求与供应。完整版：基于真实数据的地理空间聚类。",m2h:"认证类别目录：寻找供应商、竞争者和合作伙伴",m2p:"按 JAKIM 清真认证类别排序（MPPHM 2020 第4程序）。可用任何语言搜索，例如 \"明胶 供应商 巴西古当\"。",lQ:"搜索",lSort:"排序",oRel:"最相关",oName:"名称",oExp:"证书最先到期",tN:"公司（示例）",tS:"类别",tA:"地区",tP:"产品 / 服务",tE:"清真证书",m3h:"查找原料：从成分到认证供应商",m3p:"输入一种成分，或粘贴产品标签上的成分表。系统为每种成分匹配附近的清真供应商，并显示证书状态和到期日。",lIng:"成分或标签内容",lNear:"靠近",go:"查找供应商",m3n:"原型：三语关键词匹配。完整版：由语言模型读取标签照片并与 MYeHALAL 记录匹配。",m4h:"清真人才：清真主管、清真督导和内部清真审核员",m4p:"雇主发布清真职位；求职者用清真培训资历建立档案。系统计算匹配度，若有技能缺口则推荐 JAKIM 认可课程。",cohortH:"真实学员：内部清真审核员专业证书，UTM CFiRST × JHDC，2026年8月10–16日",cohortP:"22 名学员完成培训。不显示姓名和身份证号码；毕业生可自愿加入人才库。",profH:"我的档案",lRole:"意向职位",lArea:"居住地区",lExp:"清真工作经验（年）",match:"为我匹配",vacH:"匹配的职位（示例）",m5h:"清真物流：仓库、运输和冷链",m5p:"选择起点、目的地和需求，系统按路线和容量推荐清真物流服务商。",lFrom:"出发地区",lTo:"目的地",lType:"服务",lCap:"最低容量（托盘）",m5n:"距离为直线估算。柔佛 2026 年政策：申请马来西亚清真认证的生产商、进口商和出口商须使用柔佛清真物流设施（UTM News, 2026年7月29日）。",m6h:"投资者入口：从 JAKIM 清真证书到柔佛分公司",m6p:"为外国投资者（特别是中国投资者）提供的三语分步指南。",botH:"咨询清真助手",send:"发送",botN:"原型：预设回答。完整版：基于 MPPHM 2020 和 Invest Johor 指南的 RAG 聊天机器人，并注明出处。请务必向 JAKIM/JAINJ 确认。",foot1:"团队：Norlila binti Amin Chng（负责人）、Tyler Choke Ke Qing、Chua Kai Loon。导师：Aminudin bin Hehsan 副教授博士、Mohammad Naqib bin Hamdan 副教授博士、Muhamad Zulhilmi bin Zailani 博士。",foot2:"仅为示例数据。试点期间，每条记录都将以 JAKIM/JAINJ 清真证书编号（MYeHALAL）核实。真实证书状态请查阅 JAKIM 官方网站。"}};
+const BM={};document.querySelectorAll('[data-i]').forEach(e=>BM[e.dataset.i]=e.textContent);
+let L='ms';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>(L!=='ms'&&T[L==='en'?'en':'zh'][k])||BM[k]||k;
+
+/* ---------- reference data ---------- */
+const SCH=[
+ {k:"MM",n:"Produk Makanan & Minuman",en:"Food & beverage products",zh:"食品与饮料",c:"#0a6b52"},
+ {k:"PM",n:"Premis Makanan",en:"Food premises",zh:"餐饮场所",c:"#2f9e44"},
+ {k:"KO",n:"Kosmetik",en:"Cosmetics",zh:"化妆品",c:"#c2255c"},
+ {k:"FA",n:"Farmaseutikal",en:"Pharmaceuticals",zh:"药品",c:"#7048e8"},
+ {k:"BG",n:"Barang Gunaan",en:"Consumer goods",zh:"日用品",c:"#e8590c"},
+ {k:"LG",n:"Logistik",en:"Logistics",zh:"物流",c:"#1971c2"},
+ {k:"RS",n:"Rumah Sembelihan",en:"Slaughterhouse",zh:"屠宰场",c:"#a61e4d"},
+ {k:"OEM",n:"OEM",en:"Contract manufacturing",zh:"代工生产",c:"#5c7cfa"}];
+const sn=k=>{const s=SCH.find(x=>x.k===k);return L==='en'?s.en:L==='zh'?s.zh:s.n};
+const ZONES=["JB Pusat Bandar","Iskandar Puteri","Pasir Gudang","Senai–Skudai","Luar zon flagship"];
+const AREAS=[
+ {n:"JB Pusat",lo:103.762,la:1.472,z:0},{n:"Tebrau",lo:103.795,la:1.535,z:0},{n:"Iskandar Puteri",lo:103.645,la:1.43,z:1},
+ {n:"Gelang Patah",lo:103.595,la:1.455,z:1},{n:"Pasir Gudang",lo:103.9,la:1.48,z:2},{n:"Masai",lo:103.875,la:1.52,z:2},
+ {n:"Skudai",lo:103.665,la:1.535,z:3},{n:"Kempas",lo:103.72,la:1.525,z:0},{n:"Ulu Tiram",lo:103.82,la:1.6,z:4},{n:"Tampoi",lo:103.715,la:1.49,z:4}];
+const DEST=[{n:"Pelabuhan Pasir Gudang",lo:103.905,la:1.455},{n:"Pelabuhan Tanjung Pelepas",lo:103.548,la:1.365},{n:"Tambak Johor / CIQ (ke Singapura)",lo:103.765,la:1.462},{n:"Laluan Kedua (ke Singapura)",lo:103.635,la:1.37},{n:"Lapangan Terbang Senai",lo:103.67,la:1.64}];
+/* product templates: scheme, label, keywords (BM/EN/中文) */
+const TPL=[
+ ["MM","Sos & Pes Cili","sos cili sauce chili paste 酱 辣椒酱"],["MM","Rempah Ratus","rempah spices curry 香料 咖喱"],["MM","Tepung & Bakeri","tepung flour wheat gandum 面粉"],
+ ["MM","Gelatin & Kolagen","gelatin collagen e441 kolagen 明胶 胶原蛋白"],["MM","Coklat & Konfeksi","coklat chocolate gula sugar candy 巧克力 糖"],["MM","Minuman & Perisa","minuman beverage perisa flavour vanila vanilla 饮料 香精"],
+ ["MM","Makanan Sejuk Beku","frozen sejuk beku ayam chicken nugget 冷冻食品 鸡肉"],["MM","Kicap & Sos Soya","kicap soy sauce 酱油"],["MM","Mi & Pasta","mi noodle pasta 面条"],
+ ["PM","Restoran Keluarga","restoran restaurant makan 餐厅"],["PM","Katering & Kantin Kilang","katering catering kantin canteen 餐饮"],["PM","Kafe & Bakeri","kafe cafe roti bread kuih 咖啡馆 面包"],
+ ["KO","Sabun & Losyen","sabun soap losyen lotion 肥皂 护肤"],["KO","Penjagaan Kulit","skincare kulit krim cream 护肤品"],
+ ["FA","Suplemen & Kapsul","suplemen supplement kapsul capsule gelatin 保健品 胶囊 明胶"],["FA","Sirap Ubat","sirap syrup ubat medicine 药"],
+ ["BG","Pembungkusan Makanan","pembungkusan packaging bekas container plastik 包装"],["BG","Bahan Pencuci","pencuci detergent sabun cleaning 清洁剂"],
+ ["RS","Sembelihan Ayam","ayam chicken poultry sembelihan 鸡肉 屠宰"],["RS","Sembelihan Lembu","lembu beef daging meat 牛肉"],
+ ["OEM","Pembuatan Kontrak Sos","oem kontrak contract sauce sos 代工 酱"],["OEM","Pembuatan Kontrak Kosmetik","oem kontrak contract cosmetic kosmetik 代工 化妆品"],
+ ["LG","Gudang Halal","gudang warehouse storage simpanan 仓库"],["LG","Pengangkutan Halal","pengangkutan transport lori truck 运输"],["LG","Rantaian Sejuk Halal","rantaian sejuk cold chain cold storage beku frozen 冷链 冷库"]];
+const PRE=["Seri","Mutiara","Bintang","Teratai","Delima","Cahaya","Puncak","Sinar","Nusa","Permata","Anggerik","Bayu"];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
+const TODAY=new Date(2026,11,3);
+const B=[];
+/* area weights: food demand heavy in Ulu Tiram & Skudai, cold chain only in a few areas, so gaps show */
+const plan=[[0,9],[1,8],[2,7],[3,4],[4,9],[5,5],[6,8],[7,5],[8,6],[9,6]];
+plan.forEach(([ai,n])=>{for(let i=0;i<n;i++){
+ let tp=pick(TPL.filter(x=>x[0]!=="LG"));
+ B.push(mk(tp,ai))}});
+[[4,24],[4,23],[4,22],[1,24],[2,22],[2,24],[0,23],[3,23],[5,22],[1,22],[7,23]].forEach(([ai,ti])=>B.push(mk(TPL[ti],ai)));
+function mk(tp,ai){const a=AREAS[ai];const d=Math.round(rnd()*960-60);const e=new Date(TODAY);e.setDate(e.getDate()+d);
+ return{id:B.length,name:pick(PRE)+" "+tp[1]+" "+a.n.split(" ")[0]+" (Demo)",s:tp[0],p:tp[1],kw:tp[2],a:ai,lo:a.lo+(rnd()-.5)*.045,la:a.la+(rnd()-.5)*.03,exp:e,days:d,cap:tp[0]==="LG"?Math.round(50+rnd()*15)*10:0,cert:"JAKIM-DEMO-"+(1000+B.length)}}
+const fmt=d=>d.toLocaleDateString(L==='zh'?'zh-CN':L==='en'?'en-GB':'ms-MY',{day:'numeric',month:'short',year:'numeric'});
+const st=b=>b.days<0?`<span class="bad">${L==='en'?'Expired':L==='zh'?'已过期':'Tamat'}</span>`:b.days<=90?`<span class="warn">${L==='en'?'Expiring soon':L==='zh'?'即将到期':'Hampir tamat'}</span>`:`<span class="ok">${L==='en'?'Active':L==='zh'?'有效':'Aktif'}</span>`;
+const km=(a,b)=>Math.hypot((a.lo-b.lo)*111*Math.cos(1.5*Math.PI/180),(a.la-b.la)*111);
+const opts=(sel,arr,all)=>{sel.innerHTML=(all?`<option value="">${all}</option>`:'')+arr.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')};
+
+/* ---------- Peta Halal ---------- */
+const map=document.getElementById('map');let showGap=true;
+const X=lo=>(lo-103.53)*1900,Y=la=>(1.68-la)*1900;
+const P=a=>a.map(([lo,la])=>X(lo).toFixed(0)+","+Y(la).toFixed(0)).join(" ");
+const land=P([[103.53,1.36],[103.6,1.36],[103.63,1.4],[103.66,1.425],[103.7,1.452],[103.735,1.468],[103.765,1.458],[103.8,1.463],[103.85,1.472],[103.9,1.458],[103.95,1.445],[104,1.452],[104.02,1.5],[104,1.56],[104.06,1.62],[104.06,1.68],[103.53,1.68]]);
+const sg=P([[103.62,1.3],[103.64,1.34],[103.67,1.38],[103.71,1.41],[103.76,1.443],[103.8,1.447],[103.86,1.425],[103.92,1.41],[103.98,1.39],[104.06,1.37],[104.06,1.3]]);
+function gaps(){return AREAS.map((a,i)=>{const here=B.filter(b=>b.a===i);return{i,a,food:here.filter(b=>["MM","PM","RS","OEM"].includes(b.s)).length,cold:here.filter(b=>b.p.includes("Sejuk")).length}}).filter(g=>g.food>=5&&g.cold===0)}
+function drawMap(){
+ const z=fZone.value,s=fSch.value;
+ const vis=B.filter(b=>(z===""||AREAS[b.a].z==z)&&(s===""||b.s===SCH[s].k));
+ const G=gaps();
+ map.innerHTML=`<svg viewBox="0 0 1000 610" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Peta Johor Bahru">
+ <defs><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".18"/></filter></defs>
+ <polygon points="${sg}" fill="var(--land)" opacity=".55"/><text x="${X(103.82)}" y="${Y(1.37)}" font-size="20" fill="var(--mute)" text-anchor="middle">Singapura</text>
+ <polygon points="${land}" fill="var(--land)" stroke="var(--g2)" stroke-width="2" filter="url(#sh)"/>
+ <text x="${X(103.7)}" y="${Y(1.43)}" font-size="13" fill="var(--mute)" font-style="italic">Selat Johor</text>
+ ${showGap?G.map(g=>`<circle class="pulse" cx="${X(g.a.lo)}" cy="${Y(g.a.la)}" r="62" fill="var(--r)" fill-opacity=".12" stroke="var(--r)" stroke-width="2.5" stroke-dasharray="6 5"/>`).join(''):''}
+  ${DEST.map(d=>`<rect x="${X(d.lo)-7}" y="${Y(d.la)-7}" width="14" height="14" fill="var(--ink)" transform="rotate(45 ${X(d.lo)} ${Y(d.la)})"><title>${d.n}</title></rect>`).join('')}
+ ${vis.map(b=>`<circle class="pt" data-id="${b.id}" cx="${X(b.lo).toFixed(1)}" cy="${Y(b.la).toFixed(1)}" r="8" fill="${SCH.find(x=>x.k===b.s).c}"><title>${esc(b.name)}</title></circle>`).join('')}
+${AREAS.map(a=>`<text x="${X(a.lo)}" y="${Y(a.la)-36}" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle" paint-order="stroke" stroke="var(--land)" stroke-width="4">${a.n}</text>`).join('')}
+ </svg>`;
+ document.getElementById('legend').innerHTML=SCH.map(x=>`<span><i style="background:${x.c}"></i>${sn(x.k)}</span>`).join('')+`<span><i style="background:var(--ink);border-radius:0;transform:rotate(45deg)"></i>${L==='en'?'Port / border':L==='zh'?'港口 / 关卡':'Pelabuhan / sempadan'}</span><span class="s">${vis.length} ${L==='en'?'shown':L==='zh'?'个显示':'dipaparkan'}</span>`;
+ document.getElementById('gaps').innerHTML=G.length?G.map(g=>`<div class="item"><h4 class="bad">${g.a.n}</h4>${g.food} ${L==='en'?'food producers and premises, 0 halal cold chain providers. Investment opportunity.':L==='zh'?'家食品生产商与餐饮，0 家清真冷链服务商。投资机会。':'pengeluar dan premis makanan, 0 penyedia rantaian sejuk halal. Peluang pelaburan.'}</div>`).join(''):'<p class="s">—</p>';
+}
+map.addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.id;if(id===undefined)return;const b=B[id];
+ document.getElementById('info').innerHTML=`<h3>${esc(b.name)}</h3><div class="tags"><span class="tag">${sn(b.s)}</span><span class="tag">${AREAS[b.a].n}</span><span class="tag">${ZONES[AREAS[b.a].z]}</span></div><p style="margin-top:10px">${esc(b.p)}${b.cap?` · ${b.cap} palet`:''}</p><p>${st(b)} · ${fmt(b.exp)}<br><span class="s">${b.cert}</span></p>`});
+const fZone=document.getElementById('fZone'),fSch=document.getElementById('fSch');
+document.getElementById('gapBtn').onclick=e=>{showGap=!showGap;e.currentTarget.classList.toggle('on',showGap);e.currentTarget.setAttribute('aria-pressed',showGap);drawMap()};
+fZone.onchange=fSch.onchange=drawMap;
+
+/* ---------- Direktori Skim + semantic-like search ---------- */
+const SYN={gelatin:"gelatin 明胶 kolagen",supplier:"",near:"",chicken:"ayam 鸡",ayam:"chicken 鸡",鸡肉:"ayam chicken",面粉:"tepung flour",flour:"tepung 面粉",酱油:"kicap soy",packaging:"pembungkusan 包装",包装:"pembungkusan packaging",cold:"sejuk 冷链",冷链:"sejuk cold",仓库:"gudang warehouse",warehouse:"gudang 仓库",spices:"rempah 香料",香料:"rempah spices",sauce:"sos 酱",酱:"sos sauce",化妆品:"kosmetik cosmetic",cosmetic:"kosmetik 化妆品",供应商:"",巴西古当:"pasir gudang",新山:"jb pusat",明胶:"gelatin",beef:"lembu 牛肉",牛肉:"lembu beef",sugar:"gula",糖:"gula sugar",noodle:"mi 面条"};
+const STOP=['halal','supplier','suppliers','near','pembekal','dekat','berhampiran','清真','附近','di','in','the','of','dan','and'];
+function score(b,q){const words=q.toLowerCase().split(/[\s,，、]+/).filter(Boolean);if(!words.length)return 1;let sc=0;
+ const hay=(b.kw+" "+b.p+" "+sn(b.s)+" "+SCH.find(x=>x.k===b.s).en).toLowerCase(),area=AREAS[b.a].n.toLowerCase();
+ const AW=AREAS.map(a=>a.n.toLowerCase()).join(' ');words.forEach(w=>{if(STOP.includes(w))return;if(AW.includes(w)&&w.length>2){if(area.includes(w))sc+=2;return}const ex=(w+" "+(SYN[w]||"")).split(" ").filter(x=>x.length>1);if(ex.some(x=>hay.includes(x)))sc+=3;if(ex.some(x=>area.includes(x)))sc+=2});
+ const ql=q.toLowerCase();AREAS.forEach((a,i)=>{if(ql.includes(a.n.toLowerCase())&&b.a===i)sc+=2});return sc}
+const dSch=document.getElementById('dSch'),q=document.getElementById('q'),dSort=document.getElementById('dSort');
+function drawDir(){const s=dSch.value,qq=q.value.trim();
+ let r=B.map(b=>({b,sc:score(b,qq)})).filter(x=>x.sc>0&&(s===""||x.b.s===SCH[s].k));
+ r.sort(dSort.value==="name"?(a,b)=>a.b.name.localeCompare(b.b.name):dSort.value==="exp"?(a,b)=>a.b.days-b.b.days:(a,b)=>b.sc-a.sc||a.b.days-b.b.days);
+ document.getElementById('dCount').textContent=`${r.length} ${L==='en'?'results':L==='zh'?'条结果':'hasil'}${qq?` · "${qq}"`:''}`;
+ document.getElementById('dir').innerHTML=r.slice(0,40).map(({b})=>`<tr><td><b>${esc(b.name)}</b></td><td>${sn(b.s)}</td><td>${AREAS[b.a].n}</td><td>${esc(b.p)}</td><td>${st(b)}<br><small>${fmt(b.exp)}</small></td></tr>`).join('')||`<tr><td colspan="5">${L==='en'?'No match. Try another word.':L==='zh'?'没有结果，请换个关键词。':'Tiada padanan. Cuba perkataan lain.'}</td></tr>`;
+ document.getElementById('schChips').innerHTML=`<button class="${s===""?'on':''}" data-s="">${L==='en'?'All':L==='zh'?'全部':'Semua'}</button>`+SCH.map((x,i)=>`<button class="${s==i?'on':''}" data-s="${i}">${sn(x.k)} (${B.filter(b=>b.s===x.k).length})</button>`).join('')}
+document.getElementById('schChips').onclick=e=>{const v=e.target.dataset.s;if(v===undefined)return;dSch.value=v;drawDir()};
+q.oninput=dSch.onchange=dSort.onchange=drawDir;
+
+/* ---------- Cari Bahan Mentah ---------- */
+const ing=document.getElementById('ing'),near=document.getElementById('near');
+function drawIng(){const items=ing.value.split(/[,，、;\n]+/).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean).slice(0,6);const from=AREAS[near.value];
+ document.getElementById('ingOut').innerHTML=items.map(it=>{const r=B.filter(b=>b.s!=="PM").map(b=>({b,sc:score(b,it)})).filter(x=>x.sc>=3).sort((a,b)=>(a.b.days<0)-(b.b.days<0)||km(a.b,from)-km(b.b,from)).slice(0,3);
+  return`<div class="item"><h4>${esc(it)}</h4>${r.length?r.map(({b})=>`<div style="margin-top:6px">${esc(b.name)} · ${km(b,from).toFixed(1)} km<br><small>${sn(b.s)} · ${st(b)} ${L==='en'?'until':L==='zh'?'至':'hingga'} ${fmt(b.exp)}</small></div>`).join(''):`<p class="s" style="margin:4px 0 0">${L==='en'?'No certified supplier in the pilot yet: a supply gap to report.':L==='zh'?'试点内尚无认证供应商：属于供应缺口。':'Belum ada pembekal bersijil dalam perintis: jurang bekalan untuk dilaporkan.'}</p>`}</div>`}).join('')}
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{ing.value=b.dataset.ex;drawIng()});
+document.getElementById('ingGo').onclick=drawIng;near.onchange=drawIng;
+
+/* ---------- Bakat Halal ---------- */
+const Q=[{k:"mus",n:"Muslim, warganegara Malaysia",en:"Muslim Malaysian citizen",zh:"马来西亚籍穆斯林"},{k:"dip",n:"Diploma Pengurusan Halal (atau lebih tinggi)",en:"Diploma in Halal Management or higher",zh:"清真管理文凭或以上"},{k:"hec",n:"Sijil Eksekutif Halal (penyedia berdaftar HPB JAKIM)",en:"Halal Executive Certificate (JAKIM HPB provider)",zh:"清真主管证书（JAKIM HPB 认可机构）"},{k:"iha",n:"Sijil Juruaudit Halal Dalaman",en:"Internal Halal Auditor Certificate",zh:"内部清真审核员证书"},{k:"hsv",n:"Kursus Penyelia Halal / Kesedaran Halal",en:"Halal Supervisor / Halal Awareness course",zh:"清真督导 / 清真意识课程"}];
+const REQ={"Eksekutif Halal":["mus","hec","dip"],"Penyelia Halal":["mus","hsv"],"Juruaudit Halal Dalaman":["mus","iha"]};
+const COURSE={hec:"Sijil Eksekutif Halal, UTM CFiRST",iha:"Sijil Profesional Juruaudit Halal Dalaman, UTM CFiRST × JHDC",hsv:"Kursus Kesedaran Halal / Penyelia Halal, UTM CFiRST",dip:"Diploma Pengurusan Halal (atau 5 tahun pengalaman, MPPHM 2020)"};
+const ROLES=Object.keys(REQ);
+const VAC=[];for(let i=0;i<14;i++){const b=pick(B.filter(x=>x.s!=="PM"||rnd()<.3));const r=i<6?ROLES[0]:i<10?ROLES[1]:ROLES[2];VAC.push({r,b,sal:r===ROLES[0]?[3500,5500]:r===ROLES[1]?[2400,3500]:[3000,4500],minExp:r===ROLES[0]?Math.round(rnd()*3):Math.round(rnd()*2)})}
+const pRole=document.getElementById('pRole'),pArea=document.getElementById('pArea'),pExp=document.getElementById('pExp');
+const qn=x=>L==='en'?x.en:L==='zh'?x.zh:x.n;
+function drawQuals(){const was=[...document.querySelectorAll('#quals input:checked')].map(x=>x.value);const init=was.length?was:["mus","hsv"];
+ document.getElementById('quals').innerHTML=Q.map(x=>`<label style="display:flex;gap:10px;align-items:center;font-weight:400;min-height:36px"><input type="checkbox" value="${x.k}" ${init.includes(x.k)?'checked':''} style="width:22px;min-height:22px">${qn(x)}</label>`).join('')}
+function drawVac(){const has=[...document.querySelectorAll('#quals input:checked')].map(x=>x.value);const me=AREAS[pArea.value],ex=+pExp.value||0;
+ let dipOK=has.includes('dip')||ex>=5;
+ const r=VAC.map(v=>{const req=REQ[v.r];const miss=req.filter(k=>k==='dip'?!dipOK:!has.includes(k));const expOK=ex>=v.minExp;const d=km(v.b,me);
+  const sc=Math.max(0,Math.round(100*(req.length-miss.length)/req.length-(expOK?0:15)-Math.min(20,d)+(v.r===pRole.value?10:-20)));return{v,miss,sc:Math.min(100,sc),d,expOK}}).sort((a,b)=>(b.v.r===pRole.value)-(a.v.r===pRole.value)||b.sc-a.sc).slice(0,5);
+ document.getElementById('vac').innerHTML=r.map(({v,miss,sc,d,expOK})=>`<div class="item"><h4>${v.r} · ${esc(v.b.name)}</h4><small>${AREAS[v.b.a].n} · ${d.toFixed(1)} km · RM${v.sal[0].toLocaleString()}–${v.sal[1].toLocaleString()} · ${v.minExp}+ ${L==='en'?'yrs':L==='zh'?'年':'thn'}</small>
+ <div style="display:flex;gap:10px;align-items:center;margin:8px 0"><div class="bar" style="flex:1"><i style="width:${sc}%"></i></div><b style="white-space:nowrap">${sc}%</b></div>
+ ${miss.length?`<small><span class="warn">${L==='en'?'Skill gap':L==='zh'?'技能缺口':'Jurang kemahiran'}:</span> ${miss.map(k=>k==='mus'?qn(Q[0])+(L==='en'?' (legal requirement)':L==='zh'?'（法定要求）':' (syarat MPPHM)'):`${L==='en'?'take':L==='zh'?'建议修读':'ambil'} <b>${COURSE[k]}</b>`).join('; ')}</small>`:`<small class="ok">${L==='en'?'All halal requirements met':L==='zh'?'符合所有清真要求':'Semua syarat halal dipenuhi'}${expOK?'':' · '+(L==='en'?'needs more experience':L==='zh'?'需更多经验':'perlu lebih pengalaman')}</small>`}</div>`).join('')}
+function drawPool(){const c={E:31,P:46,J:22+18};document.getElementById('pool').innerHTML=[[c.E,"Eksekutif Halal"],[c.P,"Penyelia Halal"],[c.J,"Juruaudit Halal Dalaman"],[VAC.length,L==='en'?"open vacancies (sample)":L==='zh'?"空缺职位（示例）":"kekosongan dibuka (contoh)"]].map(([n,l])=>`<div class="stat card"><b>${n}</b><span>${l}</span></div>`).join('')+`<p class="s" style="grid-column:1/-1;margin:0">${L==='en'?'Talent pool figures are sample targets for the pilot, except the 22 real auditor graduates included in the auditor count.':L==='zh'?'人才库数字为试点示例目标，审核员数字中包含 22 名真实毕业生。':'Angka kumpulan bakat ialah sasaran contoh perintis, kecuali 22 graduan juruaudit sebenar yang termasuk dalam kiraan juruaudit.'}</p>`}
+document.getElementById('matchGo').onclick=drawVac;pRole.onchange=pArea.onchange=pExp.oninput=drawVac;document.getElementById('quals').onchange=drawVac;
+
+/* ---------- Logistik Halal ---------- */
+const lFrom=document.getElementById('lFrom'),lTo=document.getElementById('lTo'),lType=document.getElementById('lType'),lCap=document.getElementById('lCap');
+function drawLog(){const f=AREAS[lFrom.value],d=DEST[lTo.value],ty=lType.value,cap=+lCap.value||0;
+ const r=B.filter(b=>b.s==="LG"&&(!ty||b.p.includes(ty))&&b.cap>=cap&&b.days>=0).map(b=>({b,k:km(f,b)+km(b,d)})).sort((a,b)=>a.k-b.k).slice(0,4);
+ document.getElementById('logOut').innerHTML=r.length?r.map(({b,k},i)=>`<div class="item"><h4>${i===0?'★ ':''}${esc(b.name)}</h4><div class="tags"><span class="tag">${esc(b.p)}</span><span class="tag">${b.cap} palet</span><span class="tag">${AREAS[b.a].n}</span><span class="tag">${L==='en'?'route':L==='zh'?'路线':'laluan'} ≈ ${k.toFixed(1)} km</span></div><small>${st(b)} · ${fmt(b.exp)}</small></div>`).join(''):`<p class="s">${L==='en'?'No provider meets this capacity. Lower the capacity or report it as a gap.':L==='zh'?'没有符合该容量的服务商。请降低容量或报告缺口。':'Tiada penyedia memenuhi kapasiti ini. Kurangkan kapasiti atau laporkan sebagai jurang.'}</p>`}
+lFrom.onchange=lTo.onchange=lType.onchange=lCap.oninput=drawLog;
+
+/* ---------- Investor Gateway ---------- */
+const STEPS={ms:[["Daftar syarikat di Malaysia","Permohonan sijil halal JAKIM untuk pengeluar antarabangsa hanya dibuka kepada syarikat berdaftar di Malaysia: cawangan, anak syarikat, pengimport, pengedar atau ejen (berkuat kuasa 1 Jan 2024)."],["Pilih lokasi dalam JS-SEZ","Hubungi Invest Johor dan IMFC-J. Semak insentif JS-SEZ (contohnya cukai korporat khas 5%) dengan MIDA mengikut kes.","peta"],["Cari pembekal bahan mentah halal","Pastikan setiap ramuan datang daripada pembekal bersijil halal yang sah.","bahan"],["Lantik staf halal","Eksekutif Halal (syarikat besar dan sederhana) atau Penyelia Halal (kecil), serta Jawatankuasa Halal Dalaman dan juruaudit halal dalaman.","bakat"],["Atur logistik halal","Gudang, pengangkutan dan rantaian sejuk halal berhampiran pelabuhan.","logistik"],["Mohon sijil halal melalui MYeHALAL","Hantar permohonan, jalani audit JAKIM/JAINJ, dan kekalkan audit dalaman sekurang-kurangnya sekali setahun."]],
+en:[["Register a company in Malaysia","JAKIM's international manufacturer route is open only to companies registered in Malaysia: branch, subsidiary, importer, distributor or agent (effective 1 Jan 2024)."],["Choose a site in JS-SEZ","Talk to Invest Johor and IMFC-J. Check JS-SEZ incentives (e.g. the 5% special corporate tax) with MIDA case by case.","peta"],["Find halal raw material suppliers","Make sure every ingredient comes from a validly certified halal supplier.","bahan"],["Hire halal staff","A Halal Executive (large and medium firms) or Halal Supervisor (small), plus an Internal Halal Committee and internal halal auditor.","bakat"],["Arrange halal logistics","Halal warehouses, transport and cold chain near the ports.","logistik"],["Apply through MYeHALAL","Submit the application, pass the JAKIM/JAINJ audit, and run an internal halal audit at least once a year."]],
+zh:[["在马来西亚注册公司","JAKIM 国际制造商清真认证仅接受在马来西亚注册的公司：分公司、子公司、进口商、经销商或代理（2024年1月1日起）。"],["在 JS-SEZ 选址","联系 Invest Johor 和 IMFC-J。JS-SEZ 优惠（如 5% 特别企业税）须逐案向 MIDA 确认。","peta"],["寻找清真原料供应商","确保每种成分都来自持有效清真证书的供应商。","bahan"],["聘请清真人员","大中型企业须聘清真主管，小型企业须聘清真督导，并设立内部清真委员会和内部清真审核员。","bakat"],["安排清真物流","港口附近的清真仓库、运输和冷链。","logistik"],["通过 MYeHALAL 申请认证","提交申请，通过 JAKIM/JAINJ 审核，并每年至少进行一次内部清真审核。"]]};
+const BOT=[
+ {k:/eksekutif|executive|主管|staff|staf|人员|hire|lantik/i,ms:"Syarikat besar dan sederhana (jualan RM15 juta ke atas) perlu Eksekutif Halal di setiap cawangan dan Jawatankuasa Halal Dalaman; syarikat kecil perlu Penyelia Halal (MPPHM 2020, Prosedur 18). Lihat modul Bakat Halal.",en:"Large and medium firms (sales RM15 mil and above) need a Halal Executive at every branch and an Internal Halal Committee; small firms need a Halal Supervisor (MPPHM 2020, Procedure 18). See Halal Talent.",zh:"大中型企业（年销售额 RM1500 万及以上）每个分支须有清真主管并设立内部清真委员会；小型企业须有清真督导（MPPHM 2020 第18程序）。请看清真人才模块。"},
+ {k:/china|中国|foreign|asing|外国|register|daftar|注册/i,ms:"Syarikat China boleh mengeksport dengan sijil badan halal asing yang diiktiraf JAKIM, tetapi untuk sijil dan logo halal JAKIM Malaysia, ia perlu syarikat berdaftar di Malaysia (cawangan, anak syarikat, pengimport, pengedar atau ejen).",en:"A Chinese firm can export with a JAKIM-recognised foreign halal certificate, but to get the Malaysian JAKIM certificate and logo it needs a company registered in Malaysia (branch, subsidiary, importer, distributor or agent).",zh:"中国企业可凭 JAKIM 认可的外国清真证书出口，但要获得马来西亚 JAKIM 清真证书和标志，必须在马来西亚注册公司（分公司、子公司、进口商、经销商或代理）。"},
+ {k:/skim|scheme|类别|category/i,ms:"MPPHM 2020 ada sembilan skim domestik: produk makanan & minuman, kosmetik, farmaseutikal, premis makanan, barang gunaan, logistik, rumah sembelihan, pembuatan kontrak/OEM dan peranti perubatan.",en:"MPPHM 2020 has nine domestic schemes: food & beverage products, cosmetics, pharmaceuticals, food premises, consumer goods, logistics, slaughterhouses, contract manufacturing/OEM and medical devices.",zh:"MPPHM 2020 共有九个国内认证类别：食品饮料、化妆品、药品、餐饮场所、日用品、物流、屠宰场、代工/OEM 和医疗器械。"},
+ {k:/logist|gudang|warehouse|物流|仓库|cold|sejuk|冷链/i,ms:"Polisi Johor 2026 mewajibkan pengeluar, pengimport dan pengeksport yang memohon sijil halal Malaysia menggunakan kemudahan logistik halal Johor. Lihat modul Logistik Halal.",en:"Johor's 2026 policy requires producers, importers and exporters seeking Malaysian halal certification to use Johor's halal logistics facilities. See Halal Logistics.",zh:"柔佛 2026 年政策要求申请马来西亚清真认证的生产商、进口商和出口商使用柔佛清真物流设施。请看清真物流模块。"},
+ {k:/insentif|incentive|tax|cukai|税|优惠/i,ms:"JS-SEZ menawarkan cukai korporat khas 5% sehingga 15 tahun untuk aktiviti pembuatan dan perkhidmatan yang layak, dan 15% cukai untuk pekerja berpengetahuan yang layak. Kelayakan pemprosesan halal perlu disemak dengan MIDA.",en:"JS-SEZ offers a 5% special corporate tax for up to 15 years for qualifying manufacturing and services, and 15% tax for eligible knowledge workers. Halal processing eligibility must be checked with MIDA.",zh:"JS-SEZ 为合格的制造和服务活动提供最长 15 年的 5% 特别企业税，合格知识型员工享 15% 所得税。清真加工是否符合资格须向 MIDA 确认。"},
+ {k:/audit|审核|juruaudit/i,ms:"Setiap syarikat bersijil perlu menjalankan audit halal dalaman sekurang-kurangnya sekali setahun di setiap cawangan, oleh juruaudit yang memegang sijil Audit Halal Dalaman atau Eksekutif Halal daripada penyedia berdaftar HPB (MHMS 2020).",en:"Every certified company must run an internal halal audit at least once a year at each branch, by an auditor with an Internal Halal Auditing or Halal Executive certificate from an HPB-registered provider (MHMS 2020).",zh:"每家认证公司每个分支每年至少须进行一次内部清真审核，审核员须持有 HPB 注册机构颁发的内部清真审核或清真主管证书（MHMS 2020）。"}];
+const SUG={ms:["Bagaimana syarikat China dapat sijil JAKIM?","Berapa staf halal perlu dilantik?","Apa insentif JS-SEZ?","Logistik halal wajib?"],en:["How does a Chinese firm get JAKIM certification?","How many halal staff must I hire?","What are the JS-SEZ incentives?","Is halal logistics required?"],zh:["中国企业如何获得 JAKIM 认证？","需要聘请多少清真人员？","JS-SEZ 有哪些优惠？","清真物流是强制的吗？"]};
+const chat=document.getElementById('chat');
+function say(txt,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=txt;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function answer(qs){say(qs,'me');const hit=BOT.find(b=>b.k.test(qs));const lk=L==='ms'?'ms':L;
+ say(hit?hit[lk]:(L==='en'?"I can answer about company registration, halal staff, schemes, logistics, incentives and audits. Please confirm details with JAKIM/JAINJ or Invest Johor.":L==='zh'?"我可以回答公司注册、清真人员、认证类别、物流、优惠和审核方面的问题。具体细节请向 JAKIM/JAINJ 或 Invest Johor 确认。":"Saya boleh jawab tentang pendaftaran syarikat, staf halal, skim, logistik, insentif dan audit. Sila sahkan butiran dengan JAKIM/JAINJ atau Invest Johor."),'bot')}
+document.getElementById('askF').onsubmit=e=>{e.preventDefault();const i=document.getElementById('ask');if(i.value.trim())answer(i.value.trim());i.value=''};
+document.getElementById('qs').onclick=e=>{if(e.target.tagName==='BUTTON')answer(e.target.textContent)};
+function drawGate(){const lk=L==='ms'?'ms':L;document.getElementById('steps').innerHTML=STEPS[lk].map(([h,p,m])=>`<div class="step"><div><h3>${h}</h3><p style="margin:0">${p}${m?` <a href="#${m}">→</a>`:''}</p></div></div>`).join('');
+ document.getElementById('qs').innerHTML=SUG[lk].map(s=>`<button type="button">${s}</button>`).join('');
+ document.getElementById('ask').placeholder=L==='en'?'Type a question…':L==='zh'?'输入问题…':'Taip soalan…';
+ if(!chat.children.length)say(L==='en'?"Hello! Ask me how to set up a halal business in Johor.":L==='zh'?"您好！可以问我如何在柔佛开展清真业务。":"Selamat datang! Tanya saya cara membuka perniagaan halal di Johor.",'bot')}
+
+/* ---------- language + init ---------- */
+function setLang(l){L=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ const fz=fZone.value,fs=fSch.value,ds=dSch.value;
+ opts(fZone,ZONES,L==='en'?'All zones':L==='zh'?'所有区域':'Semua zon');opts(fSch,SCH.map(x=>sn(x.k)),L==='en'?'All schemes':L==='zh'?'所有类别':'Semua skim');opts(dSch,SCH.map(x=>sn(x.k)),L==='en'?'All schemes':L==='zh'?'所有类别':'Semua skim');
+ fZone.value=fz;fSch.value=fs;dSch.value=ds;
+ drawQuals();drawMap();drawDir();drawIng();drawPool();drawVac();drawLog();drawGate();
+ try{localStorage.setItem('hgt-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+opts(near,AREAS.map(a=>a.n));opts(pArea,AREAS.map(a=>a.n));opts(lFrom,AREAS.map(a=>a.n));opts(lTo,DEST.map(d=>d.n));
+near.value=4;lFrom.value=4;
+let saved='ms';try{saved=localStorage.getItem('hgt-lang')||'ms'}catch(e){}
+setLang(saved);
+}
+</script>
+</body>
+</html>

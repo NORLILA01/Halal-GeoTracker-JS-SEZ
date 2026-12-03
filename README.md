@@ -1,0 +1,13 @@
+# Halal GeoTracker JS-SEZ
+
+**Connecting Johor's Halal Talent, Supply & Logistics** · Johor Innovation Challenge 2026, Problem Statement 3: Talent for JS-SEZ Industries
+
+Prototaip laman web (BM / EN / 中文) dengan enam modul: Peta Halal, Direktori Skim, Cari Bahan Mentah, Bakat Halal, Logistik Halal dan Investor Gateway. Perintis: Johor Bahru, 50–100 syarikat.
+
+Live: https://norlila01.github.io/halal-geotracker-js-sez/
+
+> Semua syarikat, kekosongan dan calon dalam prototaip ini ialah **data contoh**, bukan syarikat bersijil halal sebenar.
+
+Pasukan UTM CFiRST: Norlila binti Amin Chng (ketua), Tyler Choke Ke Qing, Chua Kai Loon.
+
+Fail tunggal `index.html`, tiada pemasangan diperlukan.
