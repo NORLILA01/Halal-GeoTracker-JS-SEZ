@@ -52,6 +52,10 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#cfe3ea;height:clamp(380px,62vh,620px);z-index:0}.mapbox.notiles{background:#cfe6ee}
 .cb{background:#0b2a6f;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin i{display:block;width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.cpin-wrap{background:none;border:0}.cpin{position:relative;width:40px;height:52px}.cpin-svg{position:relative;display:block;filter:drop-shadow(0 2px 2px rgba(11,23,64,.35))}
+.cpin-pulse{position:absolute;left:50%;bottom:0;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:rgba(206,17,38,.45)}
+@media(prefers-reduced-motion:no-preference){.cpin{animation:cpin-drop .52s cubic-bezier(.34,1.56,.64,1) both}.cpin-pulse{animation:cpin-pulse 1.8s ease-out infinite}@keyframes cpin-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}@keyframes cpin-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}}
+.leaflet-tooltip.cpin-label{background:#12245e;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:600 14px/1.3 Figtree,"Noto Sans SC",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);width:max-content;max-width:min(260px,70vw);white-space:normal;text-align:center}.leaflet-tooltip.cpin-label::before{border-top-color:#12245e}
 .port b{display:block;width:12px;height:12px;margin:2px;background:#14201d;border:2px solid #fff;transform:rotate(45deg)}
 .alab{font:700 13px Figtree,sans-serif;color:#14201d;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .leaflet-popup-content{font:14px/1.45 Figtree,"Noto Sans SC",sans-serif;color:#14201d}.leaflet-container a.leaflet-popup-close-button{width:30px;height:30px}
@@ -295,7 +299,7 @@ const outletNote=b=>b.ch?`<p class="s" style="margin:6px 0 0">${L==='en'?'JAKIM 
 
 /* ---------- Peta Halal ---------- */
 const JOHOR=[[1.25,102.48],[2.82,104.42]];const map=document.getElementById('map');let showGap=true;const LF=window.L;
-let lmap,cl,gapLayer,distLayer,fellBack=false;
+let lmap,cl,gapLayer,selLayer,distLayer,fellBack=false;
 function showInfo(b){const pr=PROD&&PROD[b.id]?PROD[b.id].slice(0,8):[];
  document.getElementById('info').innerHTML=`<h3>${esc(b.name)}</h3><div class="tags">${b.s.map(k=>`<span class="tag">${sn(k)}</span>`).join('')}<span class="tag">${esc(b.a)}</span>${b.d&&b.d!==b.a?`<span class="tag">${esc(b.d)}</span>`:''}</div>
  <p style="margin-top:10px">${st(b)} · ${fmt(b.exp)}${b.ref?`<br><span class="s">${esc(b.ref)}</span>`:''}</p>
@@ -306,6 +310,11 @@ function drawDist(fill){if(!GEO||!lmap)return;if(distLayer)distLayer.remove();
  distLayer=LF.geoJSON(GEO,{interactive:false,style:{color:'#0b2a6f',weight:fill?1.5:1.2,opacity:.7,fillColor:'#f6f3ea',fillOpacity:fill?1:0,dashArray:fill?null:'4 4'}}).addTo(lmap);if(fill)distLayer.bringToBack();
  if(fill)DIST.forEach(d=>LF.marker([d.la,d.lo],{interactive:false,icon:LF.divIcon({className:'alab',html:d.n,iconSize:[120,18]})}).addTo(lmap))}
 function fallback(){if(fellBack)return;fellBack=true;map.classList.add('notiles');drawDist(true)}
+function pinAt(b){if(!selLayer)return;selLayer.clearLayers();
+ LF.marker([b.la,b.lo],{icon:LF.divIcon({className:'cpin-wrap',html:CPIN,iconSize:[40,52],iconAnchor:[20,50],tooltipAnchor:[0,-50]}),zIndexOffset:1000,keyboard:false,title:b.name})
+  .bindTooltip(esc(b.name),{permanent:true,direction:'top',className:'cpin-label'}).addTo(selLayer);
+ lmap.panInside([b.la,b.lo],{paddingTopLeft:[140,170],paddingBottomRight:[130,20]})}
+const CPIN=`<div class="cpin"><span class="cpin-pulse"></span><svg class="cpin-svg" viewBox="0 0 40 52" width="40" height="52" aria-hidden="true"><path d="M20 2C10.6 2 3 9.6 3 19c0 12.4 14.6 28.4 15.2 29.1a2.4 2.4 0 0 0 3.6 0C22.4 47.4 37 31.4 37 19 37 9.6 29.4 2 20 2Z" fill="#12245e"/><circle cx="20" cy="19" r="8.5" fill="#fff"/><circle cx="20" cy="19" r="8.5" fill="none" stroke="#ce1126" stroke-width="3"/><circle cx="20" cy="19" r="3" fill="#ce1126"/></svg></div>`;
 function initMap(){
  if(!LF){map.innerHTML='<p class="s" style="padding:20px">Peta tidak dapat dimuatkan.</p>';return}
  lmap=LF.map(map,{scrollWheelZoom:false,zoomSnap:.5,minZoom:5,maxBounds:[[-6,92],[14,125]]}).fitBounds(JOHOR,{animate:false});
@@ -313,6 +322,7 @@ function initMap(){
  let errs=0;tl.on('tileerror',()=>{if(++errs===3)fallback()});
  cl=LF.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:c=>LF.divIcon({html:'<span>'+c.getChildCount()+'</span>',className:'cb',iconSize:[42,42]})}).addTo(lmap);
  gapLayer=LF.layerGroup().addTo(lmap);
+ selLayer=LF.layerGroup().addTo(lmap);
  DEST.forEach(d=>LF.marker([d.la,d.lo],{icon:LF.divIcon({className:'port',html:'<b></b>',iconSize:[16,16]})}).bindTooltip(d.n).addTo(lmap));
  map.addEventListener('click',()=>lmap.scrollWheelZoom.enable(),{once:true})}
 const FOOD=["MM","PM","RS","OEM"];
@@ -333,8 +343,8 @@ function drawMap(fit){
  const z=fZone.value,s=fSch.value;
  const vis=B.filter(b=>(z===""||b.d===DIST[z].n)&&(s===""||b.s.includes(SCH[s].k)));
  const G=gaps();
- if(lmap){cl.clearLayers();gapLayer.clearLayers();
-  cl.addLayers(vis.map(b=>LF.marker([b.la,b.lo],{title:b.name,icon:LF.divIcon({className:'pin',html:`<i style="background:${col(b)}"></i>`,iconSize:[20,20]})}).bindPopup(`<b>${esc(b.name)}</b><br>${schs(b)}<br>${esc(b.a)}<br>${st(b)} · ${fmt(b.exp)}`).on('click',()=>showInfo(b))));
+ if(lmap){cl.clearLayers();gapLayer.clearLayers();selLayer.clearLayers();
+  cl.addLayers(vis.map(b=>LF.marker([b.la,b.lo],{title:b.name,icon:LF.divIcon({className:'pin',html:`<i style="background:${col(b)}"></i>`,iconSize:[20,20]})}).on('click',()=>{pinAt(b);showInfo(b)})));
   if(showGap)G.forEach(g=>LF.circle([g.a.la,g.a.lo],{radius:9000,color:'#d7262b',weight:2.5,dashArray:'7 6',fillColor:'#d7262b',fillOpacity:.12,className:'pulse'}).bindTooltip(g.a.n+' · '+(L==='en'?'gap':L==='zh'?'缺口':'jurang')).addTo(gapLayer));
   if(fit===true&&vis.length&&map.offsetWidth)lmap.fitBounds(LF.latLngBounds(vis.map(b=>[b.la,b.lo])).pad(.12),{maxZoom:14})}
  const used=SCH.filter(x=>B.some(b=>b.s.includes(x.k)));
