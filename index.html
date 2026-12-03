@@ -48,6 +48,7 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .tag{font-size:13px;padding:2px 9px;border-radius:12px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .ok{color:var(--g2);font-weight:700}.warn{color:#b07a00;font-weight:700}.bad{color:var(--r);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+#legend{display:block;font-size:16px;margin-top:14px}#legend h4{margin:0 0 8px;font-size:17px}#legend ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#legend li{display:flex;align-items:center;gap:10px;line-height:1.3}#legend li i{flex:none;width:16px;height:16px;margin:0;vertical-align:0}#legend .s{margin:10px 0 0;font-size:14px}
 .mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#cfe3ea;height:clamp(380px,62vh,620px);z-index:0}.mapbox.notiles{background:#cfe6ee}
 .cb{background:#0b2a6f;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin i{display:block;width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
@@ -337,7 +338,7 @@ function drawMap(fit){
   if(showGap)G.forEach(g=>LF.circle([g.a.la,g.a.lo],{radius:9000,color:'#d7262b',weight:2.5,dashArray:'7 6',fillColor:'#d7262b',fillOpacity:.12,className:'pulse'}).bindTooltip(g.a.n+' · '+(L==='en'?'gap':L==='zh'?'缺口':'jurang')).addTo(gapLayer));
   if(fit===true&&vis.length&&map.offsetWidth)lmap.fitBounds(LF.latLngBounds(vis.map(b=>[b.la,b.lo])).pad(.12),{maxZoom:14})}
  const used=SCH.filter(x=>B.some(b=>b.s.includes(x.k)));
- document.getElementById('legend').innerHTML=used.map(x=>`<span><i style="background:${x.c}"></i>${sn(x.k)}</span>`).join('')+`<span><i style="background:var(--ink);border-radius:0;transform:rotate(45deg)"></i>${L==='en'?'Port / border':L==='zh'?'港口 / 关卡':'Pelabuhan / sempadan'}</span><span class="s">${vis.length} ${L==='en'?'shown':L==='zh'?'个显示':'dipaparkan'}</span>`;
+ document.getElementById('legend').innerHTML=`<h4>${L==='en'?'Category':L==='zh'?'类别':'Kategori'}</h4><ul>`+used.map(x=>`<li><i style="background:${x.c}"></i>${sn(x.k)}</li>`).join('')+`<li><i style="background:var(--ink);border-radius:0;transform:rotate(45deg) scale(.8)"></i>${L==='en'?'Port / border':L==='zh'?'港口 / 关卡':'Pelabuhan / sempadan'}</li></ul><p class="s">${vis.length} ${L==='en'?'shown':L==='zh'?'个显示':'dipaparkan'}</p>`;
  document.getElementById('gaps').innerHTML=G.length?G.map(gapCard).join('')+`<p class="s" style="margin:6px 0 0">${L==='en'?`Based on the ${B.length}-entry JAKIM sample.`:L==='zh'?`基于 ${B.length} 条 JAKIM 样本。`:`Berdasarkan sampel ${B.length} entiti JAKIM.`}</p>`:'<p class="s">—</p>';
 }
 const fZone=document.getElementById('fZone'),fSch=document.getElementById('fSch');
