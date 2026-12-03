@@ -2,10 +2,10 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Halal GeoTracker JS-SEZ</title>
-<link rel="icon" type="image/png" href="assets/icon-64.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="theme-color" content="#0b2a6f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-light.png" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-dark.png" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#0b2a6f">
+<link rel="preconnect" href="https://vdk-viber-runtime-prod.bot.botpress.host" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -14,203 +14,456 @@
    PICTURE: a drawn map of the Johor Bahru coast and the Straits, live points coloured by halal scheme, gap halos.
    COLOUR and TYPE: deep halal green field, white, Johor red accent, amber for warnings; Figtree 800 + Figtree, Noto Sans SC for 中文.
    LAYOUT: sticky module bar, map first under a short title, then one band per module, footer with team and data notes. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1228);--ink:light-dark(#0f1a33,#e8edf8);--mute:light-dark(#55607a,#a3b0cc);--line:light-dark(#dde3ef,#1f2b4a);--card:light-dark(#f3f6fb,#111c38);--g:#0b2a6f;--g2:light-dark(#0b2a6f,#8faaf0);--r:#d0102e;--a:#e8a200;--sea:light-dark(#d7e6f3,#0f2240);--land:light-dark(#f6f3ea,#18231f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1228);--ink:light-dark(#0f1a33,#e8edf8);--mute:light-dark(#55607a,#a3b0cc);--line:light-dark(#dde3ef,#1f2b4a);--card:light-dark(#f3f6fb,#111c38);--g:#0b2a6f;--g2:light-dark(#0b2a6f,#8faaf0);--r:#d0102e;--a:#e8a200;--sea:light-dark(#d7e6f3,#0f2240);--land:light-dark(#f6f3ea,#18231f);--fr:light-dark(#d0102e,#ff5a6e);--rad:12px;--rad-s:8px;--pill:999px;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 html[lang=zh]{--zh:1}html[lang=zh] body{font-family:"Noto Sans SC",Figtree,sans-serif}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-weight:800;line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:19px}
-p{margin:0 0 1em;max-width:70ch}.lead{font-size:17px;color:var(--mute)}small,.s{font-size:13px;color:var(--mute)}
+h1:where(:not(#edge-chat *)),h2:where(:not(#edge-chat *)),h3:where(:not(#edge-chat *)){font-weight:800;line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1:where(:not(#edge-chat *)){font-size:clamp(30px,4.6vw,50px)}h2:where(:not(#edge-chat *)){font-size:clamp(26px,3.2vw,38px)}h3:where(:not(#edge-chat *)){font-size:19px}
+p:where(:not(#edge-chat *)){margin:0 0 1em;max-width:70ch}.lead{font-size:17px;color:var(--mute)}small,.s{font-size:13px;color:var(--mute)}
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .top{background:var(--g);color:#fff}.top a{color:#fff}
-.demo{background:light-dark(#e8edf8,#16244a);color:var(--g2);font-size:14px;padding:8px max(5vw,16px);text-align:center;font-weight:600}
+.demo{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--card);color:var(--mute);border-bottom:1px solid var(--line);font-size:13px;padding:6px max(5vw,16px,calc(var(--sr) + 16px)) 6px max(5vw,16px,calc(var(--sl) + 16px));text-align:center;font-weight:600;padding-top:max(6px,env(safe-area-inset-top,0px))}.demo svg{flex:none;color:var(--g2)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;padding:6px max(2vw,8px);overflow-x:auto}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 8px;border-radius:22px;font-size:14.5px}
-nav a:hover,nav a:focus-visible{background:var(--card)}
-.lang{margin-inline-start:auto;display:flex;gap:4px;flex:none}
-button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
-button{min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--g2);background:transparent;cursor:pointer;font-weight:600}
-button.on,button.pri{background:var(--g);border-color:var(--g);color:#fff}
-select,input,textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);width:100%}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:6px max(2vw,8px,calc(var(--sr) + 8px)) 6px max(2vw,8px,calc(var(--sl) + 8px))}
+.links{display:flex;gap:2px;align-items:center;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.links::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 10px;border-radius:var(--pill);font-size:14.5px;position:relative;z-index:1;transition:background-color .2s,color .25s}
+nav a:hover{color:var(--g2)}
+.brand{flex:none;display:flex;align-items:center;padding:4px;border-radius:var(--rad-s);margin-inline-end:4px}.brand:hover{background:transparent}.navicon{display:none;width:36px;height:36px;border-radius:50%}
+.lmenu{position:relative;flex:none;margin-inline-start:auto}.lbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-color:var(--line)}.lbtn[aria-expanded=true]{border-color:var(--g2)}
+.lpop{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;min-width:190px;display:grid;gap:2px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 10px 30px rgba(0,0,0,.18)}.lpop[hidden]{display:none}
+.lpop button{border:0;border-radius:var(--rad-s);text-align:start;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}.lpop button:hover,.lpop button:focus-visible{background:var(--card)}.lpop button.on{background:transparent;color:var(--g2)}.lpop button.on::after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-inline-end:4px}
+:where(button,select,input,textarea):where(:not(#edge-chat *)){font:inherit;font-size:16px;color:var(--ink)}
+button:where(:not(#edge-chat *)){min-height:44px;padding:8px 16px;border-radius:var(--pill);border:1.5px solid var(--g2);background:transparent;cursor:pointer;font-weight:600}
+button.on:where(:not(#edge-chat *)),button.pri:where(:not(#edge-chat *)){background:var(--g);border-color:var(--g);color:#fff}
+:where(select,input,textarea):where(:not(#edge-chat *)){min-height:44px;padding:8px 12px;border-radius:var(--rad-s);border:1.5px solid var(--line);background:var(--bg);width:100%}
+:focus-visible{outline:2.5px solid var(--fr);outline-offset:2px}
+label:where(:not(#edge-chat *)){display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
 .stat b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}.stat span{font-size:13px;opacity:.85}
 .grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
-.card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
-.list{display:grid;gap:10px}.item{background:var(--card);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.card{--cp:clamp(16px,1.8vw,22px);background:var(--card);border-radius:var(--rad);padding:var(--cp);border:1px solid var(--line)}
+.list{display:grid;gap:10px}.item{background:var(--card);border-radius:var(--rad);padding:12px 14px;border:1px solid var(--line)}
 .item h4{margin:0 0 2px;font-size:16px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tag{font-size:13px;padding:2px 9px;border-radius:12px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
-.ok{color:var(--g2);font-weight:700}.warn{color:#b07a00;font-weight:700}.bad{color:var(--r);font-weight:700}
+.tag{font-size:13px;padding:2px 9px;border-radius:var(--pill);background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.ok{color:var(--g2);font-weight:700}.warn{color:#b07a00;font-weight:700}.c-cert .ok,.c-cert .warn,.c-cert .bad{white-space:nowrap}.bad{color:var(--r);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
 #legend{display:block;font-size:16px;margin-top:14px}#legend h4{margin:0 0 8px;font-size:17px}#legend ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#legend li{display:flex;align-items:center;gap:10px;line-height:1.3}#legend li i{flex:none;width:16px;height:16px;margin:0;vertical-align:0}#legend .s{margin:10px 0 0;font-size:14px}
-.mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#cfe3ea;height:clamp(380px,62vh,620px);z-index:0}.mapbox.notiles{background:#cfe6ee}
+.mapbox{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);background:#cfe3ea;height:clamp(380px,62vh,620px);z-index:0}.mapbox.notiles{background:#cfe6ee}
 .cb{background:#0b2a6f;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin i{display:block;width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
 .cpin-wrap{background:none;border:0}.cpin{position:relative;width:40px;height:52px}.cpin-svg{position:relative;display:block;filter:drop-shadow(0 2px 2px rgba(11,23,64,.35))}
 .cpin-pulse{position:absolute;left:50%;bottom:0;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:rgba(206,17,38,.45)}
 @media(prefers-reduced-motion:no-preference){.cpin{animation:cpin-drop .52s cubic-bezier(.34,1.56,.64,1) both}.cpin-pulse{animation:cpin-pulse 1.8s ease-out infinite}@keyframes cpin-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}@keyframes cpin-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}}
-.leaflet-tooltip.cpin-label{background:#12245e;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:600 14px/1.3 Figtree,"Noto Sans SC",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);width:max-content;max-width:min(260px,70vw);white-space:normal;text-align:center}.leaflet-tooltip.cpin-label::before{border-top-color:#12245e}
+.leaflet-tooltip.cpin-label{background:#12245e;color:#fff;border:0;border-radius:var(--rad-s);padding:6px 10px;font:600 14px/1.3 Figtree,"Noto Sans SC",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);width:max-content;max-width:min(260px,70vw);white-space:normal;text-align:center}.leaflet-tooltip.cpin-label::before{border-top-color:#12245e}
 .pin.sel i{width:34px;height:34px;border-width:4px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .port b{display:block;width:12px;height:12px;margin:2px;background:#14201d;border:2px solid #fff;transform:rotate(45deg)}
 .alab{font:700 13px Figtree,sans-serif;color:#14201d;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .leaflet-popup-content{font:14px/1.45 Figtree,"Noto Sans SC",sans-serif;color:#14201d}.leaflet-container a.leaflet-popup-close-button{width:30px;height:30px}
 .pt{cursor:pointer;stroke:#fff;stroke-width:1.5}.pt:hover{stroke:var(--ink);stroke-width:2.5}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--g2)}
+.bar{height:10px;border-radius:var(--pill);background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--g2)}
 .steps{display:grid;gap:12px;counter-reset:s}.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
 .step:before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
 .chat{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:4px}
-.msg{padding:10px 12px;border-radius:12px;max-width:90%}.me{align-self:flex-end;background:var(--g);color:#fff}.bot{background:var(--bg);border:1px solid var(--line)}
+.msg{padding:10px 12px;border-radius:var(--rad);max-width:90%}.me{align-self:flex-end;background:var(--g);color:#fff}.bot{background:var(--bg);border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{min-height:36px;padding:4px 12px;font-size:14px;font-weight:400}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute)}
 td.n{text-align:end;white-space:nowrap}
 .alt{background:var(--card)}
-footer{background:var(--g);color:#dfe6f5}.flogo{height:56px;width:auto;margin:0 0 10px -6px}footer a{color:#fff}
-.landing{min-height:calc(100vh - 40px);display:none;background:radial-gradient(1200px 600px at 50% -10%,light-dark(#e6ecf8,#14224a),var(--bg));text-align:center}
-body.home .landing{display:block}body.home .top,body.home nav,body.home main,body.home footer{display:none}
-.logo img{width:min(560px,90vw);height:auto;display:block;margin:0 auto}.navlogo{height:34px;width:auto;flex:none;margin-inline-end:6px}.partners{display:flex;align-items:center;justify-content:center;gap:14px;flex:none}.partners img{width:auto;height:100%}.nav-p{height:32px;padding-inline:10px 12px;margin-inline-end:8px;border-inline:1px solid var(--line)}.sdgs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px auto 0}.sdg{width:104px;height:104px;border-radius:4px;color:#fff;position:relative;padding:7px 7px 0;text-align:start;overflow:hidden}.sdg .n{font:800 26px/1 Figtree,sans-serif;float:left;margin-right:5px}.sdg .t{display:block;font:800 8.5px/1.15 Figtree,sans-serif;letter-spacing:.02em}.sdg svg{position:absolute;left:24px;bottom:4px;width:56px;height:56px}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}.mem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;border-top:6px solid var(--g)}.mem:first-child{border-top-color:var(--r)}.mem img,.mem .ini{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:4px solid #fff;box-shadow:0 4px 14px rgba(11,42,111,.2)}.mem .ini{display:grid;place-items:center;background:var(--g);color:#fff;font:800 38px Figtree,sans-serif}.adv .mem img,.adv .mem .ini{width:96px;height:96px;font-size:28px}.mem h4{margin:0 0 4px;font-size:18px;line-height:1.3}.mem .mrole{color:var(--r);font-weight:700;font-size:14px;margin:0 0 8px}.mem .aff{font-size:14px;color:var(--mute);margin:0}
-.land-p{height:clamp(48px,7vw,70px);margin:0 auto}@media(max-width:1500px){.nav-p{display:none}}@media(max-width:900px){.navlogo{display:none}}
+footer{background:var(--g);color:#dfe6f5;padding:clamp(32px,4vw,48px) max(5vw,16px,calc(var(--sr) + 16px)) max(20px,calc(env(safe-area-inset-bottom,0px) + 12px)) max(5vw,16px,calc(var(--sl) + 16px))}footer a{color:#fff;text-underline-offset:2px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);align-items:start}
+.fcol p{font-size:14.5px;line-height:1.6;margin:0;max-width:none;color:#dfe6f5}.fcol h3{font-size:17px;margin:0 0 6px;color:#fff}.fcol h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 10px;color:#9fb3e0}
+.flogo{display:block;height:48px;width:auto;margin:0 0 14px}
+.fbot{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#9fb3e0}
+@media(max-width:960px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr);gap:22px}.flogo{height:42px}.fcol p{font-size:14px}}
+.landing{min-height:calc(100vh - 100px);min-height:calc(100dvh - 100px);display:none;background:radial-gradient(1200px 600px at 50% -10%,light-dark(#e6ecf8,#14224a),var(--bg));text-align:center}
+body.home .landing{display:block}body.home .top,body.home main,body.home footer{display:none}
+.logo{display:flex;align-items:center;width:min(560px,90vw);margin:0 auto}.logo .lglobe{flex:0 0 25.111%;height:auto;aspect-ratio:1;display:block;overflow:visible;cursor:pointer}.logo picture{flex:1 1 74.889%;display:block;min-width:0}.logo img{width:100%;height:auto;display:block;margin:0}.navlogo{height:34px;width:auto;flex:none;margin-inline-end:6px}.partners{display:flex;align-items:center;justify-content:center;gap:14px;flex:none}.partners img{width:auto;height:100%}.nav-p{height:32px;padding-inline:10px 12px;margin-inline-end:8px;border-inline:1px solid var(--line)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}.mem{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px 18px;text-align:center;border-top:6px solid var(--g)}.mem:first-child{border-top-color:var(--r)}.mem img,.mem .ini{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:4px solid #fff;box-shadow:0 4px 14px rgba(11,42,111,.2)}.mem .ini{display:grid;place-items:center;background:var(--g);color:#fff;font:800 38px Figtree,sans-serif}.adv .mem img,.adv .mem .ini{width:96px;height:96px;font-size:28px}.mem h4{margin:0 0 4px;font-size:18px;line-height:1.3}.mem .mrole{color:var(--r);font-weight:700;font-size:14px;margin:0 0 8px}.mem .aff{font-size:14px;color:var(--mute);margin:0}
+.land-p{height:clamp(48px,7vw,70px);margin:0 auto}@media(max-width:1500px){.nav-p{display:none}}@media(max-width:900px){.navlogo{display:none}.navicon{display:block}}
 .tagl{margin:10px auto 14px;line-height:1.35}.tagl div{font-weight:700}.tagl .z{font-size:clamp(22px,3vw,30px);color:var(--r)}.tagl .b{font-size:19px;color:var(--g2)}.tagl .e{font-size:18px;color:var(--mute)}
-.landing .lang{justify-content:center;margin:0}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1120px;margin:20px auto 0;text-align:center}
-.role{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border-radius:24px;padding:26px 20px 24px;border-top:10px solid var(--c);box-shadow:0 8px 28px light-dark(rgba(10,60,45,.12),rgba(0,0,0,.45));transition:transform .15s}
-.role:hover{transform:translateY(-4px)}.role:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.role{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border-radius:var(--rad);padding:26px 20px 24px;border-top:10px solid var(--c);box-shadow:0 8px 28px light-dark(rgba(10,60,45,.12),rgba(0,0,0,.45));transition:transform .15s}
+.role:hover{transform:translateY(-4px)}.role:focus-visible{outline:2.5px solid var(--fr);outline-offset:3px}
 .role svg{width:76px;height:76px;margin:0 auto 10px;display:block}.role h3{font-size:24px;margin:0 0 6px;color:var(--ink)}.role p{margin:0 auto;color:var(--mute);font-size:16px}.role .go{display:inline-block;margin-top:14px;font-weight:700;color:var(--c)}
-.tlband{background:linear-gradient(135deg,#0b2a6f,#14398f 60%,#0b2a6f);color:#fff;margin:22px calc(-1*max(5vw,16px)) 34px;padding:28px max(5vw,16px) 30px;position:relative;overflow:hidden}
+.tlband{background:linear-gradient(135deg,#0b2a6f,#14398f 60%,#0b2a6f);color:#fff;margin:clamp(40px,5vw,72px) calc(-1*max(5vw,16px)) clamp(36px,5vw,64px);padding:clamp(28px,3.5vw,48px) max(5vw,16px) clamp(30px,3.5vw,48px);position:relative;overflow:hidden}
 .tlband:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:30px solid rgba(208,16,46,.35)}@media(max-width:700px){.tlband:after{width:140px;height:140px;border-width:18px;top:-70px;right:-70px}}
 .tlband h2{color:#fff;font-size:clamp(26px,3.4vw,40px);margin:0;position:relative;z-index:1}
-.tl{list-style:none;margin:22px auto 0;padding:0 0 10px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(185px,1fr);max-width:1240px;overflow-x:auto;scroll-snap-type:x mandatory;text-align:start;position:relative;z-index:1}
+.tl{list-style:none;margin:22px auto 0;padding:10px 0 10px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(185px,1fr);max-width:1240px;overflow-x:auto;scroll-snap-type:x mandatory;text-align:start;position:relative;z-index:1}
 .tl li{scroll-snap-align:start;position:relative;padding:46px 14px 0}
 .tl li:before{content:"";position:absolute;top:17px;left:0;right:0;height:4px;background:rgba(255,255,255,.35)}
 .tl li:after{content:"";position:absolute;top:4px;left:12px;width:30px;height:30px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.15)}
 .tl time{display:block;font-weight:800;color:#ffd5db;font-size:15px;white-space:nowrap}.tl b{display:block;font-size:18px;line-height:1.3;margin:4px 0;color:#fff}.tl span{font-size:14px;color:#c9d4f0}.tl a{font-size:14px;color:#fff;font-weight:700}
 .swipe{display:none;margin:6px 0 0;font-size:13px;color:#c9d4f0;position:relative;z-index:1}@media(max-width:900px){.swipe{display:block}}
-.tl .soon{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;background:#d0102e;color:#fff;border-radius:10px;padding:2px 9px}
-@media(prefers-reduced-motion:no-preference){.tl li{animation:up .6s both}.tl li:nth-child(2){animation-delay:.12s}.tl li:nth-child(3){animation-delay:.24s}.tl li:nth-child(4){animation-delay:.36s}.tl li:nth-child(5){animation-delay:.48s}.tl li:nth-child(6){animation-delay:.6s}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
-nav .lang button{padding:6px 11px;min-height:40px}nav .wrap{gap:4px!important}
-nav a.hl{box-shadow:inset 0 0 0 2px var(--g2)}nav a.cur{background:var(--g);color:#fff}
+.tl .soon{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;background:#d0102e;color:#fff;border-radius:var(--pill);padding:2px 9px}
+
+nav a.cur{color:var(--g2)}.links:not(.ind-on) a.cur{box-shadow:inset 0 -3px 0 currentColor}.links.ind-on a.cur{background:transparent}.links a.cur:hover{background:transparent}
 main .mod{display:none}main .mod.on{display:block}
-.homebtn{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--r);border-color:var(--r);color:#fff;margin-inline-end:8px}
 nav{box-shadow:0 2px 10px rgba(0,0,0,.06)}nav .wrap{max-width:1300px}.rolebtn{flex:none;min-height:40px;padding:6px 12px;font-size:14px}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){nav .lang{order:-1;margin-inline-start:0;margin-inline-end:6px}.homebtn{order:-2}.ctl{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){nav .wrap{flex-wrap:wrap;row-gap:2px}.links{order:3;flex-basis:100%;margin-inline:-4px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.ctl{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
-.gstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.gstat div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px}.gstat b{display:block;font-size:22px;line-height:1.1}.gstat span{font-size:12px;color:var(--mute);display:block}.btnl{display:inline-block;padding:6px 12px;border-radius:18px;background:var(--g);color:#fff!important;text-decoration:none;font-weight:600;font-size:14px}
+.gstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.gstat div{background:var(--bg);border:1px solid var(--line);border-radius:var(--rad-s);padding:6px 8px}.gstat b{display:block;font-size:22px;line-height:1.1}.gstat span{font-size:12px;color:var(--mute);display:block}.btnl{display:inline-block;padding:6px 12px;border-radius:var(--pill);background:var(--g);color:#fff!important;text-decoration:none;font-weight:600;font-size:14px}
 .tbox{background:light-dark(#e9f1f6,#13203f);height:clamp(360px,58vh,560px)}.tpanel{max-height:clamp(360px,58vh,560px);overflow:auto}
 .tlab{text-align:center;pointer-events:none;font:700 12px Figtree,sans-serif;color:#14201d;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .tlab b{display:block;margin:0 auto 2px;width:30px;height:30px;line-height:30px;border-radius:50%;background:#d0102e;color:#fff;font-size:15px;text-shadow:none;box-shadow:0 2px 6px #0004}
 .tlab.z b{background:#9aa6bd}.tlab.dk{color:#fff;text-shadow:0 0 3px #0b2a6f,0 0 3px #0b2a6f}
 .tleg{display:flex;align-items:center;gap:6px}.tleg i{width:22px;height:12px;border-radius:3px;display:inline-block}
 #tHead h4{margin:0}#tHead .s{margin:2px 0 10px}.tc{font-size:14px;margin-top:6px;overflow-wrap:anywhere}.tc a{font-weight:600}
+@media(min-width:1800px){body{font-size:17px}.wrap{max-width:1480px}nav .wrap{max-width:1560px}.tl{max-width:1480px}.mapbox{height:clamp(480px,64vh,780px)}.tbox{height:clamp(440px,60vh,720px)}.tpanel{max-height:clamp(440px,60vh,720px)}.roles{max-width:1320px}}
+@media(min-width:2400px){body{font-size:18px}.wrap{max-width:1760px}nav .wrap{max-width:1840px}.tl{max-width:1760px}}
+@media(hover:none){.role:hover{transform:none}}
+body:not(.trv) .trv-only,body.trv .no-trv{display:none!important}
+.nearbtn{grid-column:1/-1}.nearbtn button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;min-height:52px;font-size:17px}
+.near-it{cursor:pointer}.near-it:hover{border-color:var(--g2)}.near-it h4{display:flex;justify-content:space-between;gap:10px}.near-it h4 .km{flex:none;color:var(--r);font-weight:800}
+.navbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.btnl.o{background:transparent;color:var(--g2)!important;box-shadow:inset 0 0 0 1.5px var(--g2)}.navbtns .btnl{min-height:40px;display:inline-flex;align-items:center}
+.me-dot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
+@media(max-width:600px){.roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.role{padding:14px 10px 12px;border-top-width:6px}.role svg{width:48px;height:48px;margin-bottom:6px}.role h3{font-size:17px;margin:0}.role p{font-size:13px;line-height:1.35;margin-top:4px}.role .go{display:inline-block;margin-top:8px;font-size:14px}.landing .logo{width:min(340px,80vw)}.tagl{margin:6px auto 10px}.tagl .z{font-size:19px}.tagl .b,.tagl .e{font-size:15px}}
+.sdgbox{max-width:1120px;margin:30px auto 0;text-align:start}.sdgbox h3{text-align:center;margin-bottom:14px}
+.sdgl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sdgl li{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px}
+.sdgl img{flex:none;width:88px;height:88px;border-radius:0;filter:none;box-shadow:none;object-fit:contain}.sdgl p{margin:0;font-size:14.5px;line-height:1.45}
+.sdgn{text-align:center;margin:12px auto 0;max-width:80ch}
+#kursus .item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;align-items:center}#kursus .item>div{flex:1 1 260px}#kursus button{min-height:40px;padding:6px 14px;font-size:14px}
+.links{position:relative}.ind{position:absolute;left:0;top:0;height:3px;width:0;border-radius:3px;background:var(--g2);z-index:2;opacity:0;pointer-events:none}
+.ind.go{transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),opacity .2s}
+@media(prefers-reduced-motion:no-preference){
+ main .mod.on,body.home .landing{animation:pgIn .34s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ .lpop:not([hidden]){animation:popIn .16s ease-out both;transform-origin:top right}
+ @keyframes popIn{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+ .lbtn svg:last-child{transition:transform .2s}.lbtn[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+}
+@media(prefers-reduced-motion:reduce){.ind.go{transition:none}}
+/* iOS WebKit lets a <select> with long options widen the page; clip each control cell, with room for the focus ring */
+.ctl>div{overflow:hidden;padding:6px;margin:-6px}
+/* Certificate list: one compact card per company on phones */
+@media(max-width:600px){
+ .dirt,.dirt tbody{display:block}
+ .dirt tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name cert" "sch sch" "area area" "prod prod";gap:4px 12px;padding:12px 14px!important;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad)}
+ .dirt td{display:block!important;padding:0!important;border:0!important;text-align:start}
+ .dirt td::before{display:none!important;content:none!important}
+ .dirt .c-name{grid-area:name;font-size:15px;line-height:1.35}.dirt .c-name small{font-size:13px}
+ .dirt .c-cert{grid-area:cert;text-align:end!important;white-space:nowrap}.dirt .c-cert br{display:none}
+ .dirt .c-cert .ok,.dirt .c-cert .warn,.dirt .c-cert .bad{display:inline-block;font-size:12.5px;line-height:1.5;padding:1px 10px;border-radius:var(--pill);border:1.5px solid currentColor}
+ .dirt .c-cert small{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+ .dirt .c-sch{grid-area:sch;font-size:13px;color:var(--mute);margin-top:2px}
+ .dirt .c-area{grid-area:area;font-size:13.5px}.dirt .c-area br,.dirt .c-area .dup{display:none}.dirt .c-area small{font-size:inherit;color:inherit}.dirt .c-area small:not(.dup):not(:empty)::before{content:", "}
+ .dirt .c-prod{grid-area:prod;font-size:13.5px;margin-top:4px;padding-top:6px!important;border-top:1px dashed var(--line)!important}
+ .dirt .c-prod .pt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dirt .c-prod .pn{font-size:12px}
+}
+.tloc{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:14px;font-weight:600}.tloc svg{flex:none;color:var(--r)}
+.tbox{background:light-dark(#eef3fa,#0e1833)}
+.tdark .tlab{color:#e8edf8;text-shadow:0 0 3px #0a1228,0 0 3px #0a1228,0 0 6px #0a1228}.tdark .tlab.dk{color:#0a1228;text-shadow:0 0 3px #fff,0 0 3px #fff}.tdark .tlab.z b{background:#53618a}
+.tc .ic{vertical-align:-2px}
+.landing{padding-top:clamp(28px,4.5vw,72px);padding-bottom:clamp(40px,6vw,96px)}
+.landing .logo img{margin-bottom:6px}.tagl{margin:12px auto 0}
+.landing h2[data-i=who]{margin:clamp(30px,4vw,56px) 0 0}.roles{margin-top:clamp(16px,2vw,24px);gap:clamp(14px,1.8vw,24px)}
+.landing [data-i=dev]{margin-top:clamp(28px,4vw,48px)!important}.sdgbox{margin-top:clamp(32px,4vw,56px)}.landing [data-i=r0]{margin-top:clamp(20px,3vw,32px)!important}
+@media(max-width:600px){.landing h2[data-i=who]{margin-top:20px}.roles{margin-top:12px}}
+.mod .wrap>h2:first-child{margin-bottom:12px}.mod .lead,#tmP{max-width:none;text-wrap:pretty;margin-bottom:clamp(18px,2.4vw,28px)}
+/* Timeline: one continuous line draws left to right; each dot pops in as the line reaches it, then its text */
+@media(prefers-reduced-motion:no-preference){
+ .tl li::before{transform-origin:left center;animation:tlLine var(--tls) linear both;animation-delay:calc(var(--i)*var(--tls) + .15s)}
+ .tl li::after{animation:tlDot .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*var(--tls) + .1s)}
+ .tl li>*{animation:tlTxt .5s ease-out both;animation-delay:calc(var(--i)*var(--tls) + .3s)}
+ @keyframes tlLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes tlDot{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+ @keyframes tlTxt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+/* Accent colours that stay readable in dark mode */
+.role[data-role=inv]{--c:light-dark(#0b2a6f,#8faaf0)!important}.role svg{color:var(--c)}
+/* Raw materials: search bar on top, one card per ingredient below */
+.ingf{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px) auto;gap:12px 14px;align-items:end}
+.ingf textarea{display:block;resize:none;overflow-y:auto;line-height:1.45;height:46px;min-height:46px;max-height:160px;padding-block:11px}.ingf select{display:block;height:46px;min-height:46px}.ingb button{display:block;height:46px;min-height:46px;white-space:nowrap}.ingf label{margin-bottom:6px}.ingn{margin:10px 0 0;max-width:none}
+@media(max-width:760px){.ingf{grid-template-columns:minmax(0,1fr)}.ingb button{width:100%}}
+.ingres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px;align-items:start}.ingempty{grid-column:1/-1}
+.icard{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 16px}
+.ich{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ich h4{margin:0;font-size:17px}
+.icn{flex:none;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:var(--pill);background:var(--bg);border:1px solid var(--line);color:var(--g2)}.icn.gap{color:var(--r);border-color:currentColor}
+.sp{padding:10px 0;border-bottom:1px dashed var(--line)}.sp:last-of-type{border-bottom:0;padding-bottom:2px}
+.spt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.spt b{font-size:14.5px;line-height:1.35}.spt .km{flex:none;font-size:13px;font-weight:700;color:var(--r)}
+.spp{margin:3px 0 0;font-size:14px;line-height:1.4}.spp mark{background:light-dark(#fff1c2,#4a3b10);color:inherit;border-radius:3px;padding:0 2px}
+.spm{margin:4px 0 0;font-size:12.5px;color:var(--mute)}
+.icard .more{margin-top:10px;min-height:38px;padding:6px 12px;font-size:13.5px;width:100%}
+/* Dropdowns: own chevron with more room from the edge */
+select:where(:not(#edge-chat *)){-webkit-appearance:none;appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238a96b0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 12px;cursor:pointer}
+/* Footer stays at the bottom on short pages */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto}body.home .landing{flex:1 0 auto}
+.maphint{display:flex;align-items:center;gap:8px;margin:-8px 0 16px;font-size:14px;color:var(--mute)}.maphint svg{flex:none;color:var(--r)}
+#info[hidden]{display:none}#info{margin-bottom:12px}
+.hasmenu{display:inline-flex;align-items:center;gap:5px}.hasmenu .chev{transition:transform .2s}.hasmenu[aria-expanded=true] .chev{transform:rotate(180deg)}
+.navmenu{position:absolute;z-index:30;min-width:230px;display:grid;gap:2px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 10px 30px rgba(0,0,0,.22)}.navmenu[hidden]{display:none}
+.navmenu button{display:flex;align-items:center;gap:10px;border:0;border-radius:var(--rad-s);text-align:start;font-weight:600;font-size:14.5px;min-height:44px;padding:8px 12px;color:var(--ink)}
+.navmenu button:hover,.navmenu button:focus-visible{background:var(--card)}.navmenu svg{flex:none;color:var(--g2)}
+@media(prefers-reduced-motion:no-preference){.navmenu:not([hidden]){animation:popIn .16s ease-out both;transform-origin:top left}}
+.bkgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 16px}
+@media(max-width:600px){.bkgo{grid-template-columns:minmax(0,1fr)}}
+.bkgo .bkt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:14px 16px;min-height:84px;border-radius:var(--rad);border:1px solid var(--line);background:var(--card);font-weight:400;transition:border-color .2s}
+.bkgo .bkt:hover{border-color:var(--g2)}.bkt:hover .bka{transform:translateX(3px)}
+.bki{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff}
+.bkx{flex:1;display:grid;gap:3px}.bkx b{font-size:17px;line-height:1.25;color:var(--ink)}.bkx span{font-size:13.5px;line-height:1.4;color:var(--mute)}
+.bka{flex:none;color:var(--g2);transition:transform .2s}
+/* Phones: the tabs have their own row, so there is room for the full logo */
+@media(max-width:700px){.navlogo{display:block;height:36px}.navicon{display:none}}
+/* Check Halal Certificate on phones: search on its own row, scheme + sort side by side below */
+@media(max-width:700px){#skim .ctl{grid-template-columns:repeat(2,minmax(0,1fr))!important}#skim .ctl>div:first-child{grid-column:1/-1}}
+/* Halal Logistics: one row per filter where columns would be narrow */
+@media(max-width:900px){#logistik .ctl{grid-template-columns:minmax(0,1fr)!important}}
+/* Timeline waits until it is on screen, then plays once */
+@media(prefers-reduced-motion:no-preference){
+ .tl:not(.go) li::before{animation:none;transform:scaleX(0)}.tl:not(.go) li::after{animation:none;opacity:0}.tl:not(.go) li>*{animation:none;opacity:0}
+ .tl.done li::before,.tl.done li::after,.tl.done li>*{animation:none!important;opacity:1;transform:none}
+}
+.rolewrap{position:relative;flex:none;margin-inline-start:auto;display:flex}.rolechip{display:flex;align-items:center;border:0 solid var(--rc);border-radius:var(--pill);height:40px;overflow:hidden;max-width:0;opacity:0;transform:scale(.9);pointer-events:none;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),border-width .2s}.rolechip.show{max-width:280px;opacity:1;transform:none;pointer-events:auto;border-width:1.5px}
+.rolechip button{border:0;border-radius:0;min-height:0;height:100%;background:transparent;font-size:14px}
+.rc-go{display:flex;align-items:center;gap:7px;padding:0 4px 0 12px}.rc-dot{width:8px;height:8px;border-radius:50%;background:var(--rc)}.rc-l{color:var(--mute);font-weight:600}.rc-go b{color:var(--ink)}
+.rc-x{padding:0 12px 0 8px;font-size:18px;line-height:1;color:var(--mute)}.rc-x:hover{color:var(--r)}
+.rolewrap+.lmenu{margin-inline-start:6px}
+@media(max-width:700px){.rc-l{display:none}.rolechip{height:38px}}
+.profcap{margin:-2px 0 12px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .step,.item,.icard,.mem,.stat,.sdgl li,.bkt,.gap{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background-color .35s ease}
+ .step{padding:8px 10px;margin:-8px -10px;border-radius:var(--rad)}
+ .step:hover{transform:translateY(-2px) scale(1.01);background:var(--card);box-shadow:0 8px 22px rgba(0,0,0,.14)}
+ .step:hover::before{animation:breathe 1.8s ease-in-out infinite}
+ @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(143,170,240,.0)}50%{box-shadow:0 0 0 7px rgba(143,170,240,.22)}}
+ .item:hover,.icard:hover,.mem:hover,.stat:hover,.sdgl li:hover,.bkt:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.14)}
+}
+/* Configure My Profile card: room to breathe, even rhythm */
+#bkKerja>.card h3{margin-bottom:6px}
+#bkKerja .profcap{max-width:none;margin:0 0 20px;font-size:14px;line-height:1.5}
+#bkKerja .ctl{gap:16px 18px;margin:0 0 20px}
+#quals{gap:0!important;padding-top:12px;border-top:1px solid var(--line)}
+#quals label{margin:0;padding:8px 0;gap:12px!important;min-height:0!important;font-size:15px}
+#quals input{flex:none;margin:0;width:20px!important;height:20px;min-height:20px!important;accent-color:var(--g2)}
+#matchGo{margin-top:20px!important;padding-inline:22px}
+/* Job matching: profile on top, results below in a grid (no tall empty column) */
+#bkKerja{grid-template-columns:minmax(0,1fr)!important;gap:22px}
+#bkKerja .ctl{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#quals{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));column-gap:24px}
+#vac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;align-items:stretch}
+#vac>.item:first-child,#vac>p{grid-column:1/-1}#vac>p{margin:2px 0 0}
+#vac>.item:first-child{max-width:none}
+@media(max-width:700px){#bkKerja .ctl{grid-template-columns:minmax(0,1fr)!important}}
+/* Ingredient cards: fill the row, equal heights, buttons aligned at the bottom */
+.ingres{display:flex!important;flex-wrap:wrap;align-items:stretch}.ingres>.icard{flex:1 1 340px;min-width:min(100%,340px)}.ingres>.ingempty{flex-basis:100%}
+.icard{display:flex;flex-direction:column}.icard .sp:last-of-type{margin-bottom:12px}.icard .more{margin-top:auto}
+.spm a,.sp .spm a{white-space:nowrap}
+.icard.isgap .gapmsg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;margin:12px 0 4px;min-height:90px}.gapmsg svg{color:var(--r);opacity:.8}
+@media(prefers-reduced-motion:no-preference){
+ .icard.enter{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*70ms)}
+ @keyframes cardIn{0%{opacity:0;transform:translateY(14px) scale(.96);box-shadow:0 0 0 0 rgba(143,170,240,0)}60%{opacity:1;box-shadow:0 0 0 4px rgba(143,170,240,.18)}100%{opacity:1;transform:none;box-shadow:0 0 0 0 rgba(143,170,240,0)}}
+}
+.tl{--tls:.45s}@media(max-width:900px){.tl{--tls:.6s}}
+#tHead{position:sticky;top:calc(-1*var(--cp));z-index:2;background:var(--card);margin:calc(-1*var(--cp)) calc(-1*var(--cp)) 10px;padding:var(--cp) var(--cp) 10px;border-bottom:1px solid var(--line)}
+.sech{margin:30px 0 4px}.sech+p.s{margin:0 0 14px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .step:hover{animation:breatheBox 2.6s ease-in-out infinite}
+ @keyframes breatheBox{0%,100%{transform:translateY(-2px) scale(1.01);box-shadow:0 8px 22px rgba(0,0,0,.14)}50%{transform:translateY(-3px) scale(1.022);box-shadow:0 12px 30px rgba(0,0,0,.2)}}
+ .btnl{transition:transform .25s,box-shadow .25s}.btnl:hover{animation:breatheBtn 1.9s ease-in-out infinite}
+ @keyframes breatheBtn{0%,100%{transform:scale(1.02);box-shadow:0 0 0 0 rgba(143,170,240,.0)}50%{transform:scale(1.06);box-shadow:0 0 0 5px rgba(143,170,240,.22)}}
+}
+.rc-go{white-space:nowrap}.rc-chev{color:var(--mute);margin-inline-start:2px;transition:transform .2s}.rc-go[aria-expanded=true] .rc-chev{transform:rotate(180deg)}
+.rolemenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:30;width:min(300px,calc(100vw - 24px));display:grid;gap:2px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .18s ease,transform .18s ease}
+.rolemenu.open{opacity:1;transform:none}.rolemenu[hidden]{display:none}
+.rolemenu button{display:flex;gap:10px;align-items:flex-start;text-align:start;border:0;border-radius:var(--rad-s);min-height:44px;padding:8px 10px;font-weight:400}
+.rolemenu button:hover,.rolemenu button:focus-visible{background:var(--card)}.rolemenu button[aria-checked=true]{background:var(--card)}
+.rolemenu .rc-dot{margin-top:6px;flex:none}.rolemenu b{display:block;font-size:14.5px}.rolemenu small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
+.rolemenu .rm-clr{justify-content:center;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line);border-radius:0 0 var(--rad-s) var(--rad-s);margin-top:2px}
+@media(max-width:700px){.rolechip{height:38px}
+ .brand{position:relative;overflow:hidden;width:151px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+ .brand .navlogo{display:block;transition:opacity .25s ease,transform .4s cubic-bezier(.2,.8,.2,1);transform-origin:left center}
+ .brand .navicon{display:block!important;position:absolute;left:4px;top:50%;width:36px;height:36px;opacity:0;transform:translateY(-50%) scale(.6);transition:opacity .3s ease .08s,transform .4s cubic-bezier(.2,.8,.2,1)}
+ body.hasrole .brand{width:44px}body.hasrole .brand .navlogo{opacity:0;transform:scale(.85)}body.hasrole .brand .navicon{opacity:1;transform:translateY(-50%) scale(1)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.brand,.brand .navlogo,.brand .navicon{transition:none}}
+@media(prefers-reduced-motion:reduce){.rolechip,.rolemenu{transition:none}}
+/* Phones: badge shrinks instead of pushing into the language button */
+@media(max-width:700px){
+ nav .wrap{flex-wrap:wrap}.brand{flex:none}
+ .rolewrap{flex:0 1 auto;min-width:0}.rolechip.show{max-width:calc(100vw - 36px - 112px - 48px)}
+ .rc-go{min-width:0;padding-inline-start:10px}.rc-go b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .lmenu{flex:none}.lbtn{padding-inline:10px;gap:5px}.lbtn svg:last-child{display:none}
+}
+.botsub{margin:-2px 0 12px}
+.edgechat{height:clamp(520px,66vh,640px);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;background:var(--bg);position:relative}
+.edgechat[hidden]{display:none}
+/* our box draws the frame; the widget panel fills it edge to edge (no second radius or border) */
+#edge-chat .vdk-edge-panel{border-radius:0;border:0;box-shadow:none}#edge-chat .vdk-edge-header{border-radius:0}.edgeload{margin:auto -12% 0;padding:0 8px;text-align:center;font-size:14px;font-weight:600;color:var(--mute)}
+.edgepct{font-variant-numeric:tabular-nums;color:var(--g2);font-weight:700}
+.edgebar{display:block;width:min(220px,62%);height:5px;margin:10px auto 0;border-radius:var(--pill);background:light-dark(#e3e7ef,#3a3734);overflow:hidden}
+.edgebar i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--g2);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .25s linear}
+/* graceful load: skeleton shimmers until the widget has drawn, then the two cross-fade */
+.edgesk{--sk:light-dark(#eceff4,#34312f);position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:62px 15% 16px;gap:12px;background:light-dark(#fff,#262423);transition:opacity .45s ease;pointer-events:none}
+.edgesk>i{display:block;border-radius:var(--rad-s);background:linear-gradient(90deg,var(--sk) 0 40%,light-dark(#f7f8fb,#3d3a37) 50%,var(--sk) 60% 100%) 0 0/300% 100%;animation:skw 1.4s linear infinite}
+.edgesk .sk-av{width:56px;height:56px;border-radius:50%;flex:none}.edgesk .sk-t{width:58%;height:24px;margin-bottom:10px}
+.edgesk .sk-h{width:88%;height:18px}.edgesk .sk-h2{width:62%;margin-bottom:12px}.edgesk .sk-l{width:72%;height:12px;margin-top:6px}.edgesk .sk-l2{width:56%}
+.edgesk .sk-in{margin:auto -12% 0;flex:none;width:auto;height:58px;border-radius:var(--rad)}
+@keyframes skw{to{background-position:-150% 0}}
+.edgechat>.vdk-edge{opacity:0;transition:opacity .45s ease}
+.edgechat.ready>.vdk-edge{opacity:1}.edgechat.ready>.edgesk,.edgechat.ready>.edgeload{opacity:0}
+@media(prefers-reduced-motion:reduce){.edgesk>i{animation:none}.edgebar i{transition:none}.edgesk,.edgechat>.vdk-edge{transition:none}}
+@media(max-width:700px){.edgechat{height:min(560px,72vh)}}
+/* Spacing rhythm: section title -> caption -> content; card title -> caption -> content */
+.mod .wrap>h2:first-child{margin:0 0 10px}
+.sech{margin:clamp(28px,3.4vw,40px) 0 6px}.sech+p.s{margin:0 0 16px}
+.card>h3:first-child,.bottxt>h3:first-child,#tHead h4{margin:0 0 6px}
+.card>h3:first-child+p.s,.card>h3:first-child+.profcap{margin:0 0 16px}
+.stats{margin-top:0}
+/* Assistant header with illustration */
+.bothead{display:flex;gap:14px;align-items:center;margin-bottom:14px}.bottxt{flex:1;min-width:0}.bottxt .botsub{margin:0}
+.botfig{flex:none;width:clamp(128px,34%,170px);margin:0;text-align:center}.botfig img{display:block;width:100%;height:auto;border-radius:14px}
+.botfig figcaption{display:grid;gap:1px;margin-top:6px;font-size:11.5px;line-height:1.3;color:var(--mute)}.botfig figcaption span:first-child{color:var(--ink);font-weight:700}
+@media(max-width:420px){.bothead{flex-direction:column-reverse;align-items:stretch}.botfig{width:min(220px,70%);margin:0 auto}}
+.botnote{margin:10px 0 0;font-size:12.5px;line-height:1.5}
+:where(select,input,textarea):where(:not(#edge-chat *)):focus{outline:2.5px solid var(--fr);outline-offset:1px;border-color:transparent}
+.leaflet-gap-pane{transition:opacity .4s ease}.nogaps .leaflet-gap-pane{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.leaflet-gap-pane{transition:none}}
+/* "Choose role" state: neutral outline, no dot or clear button; hidden on phones */
+.rolechip.empty .rc-x,.rolechip.empty .rc-dot,.rolechip.empty .rc-l{display:none}.rolechip.empty .rc-go{padding-inline-end:8px}.rolechip.empty .rc-go b{color:var(--mute);font-weight:600}
+.rolechip.empty:hover{--rc:var(--g2)}
+@media(max-width:700px){.rolechip.empty{max-width:0!important;opacity:0;pointer-events:none;border-width:0}}
+/* Gaps button in Johor red */
+#gapBtn{border-color:var(--fr);color:var(--fr)}#gapBtn.on{background:var(--r);border-color:var(--r);color:#fff}#gapBtn:hover{box-shadow:0 0 0 3px light-dark(rgba(208,16,46,.15),rgba(255,90,110,.2))}
+/* Hero globe: theme colours, first-visit pin drop */
+.lg-ring{stroke:light-dark(#0b2a6f,#e8edf8)}.lg-dot{fill:light-dark(#0b2a6f,#e8edf8)}.lg-lines{stroke:light-dark(#a9b6d3,rgba(232,237,248,.42))}
+.lglobe .lg-pin,.lglobe .lg-moon,.lglobe .lg-shadow{transform-box:fill-box}.lglobe .lg-pin{transform-origin:50% 100%;will-change:transform}.lglobe .lg-shadow{transform-origin:50% 50%}
+}
+/* language cross-fade timing (View Transitions) */
+.vt-lang::view-transition-old(root),.vt-lang::view-transition-new(root){animation-duration:.36s;animation-timing-function:ease}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body class="home">
-<div class="demo" data-i="demo">Prototaip · data sebenar Direktori Halal JAKIM (sampel 199 entiti) · lokasi anggaran ikut poskod</div>
+<div class="demo"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 2.5 3.4v4.1c0 3.3 2.3 6.2 5.5 7.3 3.2-1.1 5.5-4 5.5-7.3V3.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="demo">Sumber data: Direktori Halal JAKIM · dikemas kini 3 Dis 2026</span></div>
+<nav><div class="wrap">
+ <a class="brand" href="#home" id="brand" aria-label="Halal GeoTracker JS-SEZ: Laman utama"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-h-dark.png"><img class="navlogo" src="assets/logo-h.png" alt="" width="900" height="226"></picture><img class="navicon" src="assets/mark-128.png" alt="" width="64" height="64"></a><span class="partners nav-p"><img src="assets/utm.png" alt="UTM" width="600" height="203"><img src="assets/cfirst.png" alt="CFiRST" width="200" height="200"></span>
+ <div class="links"><span class="ind" aria-hidden="true"></span><a href="#peta" data-i="m1">Peta Halal</a><a href="#skim" data-i="m2">Semak Sijil Halal</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a><a href="#bakat" class="hasmenu" id="bkTab" aria-haspopup="true" aria-expanded="false" aria-controls="bkMenu"><span data-i="m4">Bakat Halal</span><svg class="chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#logistik" data-i="m5">Logistik Halal</a><a href="#pelabur" data-i="m6">Investor Gateway</a><a href="#team" data-i="m7">Pasukan Penyelidik</a></div>
+ <div class="rolewrap" id="roleWrap"><div class="rolechip" id="roleChip" aria-hidden="true"><button type="button" class="rc-go" id="roleGo" aria-haspopup="true" aria-expanded="false" aria-controls="roleMenu" tabindex="-1"><span class="rc-dot"></span><span class="rc-l" data-i="roleT">Peranan</span><b id="roleName"></b><svg class="rc-chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rc-x" id="roleClr" aria-label="Kosongkan peranan" tabindex="-1">×</button></div>
+  <div class="rolemenu" id="roleMenu" role="menu" hidden></div></div>
+ <div class="lmenu" id="lmenu"><button type="button" class="lbtn" id="lbtn" aria-haspopup="true" aria-expanded="false" aria-controls="lpop" aria-label="Bahasa / Language / 语言"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8z"/></svg><span id="lcur">BM</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="lpop lang" id="lpop" role="menu" hidden><button type="button" role="menuitemradio" aria-checked="true" data-l="ms" class="on" lang="ms">Bahasa Melayu</button><button type="button" role="menuitemradio" aria-checked="false" data-l="en" lang="en">English</button><button type="button" role="menuitemradio" aria-checked="false" data-l="zh" lang="zh">中文</button></div></div>
+<div class="navmenu" id="bkMenu" role="menu" hidden>
+  <button type="button" role="menuitem" data-sec="bkPeta"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="talH">Peta Bakat Halal Johor</span></button>
+  <button type="button" role="menuitem" data-sec="bkKerja"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5.5h6V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="bkJ">Cari Kerja</span></button>
+  <button type="button" role="menuitem" data-sec="bkKursus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5zM7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="bkK">Cari Kursus</span></button>
+ </div>
+</div></nav>
+
 <section class="landing band" id="home"><div class="wrap">
-  <div class="logo"><img src="assets/logo-h.png" alt="Halal GeoTracker JS-SEZ Johor" width="900" height="226"></div>
+  <div class="logo" id="heroLogo" role="img" aria-label="Halal GeoTracker JS-SEZ Johor"><svg class="lglobe" viewBox="0 0 226 226" aria-hidden="true">
+  <defs><mask id="lgDashMask"><path class="lg-reveal" d="M66 67 Q101 76 126 104" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" pathLength="100"/></mask></defs>
+  <g class="lg-lines" fill="none" stroke-width="2.6"><ellipse cx="112.5" cy="112.5" rx="40" ry="101"/><path d="M10 112.5H215"/></g>
+  <circle class="lg-ring" cx="112.5" cy="112.5" r="103.8" fill="none" stroke-width="6.8"/>
+  <circle class="lg-dot" cx="58.5" cy="63" r="11"/>
+  <path class="lg-dash" d="M66 67 Q101 76 126 104" fill="none" stroke="#d0102e" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="9 7" mask="url(#lgDashMask)"/>
+  <ellipse class="lg-shadow" cx="159" cy="187" rx="12" ry="3.2" fill="#0b2a6f" opacity="0"/>
+  <g class="lg-pin">
+    <path d="M159 187C150 173 122.5 151 122.5 126.5a36.5 36.5 0 1 1 73 0C195.5 151 168 173 159 187z" fill="#d0102e"/>
+    <g class="lg-moon" fill="#fff">
+      <path d="M150.6 113.5a16.5 16.5 0 1 0 17.4 23.6 13.2 13.2 0 1 1-17.4-23.6z"/>
+      <path d="m171 120.5 1.9 4.2 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4 2.4 1-4.5-3.4-3 4.6-.4z"/>
+    </g>
+  </g>
+</svg><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-text-dark.png"><img src="assets/logo-text.png" alt="" width="674" height="226"></picture></div>
  <div class="tagl"><div class="z">连接柔佛清真人才 · 供应与物流</div><div class="b">Menghubungkan Bakat, Bekalan &amp; Logistik Halal Johor</div><div class="e">Connecting Johor's Halal Talent, Supply &amp; Logistics</div></div>
- <div class="lang" role="group" aria-label="Bahasa"><button data-l="zh">中文</button><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
- </div><div class="tlband"><div class="wrap">
- <h2 data-i="tlH">Perjalanan Halal Johor</h2>
- <ol class="tl" id="tl"></ol>
- <p class="swipe" data-i="swipe">Leret untuk lihat semua →</p>
- </div></div><div class="wrap">
- <h2 data-i="who">Siapa anda?</h2>
+ <h2 data-i="who">Siapa Anda?</h2>
  <div class="roles">
-  <button class="role" data-role="inv" style="--c:#0b2a6f"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#0b2a6f" opacity=".14"/><rect x="20" y="30" width="40" height="28" rx="4" fill="#0b2a6f"/><rect x="32" y="22" width="16" height="10" rx="3" fill="none" stroke="#0b2a6f" stroke-width="4"/><rect x="20" y="40" width="40" height="4" fill="#fff" opacity=".6"/></svg><h3 data-i="r1">Pelabur</h3><p data-i="r1p">Buka cawangan halal di Johor.</p><span class="go" data-i="enter">Masuk →</span></button>
+  <button class="role" data-role="inv" style="--c:#0b2a6f"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="currentColor" opacity=".14"/><rect x="20" y="30" width="40" height="28" rx="4" fill="currentColor"/><rect x="32" y="22" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="40" width="40" height="4" fill="#fff" opacity=".6"/></svg><h3 data-i="r1">Pelabur</h3><p data-i="r1p">Buka cawangan halal di Johor.</p><span class="go" data-i="enter">Masuk →</span></button>
   <button class="role" data-role="job" style="--c:#d0102e"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#d0102e" opacity=".14"/><circle cx="40" cy="30" r="10" fill="#d0102e"/><path d="M22 60c2-11 9-16 18-16s16 5 18 16z" fill="#d0102e"/><path d="M52 22l4 4 8-8" stroke="#d7262b" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3 data-i="r2">Pencari Kerja</h3><p data-i="r2p">Cari kerja halal yang sepadan.</p><span class="go" data-i="enter">Masuk →</span></button>
   <button class="role" data-role="biz" style="--c:#2f62c8"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#2f62c8" opacity=".14"/><path d="M18 34l6-12h32l6 12z" fill="#2f62c8"/><rect x="22" y="34" width="36" height="24" fill="none" stroke="#2f62c8" stroke-width="4"/><rect x="34" y="44" width="12" height="14" fill="#2f62c8"/></svg><h3 data-i="r3">Peniaga / PKS</h3><p data-i="r3p">Cari pembekal, rakan dan logistik.</p><span class="go" data-i="enter">Masuk →</span></button>
   <button class="role" data-role="trv" style="--c:#e0475e"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#e0475e" opacity=".14"/><path d="M40 16c-9 0-16 7-16 16 0 12 16 30 16 30s16-18 16-30c0-9-7-16-16-16z" fill="#e0475e"/><path d="M33 31h14M36 26v10M44 26v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3 data-i="r4">Pelancong</h3><p data-i="r4p">Cari makanan halal berdekatan.</p><span class="go" data-i="enter">Masuk →</span></button>
  </div>
+ </div><div class="tlband"><div class="wrap">
+ <h2 data-i="tlH">Perjalanan Halal Johor</h2>
+ <ol class="tl" id="tl"></ol>
+ <p class="swipe" data-i="swipe">Leret untuk lihat →</p>
+ </div></div><div class="wrap">
  <p class="s" style="margin:40px auto 10px;font-weight:600" data-i="dev">Dibangunkan oleh</p>
  <div class="partners land-p"><img src="assets/utm.png" alt="Universiti Teknologi Malaysia" width="600" height="203"><img src="assets/cfirst.png" alt="CFiRST UTM" width="200" height="200"></div>
- <div class="sdgs" aria-label="Sustainable Development Goals"><div class="sdg" style="background:#C5192D"><span class="n">4</span><span class="t">QUALITY EDUCATION</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30h26v34H20zM54 30h26v34H54z" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 26v42" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sdg" style="background:#A21942"><span class="n">8</span><span class="t">DECENT WORK AND ECONOMIC GROWTH</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 66h64M24 58l14-14 10 8 22-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 30h8v8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sdg" style="background:#FD6925"><span class="n">9</span><span class="t">INDUSTRY, INNOVATION AND INFRASTRUCTURE</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22l26 14v28L50 78 24 64V36z M24 36l26 14 26-14M50 50v28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sdg" style="background:#19486A"><span class="n">17</span><span class="t">PARTNERSHIPS FOR THE GOALS</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 5"/><circle cx="50" cy="50" r="8" fill="#fff"/></svg></div></div>
+ <section class="sdgbox" aria-labelledby="sdgH"><h3 id="sdgH" data-i="sdgH">Kami Menyokong Matlamat Pembangunan Mampan (SDG)</h3><ul class="sdgl"><li><img src="assets/sdg/goal-4.png" alt="Sustainable Development Goal 4: Quality Education" width="88" height="88" loading="lazy"><p data-i="sdg4">Menunjukkan laluan latihan dan pensijilan halal, seperti Eksekutif Halal dan Juruaudit Halal Dalaman, mengikut jurang kemahiran setiap orang.</p></li><li><img src="assets/sdg/goal-8.png" alt="Sustainable Development Goal 8: Decent Work and Economic Growth" width="88" height="88" loading="lazy"><p data-i="sdg8">Menghubungkan bakat halal tempatan dengan syarikat bersijil yang wajib melantik staf halal.</p></li><li><img src="assets/sdg/goal-9.png" alt="Sustainable Development Goal 9: Industry, Innovation and Infrastructure" width="88" height="88" loading="lazy"><p data-i="sdg9">Memetakan pembekal, logistik dan jurang bekalan halal untuk membantu pelaburan di JS-SEZ.</p></li><li><img src="assets/sdg/goal-17.png" alt="Sustainable Development Goal 17: Partnerships for the Goals" width="88" height="88" loading="lazy"><p data-i="sdg17">Menghimpunkan universiti, industri dan agensi halal dalam satu platform, menggunakan data awam JAKIM.</p></li></ul><p class="s sdgn"><span data-i="sdgD">Penggunaan ikon SDG tidak bermakna Pertubuhan Bangsa-Bangsa Bersatu menyokong projek ini atau aktivitinya. Kandungan laman ini tidak diluluskan oleh PBB dan tidak mencerminkan pandangan PBB, pegawainya atau Negara Anggotanya.</span> <a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener" data-i="sdgL1">Matlamat Pembangunan Mampan PBB</a> · <a href="https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf" target="_blank" rel="noopener" data-i="sdgL2">Garis panduan penggunaan logo dan ikon SDG PBB (PDF)</a></p></section>
  <p class="s" style="margin:14px auto 0" data-i="r0">Prototaip Johor Innovation Challenge 2026 · UTM CFiRST · Data Direktori Halal JAKIM</p>
 </div></section>
 
-<nav><div class="wrap">
- <img class="navlogo" src="assets/logo-h.png" alt="Halal GeoTracker" width="900" height="226"><span class="partners nav-p"><img src="assets/utm.png" alt="UTM" width="600" height="203"><img src="assets/cfirst.png" alt="CFiRST" width="200" height="200"></span>
- <button class="homebtn" id="roleBtn" aria-label="Laman utama"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span data-i="home">Utama</span></button>
- <a href="#peta" data-i="m1">Peta Halal</a><a href="#skim" data-i="m2">Direktori Skim</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a><a href="#bakat" data-i="m4">Bakat Halal</a><a href="#logistik" data-i="m5">Logistik Halal</a><a href="#pelabur" data-i="m6">Investor Gateway</a><a href="#team" data-i="m7">Pasukan Penyelidik</a>
- <div class="lang" role="group" aria-label="Bahasa"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
-</div></nav>
 
 <main>
 <section class="band mod" id="peta"><div class="wrap">
  <h2 data-i="m1h">Peta Halal</h2>
- <p class="lead" data-i="m1p">Zum masuk untuk lihat setiap syarikat. Bulatan merah = jurang logistik halal.</p>
+ <p class="lead no-trv" data-i="m1p">Zum masuk untuk melihat setiap syarikat. Bulatan merah menandakan daerah yang mempunyai jurang logistik halal.</p>
+ <p class="lead trv-only"><span data-i="trvP">Kedai makan dan premis makanan bersijil halal JAKIM di Johor. Tekan butang untuk cari yang paling dekat dengan anda.</span> <a href="#peta" id="trvExit" data-i="trvX">Lihat peta penuh</a></p>
+ <p class="maphint"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span data-i="pickp">Klik mana-mana titik pada peta untuk lihat skim, status sijil, personel halal dan produk.</span></p>
  <div class="ctl">
+  <div class="trv-only nearbtn"><button class="pri" id="nearGo" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/></svg><span id="nearBtnT">Cari Kedai Halal Dekat Saya</span></button></div>
   <div><label for="fZone" data-i="lDist">Daerah</label><select id="fZone"></select></div>
   <div><label for="fSch" data-i="lSch">Skim halal</label><select id="fSch"></select></div>
-  <div style="align-self:end"><button id="gapBtn" class="on" aria-pressed="true" data-i="gapB">Tunjuk jurang</button></div>
+  <div style="align-self:end" class="no-trv"><button id="gapBtn" class="on" aria-pressed="true">Sembunyi Jurang</button></div>
  </div>
  <div class="grid2">
   <div><div class="mapbox" id="map" role="region" aria-label="Peta Johor"></div><div class="legend" id="legend"></div></div>
   <div>
-   <div class="card" id="info"><h3 data-i="pick">Pilih satu titik</h3><p class="s" data-i="pickp">Klik mana-mana titik pada peta untuk lihat skim, status sijil, personel halal dan produk.</p></div>
-   <div class="card" style="margin-top:12px"><h3 data-i="gapH">Jurang yang dikesan</h3><div id="gaps" class="list"></div></div>
+   <div class="card trv-only" id="nearMe" style="margin-bottom:12px" aria-live="polite"><h3 id="nearH0">Kedai Halal Terdekat</h3><p class="s" style="margin:0" id="nearP0">Tekan butang di atas untuk cari yang paling dekat. Lokasi anda hanya digunakan dalam pelayar ini dan tidak disimpan.</p></div>
+   <div class="card" id="info" hidden></div>
+   <div class="card no-trv" style="margin-top:12px"><h3 data-i="gapH">Jurang yang Dikesan</h3><div id="gaps" class="list"></div></div>
   </div>
  </div>
 </div></section>
 
 <section class="band mod" id="skim"><div class="wrap">
- <h2 data-i="m2h">Direktori Skim</h2>
- <p class="lead" data-i="m2p">Cari vendor, pesaing dan rakan kongsi ikut skim halal.</p>
+ <h2 data-i="m2h">Semak Sijil Halal</h2>
+ <p class="lead" data-i="m2p">Semak sama ada syarikat atau kedai bersijil halal JAKIM, dan cari vendor serta rakan kongsi ikut skim.</p>
  <div class="ctl" style="grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(160px,1fr))">
-  <div><label for="q" data-i="lQ">Carian</label><input id="q" placeholder="sos cili Pasir Gudang"></div>
+  <div><label for="q" data-i="lQ">Carian</label><input id="q" type="search" enterkeyhint="search" placeholder="Cari ikut nama syarikat, produk, ramuan atau lokasi"></div>
   <div><label for="dSch" data-i="lSch">Skim halal</label><select id="dSch"></select></div>
-  <div><label for="dSort" data-i="lSort">Susun ikut</label><select id="dSort"><option value="rel" data-i="oRel">Paling berkaitan</option><option value="name" data-i="oName">Nama</option><option value="exp" data-i="oExp">Sijil tamat dahulu</option></select></div>
+  <div><label for="dSort" data-i="lSort">Susun ikut</label><select id="dSort"><option value="rel" data-i="oRel">Paling berkaitan</option><option value="name" data-i="oName">Nama</option><option value="exp" data-i="oExp">Tarikh tamat sijil (terdekat dahulu)</option></select></div>
  </div>
- <div class="chips" id="schChips"></div>
  <p class="s" id="dCount"></p>
- <div class="scroll"><table class="stack"><thead><tr><th data-i="tN">Syarikat</th><th data-i="tS">Skim</th><th data-i="tA">Kawasan</th><th data-i="tP">Produk / perkhidmatan</th><th data-i="tE">Sijil halal</th></tr></thead><tbody id="dir"></tbody></table></div>
+ <div class="scroll"><table class="stack dirt"><thead><tr><th data-i="tN">Syarikat</th><th data-i="tS">Skim</th><th data-i="tA">Kawasan</th><th data-i="tP">Produk / perkhidmatan</th><th data-i="tE">Sijil halal</th></tr></thead><tbody id="dir"></tbody></table></div>
 </div></section>
 
 <section class="band mod" id="bahan"><div class="wrap">
  <h2 data-i="m3h">Cari Bahan Mentah</h2>
  <p class="lead" data-i="m3p">Tulis ramuan, dapatkan pembekal halal berdekatan.</p>
- <div class="grid2">
-  <div class="card">
-   <label for="ing" data-i="lIng">Ramuan atau senarai pada label</label>
-   <textarea id="ing" rows="3">Tepung gandum, sos cili, gula, kicap</textarea>
-   <div class="chips"><button data-ex="Gelatin (E441), gula, perisa vanila">Label gula-gula</button><button data-ex="面粉, 鸡肉, 酱油">中文 label</button><button data-ex="Chicken, spices, cold storage">EN label</button></div>
-   <div class="ctl"><div><label for="near" data-i="lNear">Dekat dengan</label><select id="near"></select></div><div style="align-self:end"><button class="pri" id="ingGo" data-i="go">Cari pembekal</button></div></div>
-   
-  </div>
-  <div id="ingOut" class="list"></div>
- </div>
+ <div class="card ingbox"><div class="ingf">
+  <div class="ingq"><label for="ing" data-i="lIng">Ramuan atau senarai pada label</label><textarea id="ing" rows="1" autocapitalize="sentences" spellcheck="false" placeholder="Cth: Tepung gandum, gula, kicap"></textarea></div>
+  <div><label for="near" data-i="lNear">Dekat dengan</label><select id="near"></select></div>
+  <div class="ingb"><button class="pri" id="ingGo" type="button" data-i="go">Cari Pembekal</button></div>
+ </div><p class="s ingn" data-i="ingN">Pisahkan ramuan dengan koma, kemudian tekan Enter atau Cari Pembekal. Boleh taip dalam BM, English atau 中文.</p></div>
+ <div id="ingOut" class="ingres" aria-live="polite"></div>
 </div></section>
 
 <section class="band mod" id="bakat"><div class="wrap">
  <h2 data-i="m4h">Bakat Halal</h2>
  <p class="lead" data-i="m4p">Semak kelayakan anda, lihat syarikat yang wajib ada staf halal.</p>
+ <div class="bkgo"><button type="button" class="bkt" data-go="bkKerja"><span class="bki"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5.5h6V8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="bkx"><b data-i="bkJ">Cari Kerja</b><span data-i="bkJp">Syarikat bersijil berdekatan yang perlukan staf halal</span></span><svg class="bka" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bkt" data-go="bkKursus"><span class="bki"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5zM7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="bkx"><b data-i="bkK">Cari Kursus</b><span data-i="bkKp">Kursus untuk layak jadi Eksekutif, Penyelia atau Juruaudit Halal</span></span><svg class="bka" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  <div class="stats" id="pool" style="color:var(--ink)"></div>
- <h3 style="margin-top:26px" data-i="talH">Peta Bakat Halal Johor</h3>
+ <h3 class="sech" id="bkPeta" data-i="talH">Peta Bakat Halal Johor</h3>
  <p class="s" data-i="talP">Tekan daerah untuk lihat bakat halal di situ.</p>
  <div class="grid2 tmap">
   <div><div class="mapbox tbox" id="tmap" role="region" aria-label="Peta bakat halal ikut daerah"></div><div class="legend" id="tleg"></div></div>
   <div class="card tpanel"><div id="tHead"></div><div id="talent" class="list"></div></div>
  </div>
  <div class="card" style="margin:16px 0;border-color:var(--g2)"><b data-i="cohortH">22 graduan Juruaudit Halal Dalaman, UTM CFiRST × JHDC (Ogos 2026)</b><p class="s" style="margin:4px 0 0" data-i="cohortP">Nama tidak dipaparkan.</p></div>
- <div class="grid2">
+ <h3 class="sech" id="bkKerjaH" data-i="bkJ">Cari Kerja</h3><p class="s" data-i="bkJs">Isi profil anda, kemudian lihat syarikat bersijil berdekatan yang perlukan staf halal.</p>
+ <div class="grid2" id="bkKerja">
   <div class="card">
-   <h3 data-i="profH">Profil saya</h3>
+   <h3 data-i="profH">Konfigurasi Profil Saya</h3><p class="s profcap" data-i="profP">Kemas kini butiran ini supaya kami dapat padankan anda dengan kerja halal dan tunjukkan kelayakan yang masih anda perlukan.</p>
    <div class="ctl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
     <div><label for="pRole" data-i="lRole">Jawatan diminati</label><select id="pRole"><option>Eksekutif Halal</option><option>Penyelia Halal</option><option>Juruaudit Halal Dalaman</option></select></div>
     <div><label for="pArea" data-i="lArea">Kawasan tinggal</label><select id="pArea"></select></div>
     <div><label for="pExp" data-i="lExp">Pengalaman halal (tahun)</label><input id="pExp" type="number" min="0" max="40" value="1"></div>
    </div>
    <div id="quals" class="list" style="gap:4px"></div>
-   <button class="pri" id="matchGo" style="margin-top:12px" data-i="match">Padankan saya</button>
+   <button class="pri" id="matchGo" style="margin-top:12px" data-i="match">Padankan Saya</button>
   </div>
-  <div><h3 data-i="vacH">Kelayakan saya &amp; syarikat berdekatan</h3><div id="vac" class="list"></div></div>
+  <div><h3 data-i="vacH">Kelayakan Saya &amp; Syarikat Berdekatan</h3><div id="vac" class="list"></div></div>
  </div>
+ <h3 class="sech" id="bkKursusH" data-i="bkK">Cari Kursus</h3><p class="s" data-i="kurP">Kursus yang diperlukan atau disyorkan untuk jawatan halal (MPPHM 2020; MHMS 2020). Hubungi UTM CFiRST untuk tarikh dan yuran.</p>
+ <div class="card" id="bkKursus"><div id="kursus" class="list"></div><p class="s" style="margin:10px 0 0"><a href="https://research.utm.my/cfirst/" target="_blank" rel="noopener">UTM CFiRST ↗</a></p></div>
 
 </div></section>
 
@@ -232,11 +485,16 @@ nav{box-shadow:0 2px 10px rgba(0,0,0,.06)}nav .wrap{max-width:1300px}.rolebtn{fl
  <div class="grid2">
   <div class="steps" id="steps"></div>
   <div class="card">
-   <h3 data-i="botH">Tanya pembantu halal</h3>
+   <div class="bothead"><div class="bottxt"><h3 data-i="botH">Tanya Pembantu Halal</h3>
+   <p class="s botsub" data-i="botSub">Tanya soalan tentang prosedur pensijilan halal (SPHM) di Malaysia.</p></div>
+   <figure class="botfig"><img src="assets/officers.svg?v=3" alt="Ilustrasi dua pegawai halal: wanita bertudung dan lelaki bersongkok" width="260" height="170"><figcaption><span lang="ms">Pegawai halal maya anda</span><span lang="en">Your virtual halal officer</span><span lang="zh">您的虚拟清真官员</span></figcaption></figure></div>
+   <div id="edge-chat" class="edgechat" aria-label="Pembantu Halal" aria-busy="true"><div class="edgesk"><i class="sk-av"></i><i class="sk-t"></i><i class="sk-h"></i><i class="sk-h sk-h2"></i><i class="sk-l"></i><i class="sk-l"></i><i class="sk-l"></i><i class="sk-l sk-l2"></i><div class="edgeload" role="status"><span data-i="botLoad">Memuatkan Pembantu Halal…</span> <b class="edgepct">0%</b><span class="edgebar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></span></div><i class="sk-in"></i></div></div>
+   <div id="botLegacy" hidden>
    <div class="chat" id="chat" aria-live="polite"></div>
    <div class="chips" id="qs"></div>
    <form id="askF" style="display:flex;gap:8px"><input id="ask" aria-label="Soalan" placeholder="Taip soalan…"><button class="pri" data-i="send">Hantar</button></form>
-   <p class="s" style="margin-top:8px" data-i="botN">Sila sahkan dengan JAKIM/JAINJ.</p>
+   </div>
+   <p class="s botnote" data-i="botN">Pembantu AI prototaip ini boleh tersilap. Jawapannya hanya berdasarkan MPPHM 2020 dan MHMS 2020 (JAKIM), yang mungkin tidak terkini, dan bukan nasihat rasmi atau nasihat undang-undang. Sila sahkan dengan JAKIM atau JAINJ sebelum membuat sebarang keputusan.</p>
   </div>
  </div>
 </div></section>
@@ -248,19 +506,18 @@ nav{box-shadow:0 2px 10px rgba(0,0,0,.06)}nav .wrap{max-width:1300px}.rolebtn{fl
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap">
- <img class="flogo" src="assets/logo-h-rev.png" alt="Halal GeoTracker JS-SEZ" width="900" height="233">
- <h3>UTM CFiRST</h3>
- <p data-i="foot1">Pasukan: Norlila binti Amin Chng (ketua), Tyler Chok Ke Qing, Chua Kai Loon. Mentor: PM Dr Aminudin bin Hehsan, PM Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.</p>
- <p data-i="foot2">Sumber data: Direktori Halal JAKIM (halal.gov.my), dikemas kini 3 Dis 2026; sampel demo kira-kira 15 entiti setiap skim, bukan semua syarikat di Johor. Lokasi ialah anggaran ikut poskod. Sempadan daerah: geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap. Semak status sijil terkini di laman rasmi JAKIM.</p>
-</div></footer>
+<footer><div class="wrap fgrid">
+ <div class="fcol fbrand"><img class="flogo" src="assets/logo-h-rev.png" alt="Halal GeoTracker JS-SEZ" width="900" height="233"><h3>UTM CFiRST</h3><p data-i="foot1">Pasukan: Norlila binti Amin Chng (ketua), Tyler Chok Ke Qing, Chua Kai Loon. Mentor: PM Dr Aminudin bin Hehsan, PM Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.</p></div>
+ <div class="fcol"><h4 data-i="fData">Sumber Data</h4><p data-i="foot2">Sumber data: Direktori Halal JAKIM (halal.gov.my), dikemas kini 3 Dis 2026; sampel demo kira-kira 15 entiti setiap skim, bukan semua syarikat di Johor. Lokasi ialah anggaran ikut poskod. Sempadan daerah: geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap. Semak status sijil terkini di laman rasmi JAKIM.</p></div>
+ <div class="fcol"><h4 data-i="fSdg">Matlamat Pembangunan Mampan</h4><p><span data-i="sdgD">Penggunaan ikon SDG tidak bermakna Pertubuhan Bangsa-Bangsa Bersatu menyokong projek ini atau aktivitinya. Kandungan laman ini tidak diluluskan oleh PBB dan tidak mencerminkan pandangan PBB, pegawainya atau Negara Anggotanya.</span> <a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener" data-i="sdgL1">Matlamat Pembangunan Mampan PBB</a> · <a href="https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf" target="_blank" rel="noopener" data-i="sdgL2">Garis panduan penggunaan logo dan ikon SDG PBB (PDF)</a></p></div>
+</div><div class="wrap fbot"><span data-i="r0">Prototaip Johor Innovation Challenge 2026 · UTM CFiRST · Data Direktori Halal JAKIM</span></div></footer>
 
 <script src="vendor/leaflet.js"></script><script src="vendor/leaflet.markercluster.js"></script>
 <script>
 {
 const T={
-en:{talH:"Johor Halal Talent Map",talP:"Tap a district to see its halal talent.",oAll:"All",oWh:"Warehousing",oTr:"Transport",home:"Home",m7:"Research Team",dev:"Developed by",swipe:"Swipe to see all →",tlH:"Johor's halal journey",who:"Who are you?",r1:"Investor",r1p:"Open a halal branch in Johor.",r2:"Job Seeker",r2p:"Find a matching halal job.",r3:"Business / SME",r3p:"Find suppliers, partners and logistics.",r4:"Traveller",r4p:"Find halal food nearby.",enter:"Enter →",chg:"← Change role",r0:"Johor Innovation Challenge 2026 prototype · UTM CFiRST · JAKIM Halal Directory data",demo:"Prototype · real JAKIM Halal Directory data (199-entry sample) · locations approximate by postcode",title:"Halal GeoTracker JS-SEZ: Connecting Johor's Halal Talent, Supply & Logistics",sub:"One map to find halal suppliers, halal workers and halal logistics in Johor Bahru, in Bahasa Melayu, English and 中文.",st1:"halal-certified companies in Johor, 2030 target (The Star, Sep 2025; PKHNJ 2030)",st2:"JS-SEZ investment approved, Jan 2025 to Jun 2026 (The Star, Nov 2026)",st3:"estimated new halal jobs by 2030 (team estimate)",st4:"companies in the Johor Bahru pilot (RM10,000 seed fund)",m1:"Halal Map",m2:"Scheme Directory",m3:"Find Raw Materials",m4:"Halal Talent",m5:"Halal Logistics",m6:"Investor Gateway",m1h:"Halal Map",m1p:"Zoom in to see each company. Red ring = halal logistics gap.",lDist:"District",lZone:"JS-SEZ flagship zone",lSch:"Halal scheme",gapB:"Show gaps",pick:"Pick a point",pickp:"Click any point on the map to see its scheme, certificate status, halal personnel and products.",gapH:"Gaps found",gapN:"Prototype: a simple demand-versus-supply count per area. Full version: geospatial clustering on real data.",m2h:"Scheme Directory",m2p:"Find vendors, competitors and partners by halal scheme.",lQ:"Search",lSort:"Sort by",oRel:"Most relevant",oName:"Name",oExp:"Certificate expiring first",tN:"Company",tS:"Scheme",tA:"Area",tP:"Products / services",tE:"Halal certificate",m3h:"Find Raw Materials",m3p:"Type an ingredient, get nearby halal suppliers.",lIng:"Ingredient or label list",lNear:"Near",go:"Find suppliers",m3n:"Prototype: trilingual keyword matching. Full version: a language model reads label photos and matches ingredients to MYeHALAL records.",m4h:"Halal Talent",m4p:"Check your qualifications, see companies that must hire halal staff.",cohortH:"22 Internal Halal Auditor graduates, UTM CFiRST × JHDC (Aug 2026)",cohortP:"Names not shown.",profH:"My profile",lRole:"Role wanted",lArea:"Home area",lExp:"Halal experience (years)",match:"Match me",vacH:"My qualifications & nearby companies",m5h:"Halal Logistics",m5p:"Choose from and to, get the best providers.",lFrom:"From area",lTo:"To destination",lType:"Service",lCap:"Minimum capacity (pallets)",m5n:"Distances are straight-line estimates. Johor 2026 policy: producers, importers and exporters seeking Malaysian halal certification must use Johor's halal logistics facilities (UTM News, 29 Jul 2026).",m6h:"Investor Gateway",m6p:"6 steps to open a halal business in Johor.",botH:"Ask the halal assistant",send:"Send",botN:"Please confirm with JAKIM/JAINJ.",foot1:"Team: Norlila binti Amin Chng (lead), Tyler Chok Ke Qing, Chua Kai Loon. Mentors: Assoc Prof Dr Aminudin bin Hehsan, Assoc Prof Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.",foot2:"Data source: JAKIM Halal Directory (halal.gov.my), updated 3 Dec 2026; demo sample of about 15 entries per scheme, not every company in Johor. Locations are approximate by postcode. District boundaries: geoBoundaries (CC BY 4.0). Map: © OpenStreetMap. Check current certificate status on JAKIM's official site."},
-zh:{talH:"柔佛清真人才地图",talP:"点击县区查看当地清真人才。",oAll:"全部",oWh:"仓储",oTr:"运输",home:"主页",m7:"研究团队",dev:"开发单位",swipe:"滑动查看全部 →",tlH:"柔佛清真发展历程",who:"您是谁？",r1:"投资者",r1p:"在柔佛开设清真分公司。",r2:"求职者",r2p:"寻找合适的清真职位。",r3:"商家 / 中小企业",r3p:"寻找供应商、伙伴和物流。",r4:"旅客",r4p:"寻找附近的清真美食。",enter:"进入 →",chg:"← 更换身份",r0:"2026 柔佛创新挑战赛原型 · UTM CFiRST · JAKIM 清真名录数据",demo:"原型 · JAKIM 清真名录真实数据（199 条样本）· 位置按邮编估算",kicker:"2026 柔佛创新挑战赛 · 问题陈述 3：JS-SEZ 产业人才",title:"Halal GeoTracker JS-SEZ：连接柔佛清真人才、供应与物流",sub:"一张地图，找到新山的清真供应商、清真人才和清真物流。支持马来文、英文和中文。",st1:"柔佛清真认证公司，2030 年目标（The Star 2025年9月；PKHNJ 2030）",st2:"JS-SEZ 已批准投资，2025年1月至2026年6月（The Star 2026年11月）",st3:"预计到 2030 年新增清真岗位（团队估算）",st4:"新山试点公司数量（RM10,000 种子基金）",m1:"清真地图",m2:"认证类别目录",m3:"查找原料",m4:"清真人才",m5:"清真物流",m6:"投资者入口",m1h:"清真地图",m1p:"放大查看每家公司。红圈 = 清真物流缺口。",lDist:"县",lZone:"JS-SEZ 旗舰区",lSch:"清真认证类别",gapB:"显示缺口",pick:"请选择一个点",pickp:"点击地图上的任意点，查看认证类别、证书状态、清真人员和产品。",gapH:"发现的缺口",gapN:"原型：按地区简单比较需求与供应。完整版：基于真实数据的地理空间聚类。",m2h:"认证类别目录",m2p:"按清真认证类别寻找供应商、竞争者和合作伙伴。",lQ:"搜索",lSort:"排序",oRel:"最相关",oName:"名称",oExp:"证书最先到期",tN:"公司",tS:"类别",tA:"地区",tP:"产品 / 服务",tE:"清真证书",m3h:"查找原料",m3p:"输入成分，找到附近的清真供应商。",lIng:"成分或标签内容",lNear:"靠近",go:"查找供应商",m3n:"原型：三语关键词匹配。完整版：由语言模型读取标签照片并与 MYeHALAL 记录匹配。",m4h:"清真人才",m4p:"检查您的资格，查看必须配备清真人员的公司。",cohortH:"22 名内部清真审核员毕业生，UTM CFiRST × JHDC（2026年8月）",cohortP:"不显示姓名。",profH:"我的档案",lRole:"意向职位",lArea:"居住地区",lExp:"清真工作经验（年）",match:"为我匹配",vacH:"我的资格与附近公司",m5h:"清真物流",m5p:"选择起点和终点，获得最佳服务商。",lFrom:"出发地区",lTo:"目的地",lType:"服务",lCap:"最低容量（托盘）",m5n:"距离为直线估算。柔佛 2026 年政策：申请马来西亚清真认证的生产商、进口商和出口商须使用柔佛清真物流设施（UTM News, 2026年7月29日）。",m6h:"投资者入口",m6p:"在柔佛开展清真业务的 6 个步骤。",botH:"咨询清真助手",send:"发送",botN:"请向 JAKIM/JAINJ 确认。",foot1:"团队：Norlila binti Amin Chng（负责人）、Tyler Chok Ke Qing、Chua Kai Loon。导师：Aminudin bin Hehsan 副教授博士、Mohammad Naqib bin Hamdan 副教授博士、Muhamad Zulhilmi bin Zailani 博士。",foot2:"数据来源：JAKIM 清真名录（halal.gov.my），2026年12月3日更新；演示样本每个类别约 15 条，并非柔佛所有公司。位置按邮编估算。县界：geoBoundaries（CC BY 4.0）。地图：© OpenStreetMap。最新证书状态请查阅 JAKIM 官方网站。"}};
+en:{botSub:"Ask about halal certification (SPHM) procedures in Malaysia.",botLoad:"Loading the Halal Assistant…",bkJs:"Fill in your profile, then see nearby certified companies that need halal staff.",trvX:"See full map",roleT:"Role",roleX:"Clear role",ingN:"Separate ingredients with commas, then press Enter or Find Suppliers. Type in BM, English or 中文.",fData:"Data sources",fSdg:"Sustainable Development Goals",bkJ:"Find a Job",bkJp:"Certified companies nearby that need halal staff",bkK:"Find a Course",bkKp:"Courses to qualify as a Halal Executive, Supervisor or Auditor",kurH:"Halal Courses",kurP:"Courses required or recommended for halal roles (MPPHM 2020; MHMS 2020). Contact UTM CFiRST for dates and fees.",sdgH:"We Support the Sustainable Development Goals",sdgD:"The use of the SDG icons does not imply endorsement by the United Nations of this project or its activities. The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States.",sdgL1:"UN Sustainable Development Goals",sdgL2:"UN guidelines for the SDG logo and icons (PDF)",sdg4:"Shows halal training and certification paths, such as Halal Executive and Internal Halal Auditor, based on each person's skill gaps.",sdg8:"Connects local halal talent with certified companies that are required to appoint halal staff.",sdg9:"Maps halal suppliers, logistics and supply gaps to guide investment in the JS-SEZ.",sdg17:"Brings universities, industry and halal agencies together on one platform, using JAKIM's public data.",nearB:"Find Halal Food Near Me",trvP:"JAKIM halal-certified restaurants and food premises in Johor. Tap the button to find the closest to you.",nearH:"Nearest Halal Food",nearP:"Tap “Find halal food near me”. Your location is only used in this browser and is not saved.",talH:"Johor Halal Talent Map",talP:"Tap a district to see its halal talent.",oAll:"All",oWh:"Warehousing",oTr:"Transport",home:"Home",m7:"Research Team",dev:"Developed by",swipe:"Swipe to view →",tlH:"Johor's Halal Journey",who:"Who Are You?",r1:"Investor",r1p:"Open a halal branch in Johor.",r2:"Job Seeker",r2p:"Find a matching halal job.",r3:"Business / SME",r3p:"Find suppliers, partners and logistics.",r4:"Traveller",r4p:"Find halal food nearby.",enter:"Enter →",chg:"← Change role",r0:"Johor Innovation Challenge 2026 prototype · UTM CFiRST · JAKIM Halal Directory data",demo:"Data source: JAKIM Halal Directory · updated 3 Dec 2026",title:"Halal GeoTracker JS-SEZ: Connecting Johor's Halal Talent, Supply & Logistics",sub:"One map to find halal suppliers, halal workers and halal logistics in Johor Bahru, in Bahasa Melayu, English and 中文.",st1:"halal-certified companies in Johor, 2030 target (The Star, Sep 2025; PKHNJ 2030)",st2:"JS-SEZ investment approved, Jan 2025 to Jun 2026 (The Star, Nov 2026)",st3:"estimated new halal jobs by 2030 (team estimate)",st4:"companies in the Johor Bahru pilot (RM10,000 seed fund)",m1:"Halal Map",m2:"Check Halal Certificate",m3:"Find Raw Materials",m4:"Halal Talent",m5:"Halal Logistics",m6:"Investor Gateway",m1h:"Halal Map",m1p:"Zoom in to see each company. Red circles mark districts with a halal logistics gap.",lDist:"District",lZone:"JS-SEZ flagship zone",lSch:"Halal scheme",gapB:"Show Gaps",pick:"Pick a Point",pickp:"Click any point on the map to see its scheme, certificate status, halal personnel and products.",gapH:"Gaps Found",gapN:"Prototype: a simple demand-versus-supply count per area. Full version: geospatial clustering on real data.",m2h:"Check Halal Certificate",m2p:"Check whether a company or shop is JAKIM halal-certified, and find vendors and partners by scheme.",lQ:"Search",lSort:"Sort by",oRel:"Most relevant",oName:"Name",oExp:"Expiry date (soonest first)",tN:"Company",tS:"Scheme",tA:"Area",tP:"Products / services",tE:"Halal certificate",m3h:"Find Raw Materials",m3p:"Type an ingredient, get nearby halal suppliers.",lIng:"Ingredient or label list",lNear:"Near",go:"Find Suppliers",m3n:"Prototype: trilingual keyword matching. Full version: a language model reads label photos and matches ingredients to MYeHALAL records.",m4h:"Halal Talent",m4p:"Check your qualifications, see companies that must hire halal staff.",cohortH:"22 Internal Halal Auditor graduates, UTM CFiRST × JHDC (Aug 2026)",cohortP:"Names not shown.",profH:"Configure My Profile",profP:"Edit these details to best describe you, so we can match you to halal jobs and show which qualifications you still need.",lRole:"Role wanted",lArea:"Home area",lExp:"Halal experience (years)",match:"Match Me",vacH:"My Qualifications & Nearby Companies",m5h:"Halal Logistics",m5p:"Choose from and to, get the best providers.",lFrom:"From area",lTo:"To destination",lType:"Service",lCap:"Minimum capacity (pallets)",m5n:"Distances are straight-line estimates. Johor 2026 policy: producers, importers and exporters seeking Malaysian halal certification must use Johor's halal logistics facilities (UTM News, 29 Jul 2026).",m6h:"Investor Gateway",m6p:"6 steps to open a halal business in Johor.",botH:"Ask the Halal Assistant",send:"Send",botN:"This prototype AI assistant can make mistakes. Its answers are based only on MPPHM 2020 and MHMS 2020 (JAKIM), which may not be current, and are not official or legal advice. Please confirm with JAKIM or JAINJ before making any decision.",foot1:"Team: Norlila binti Amin Chng (lead), Tyler Chok Ke Qing, Chua Kai Loon. Mentors: Assoc Prof Dr Aminudin bin Hehsan, Assoc Prof Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.",foot2:"Data source: JAKIM Halal Directory (halal.gov.my), updated 3 Dec 2026; demo sample of about 15 entries per scheme, not every company in Johor. Locations are approximate by postcode. District boundaries: geoBoundaries (CC BY 4.0). Map: © OpenStreetMap. Check current certificate status on JAKIM's official site."},
+zh:{botSub:"询问马来西亚清真认证（SPHM）程序相关问题。",botLoad:"正在加载清真助手…",bkJs:"填写您的档案，然后查看附近需要清真人员的认证公司。",trvX:"查看完整地图",roleT:"身份",roleX:"清除身份",ingN:"成分之间用逗号分隔，然后按回车键或点击「查找供应商」。可用马来文、英文或中文输入。",fData:"数据来源",fSdg:"可持续发展目标",bkJ:"找工作",bkJp:"附近需要清真人员的认证公司",bkK:"找课程",bkKp:"成为清真主管、督导或审核员所需的课程",kurH:"清真课程",kurP:"清真岗位必修或建议修读的课程（MPPHM 2020；MHMS 2020）。日期与费用请联系 UTM CFiRST。",sdgH:"我们支持可持续发展目标（SDG）",sdgD:"使用 SDG 图标并不意味着联合国认可本项目或其活动。本网站内容未经联合国批准，不代表联合国、其官员或会员国的观点。",sdgL1:"联合国可持续发展目标",sdgL2:"联合国 SDG 标志与图标使用指南（PDF）",sdg4:"根据每个人的技能缺口，展示清真培训与认证路径，例如清真主管和内部清真审核员。",sdg8:"将本地清真人才与依规必须任用清真人员的认证公司相连接。",sdg9:"绘制清真供应商、物流与供应缺口地图，为 JS-SEZ 投资提供参考。",sdg17:"以 JAKIM 公开数据为基础，将大学、产业与清真机构汇聚于同一平台。",nearB:"查找附近的清真餐厅",trvP:"柔佛 JAKIM 清真认证餐厅与餐饮场所。点击按钮查找离您最近的。",nearH:"最近的清真餐厅",nearP:"点击“查找附近的清真餐厅”。您的位置仅在本浏览器中使用，不会被保存。",talH:"柔佛清真人才地图",talP:"点击县区查看当地清真人才。",oAll:"全部",oWh:"仓储",oTr:"运输",home:"主页",m7:"研究团队",dev:"开发单位",swipe:"滑动查看 →",tlH:"柔佛清真发展历程",who:"您是谁？",r1:"投资者",r1p:"在柔佛开设清真分公司。",r2:"求职者",r2p:"寻找合适的清真职位。",r3:"商家 / 中小企业",r3p:"寻找供应商、伙伴和物流。",r4:"旅客",r4p:"寻找附近的清真美食。",enter:"进入 →",chg:"← 更换身份",r0:"2026 柔佛创新挑战赛原型 · UTM CFiRST · JAKIM 清真名录数据",demo:"数据来源：JAKIM 清真名录 · 2026年12月3日更新",kicker:"2026 柔佛创新挑战赛 · 问题陈述 3：JS-SEZ 产业人才",title:"Halal GeoTracker JS-SEZ：连接柔佛清真人才、供应与物流",sub:"一张地图，找到新山的清真供应商、清真人才和清真物流。支持马来文、英文和中文。",st1:"柔佛清真认证公司，2030 年目标（The Star 2025年9月；PKHNJ 2030）",st2:"JS-SEZ 已批准投资，2025年1月至2026年6月（The Star 2026年11月）",st3:"预计到 2030 年新增清真岗位（团队估算）",st4:"新山试点公司数量（RM10,000 种子基金）",m1:"清真地图",m2:"查询清真证书",m3:"查找原料",m4:"清真人才",m5:"清真物流",m6:"投资者入口",m1h:"清真地图",m1p:"放大可查看每家公司。红色圆圈表示存在清真物流缺口的县区。",lDist:"县",lZone:"JS-SEZ 旗舰区",lSch:"清真认证类别",gapB:"显示缺口",pick:"请选择一个点",pickp:"点击地图上的任意点，查看认证类别、证书状态、清真人员和产品。",gapH:"发现的缺口",gapN:"原型：按地区简单比较需求与供应。完整版：基于真实数据的地理空间聚类。",m2h:"查询清真证书",m2p:"查询公司或店铺是否获得 JAKIM 清真认证，并按类别寻找供应商与合作伙伴。",lQ:"搜索",lSort:"排序",oRel:"最相关",oName:"名称",oExp:"到期日（最近优先）",tN:"公司",tS:"类别",tA:"地区",tP:"产品 / 服务",tE:"清真证书",m3h:"查找原料",m3p:"输入成分，找到附近的清真供应商。",lIng:"成分或标签内容",lNear:"靠近",go:"查找供应商",m3n:"原型：三语关键词匹配。完整版：由语言模型读取标签照片并与 MYeHALAL 记录匹配。",m4h:"清真人才",m4p:"检查您的资格，查看必须配备清真人员的公司。",cohortH:"22 名内部清真审核员毕业生，UTM CFiRST × JHDC（2026年8月）",cohortP:"不显示姓名。",profH:"设置我的档案",profP:"填写以下资料，以便为您匹配清真职位，并显示您仍需具备的资格。",lRole:"意向职位",lArea:"居住地区",lExp:"清真工作经验（年）",match:"为我匹配",vacH:"我的资格与附近公司",m5h:"清真物流",m5p:"选择起点和终点，获得最佳服务商。",lFrom:"出发地区",lTo:"目的地",lType:"服务",lCap:"最低容量（托盘）",m5n:"距离为直线估算。柔佛 2026 年政策：申请马来西亚清真认证的生产商、进口商和出口商须使用柔佛清真物流设施（UTM News, 2026年7月29日）。",m6h:"投资者入口",m6p:"在柔佛开展清真业务的 6 个步骤。",botH:"咨询清真助手",send:"发送",botN:"此原型 AI 助手可能出错。其回答仅依据 MPPHM 2020 和 MHMS 2020（JAKIM），内容可能并非最新，且不构成官方或法律建议。作出任何决定前，请向 JAKIM 或 JAINJ 确认。",foot1:"团队：Norlila binti Amin Chng（负责人）、Tyler Chok Ke Qing、Chua Kai Loon。导师：Aminudin bin Hehsan 副教授博士、Mohammad Naqib bin Hamdan 副教授博士、Muhamad Zulhilmi bin Zailani 博士。",foot2:"数据来源：JAKIM 清真名录（halal.gov.my），2026年12月3日更新；演示样本每个类别约 15 条，并非柔佛所有公司。位置按邮编估算。县界：geoBoundaries（CC BY 4.0）。地图：© OpenStreetMap。最新证书状态请查阅 JAKIM 官方网站。"}};
 const BM={};document.querySelectorAll('[data-i]').forEach(e=>BM[e.dataset.i]=e.textContent);
 let L='ms';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -283,9 +540,13 @@ const DIST=[{n:"Johor Bahru",la:1.56,lo:103.74},{n:"Kulai",la:1.70,lo:103.60},{n
 const DEST=[{n:"Pelabuhan Pasir Gudang",lo:103.905,la:1.445},{n:"Pelabuhan Tanjung Pelepas",lo:103.548,la:1.365},{n:"Tambak Johor / CIQ (ke Singapura)",lo:103.765,la:1.462},{n:"Laluan Kedua (ke Singapura)",lo:103.635,la:1.35},{n:"Lapangan Terbang Senai",lo:103.67,la:1.64}];
 let B=[],AREAS=[],PROD=null,BAKAT=[],ASOF='',GEO=null;
 const DAY=864e5;
-function load(D){ASOF=D.asof;B=D.companies.map(c=>{const exp=c.x?new Date(c.x+'T00:00:00'):null;return{...c,name:c.n,exp,days:exp?Math.floor((exp-Date.now())/DAY):null}});
+function load(D){ASOF=D.asof;B=D.companies.map(c=>{const exp=c.x?new Date(c.x+'T00:00:00'):null;return{...c,name:nice(c.n),exp,days:exp?Math.floor((exp-Date.now())/DAY):null}});
  const m={};B.forEach(b=>{(m[b.a]=m[b.a]||{n:b.a,d:b.d,la:0,lo:0,k:0});m[b.a].la+=b.la;m[b.a].lo+=b.lo;m[b.a].k++});
  AREAS=Object.values(m).map(a=>({n:a.n,d:a.d,la:a.la/a.k,lo:a.lo/a.k})).sort((a,b)=>a.n.localeCompare(b.n))}
+const KEEP={PHD:'PhD',UITM:'UiTM',UTM:'UTM',UKM:'UKM',UPM:'UPM',USM:'USM',UM:'UM',UMP:'UMP',UTHM:'UTHM',MARA:'MARA',JAKIM:'JAKIM',JAIN:'JAIN',JAINJ:'JAINJ',OEM:'OEM',PLT:'PLT',KFC:'KFC',BBQ:'BBQ',JB:'JB',MSG:'MSG',UHT:'UHT',DHA:'DHA',RTD:'RTD',II:'II',III:'III',IV:'IV',SDN:'Sdn',BHD:'Bhd',HQ:'HQ',PKS:'PKS',SSM:'SSM',ML:'ml',KG:'kg',GM:'g'};
+const SMALL=new Set(['dan','and','of','the','for','with','di','ke','yang','untuk','atau','or','in','on','a','an','to','dengan','dalam','bin','binti']);
+const nice=t=>{t=String(t??'');if(!/\p{Lu}/u.test(t)||t!==t.toUpperCase())return t;let first=true;
+ return t.replace(/\p{L}[\p{L}\p{M}'’]*|\d+\p{L}*/gu,w=>{const u=w.toUpperCase();let o;if(KEEP[u])o=KEEP[u];else if(/\d/.test(w))o=u;else{const l=w.toLowerCase();o=!first&&SMALL.has(l)?l:l.charAt(0).toUpperCase()+l.slice(1)}first=false;return o})};
 const fmt=d=>d?d.toLocaleDateString(L==='zh'?'zh-CN':L==='en'?'en-GB':'ms-MY',{day:'numeric',month:'short',year:'numeric'}):'—';
 const bad=b=>!!b.note||(b.days!==null&&b.days<0);
 const st=b=>b.note?`<span class="bad">${L==='en'?'Cancelled':L==='zh'?'已撤销':'Dibatalkan'}</span>`:b.days===null?'<span class="s">—</span>':b.days<0?`<span class="bad">${L==='en'?'Expired':L==='zh'?'已过期':'Tamat'}</span>`:b.days<90?`<span class="warn">${L==='en'?'Expiring soon':L==='zh'?'即将到期':'Hampir tamat'}</span>`:`<span class="ok">${L==='en'?'Valid':L==='zh'?'有效':'Sah'}</span>`;
@@ -301,12 +562,12 @@ const outletNote=b=>b.ch?`<p class="s" style="margin:6px 0 0">${L==='en'?'JAKIM 
 /* ---------- Peta Halal ---------- */
 const JOHOR=[[1.25,102.48],[2.82,104.42]];const map=document.getElementById('map');let showGap=true;const LF=window.L;
 let lmap,cl,gapLayer,selLayer,distLayer,fellBack=false;
-function showInfo(b){const pr=PROD&&PROD[b.id]?PROD[b.id].slice(0,8):[];
+function showInfo(b){document.getElementById('info').hidden=false;const pr=PROD&&PROD[b.id]?PROD[b.id].slice(0,8):[];
  document.getElementById('info').innerHTML=`<h3>${esc(b.name)}</h3><div class="tags">${b.s.map(k=>`<span class="tag">${sn(k)}</span>`).join('')}<span class="tag">${esc(b.a)}</span>${b.d&&b.d!==b.a?`<span class="tag">${esc(b.d)}</span>`:''}</div>
  <p style="margin-top:10px">${st(b)} · ${fmt(b.exp)}${b.ref?`<br><span class="s">${esc(b.ref)}</span>`:''}</p>
  <p class="s" style="margin:0">${L==='en'?'Halal personnel listed with JAKIM':L==='zh'?'JAKIM 登记的清真人员':'Personel halal tersenarai di JAKIM'}: <b>${b.o}</b> · ${L==='en'?'Products / menu':L==='zh'?'产品 / 菜单':'Produk / menu'}: <b>${b.np}</b></p>
  ${pr.length?`<ul style="margin:8px 0 0;padding-inline-start:18px">${pr.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${outletNote(b)}
- <p style="margin:10px 0 0">${jk(b)}${b.w?` · <a href="${esc(/^https?:/.test(b.w)?b.w:'https://'+b.w)}" target="_blank" rel="noopener">Web ↗</a>`:''}</p>`}
+ ${b.s.includes('PM')?`<p class="s" style="margin:8px 0 0">${esc(addr(b))}</p>`+navLinks(b):''}<p style="margin:10px 0 0">${jk(b)}${b.w?` · <a href="${esc(/^https?:/.test(b.w)?b.w:'https://'+b.w)}" target="_blank" rel="noopener">Web ↗</a>`:''}</p>`}
 function drawDist(fill){if(!GEO||!lmap)return;if(distLayer)distLayer.remove();
  distLayer=LF.geoJSON(GEO,{interactive:false,style:{color:'#0b2a6f',weight:fill?1.5:1.2,opacity:.7,fillColor:'#f6f3ea',fillOpacity:fill?1:0,dashArray:fill?null:'4 4'}}).addTo(lmap);if(fill)distLayer.bringToBack();
  if(fill)DIST.forEach(d=>LF.marker([d.la,d.lo],{interactive:false,icon:LF.divIcon({className:'alab',html:d.n,iconSize:[120,18]})}).addTo(lmap))}
@@ -318,6 +579,43 @@ function pinAt(b,m){if(!selLayer)return;selLayer.clearLayers();
  LF.marker([b.la,b.lo],{icon:LF.divIcon({className:'cpin-wrap',html:CPIN,iconSize:[40,52],iconAnchor:[20,50],tooltipAnchor:[0,-50]}),zIndexOffset:1000,keyboard:false,title:b.name})
   .bindTooltip(esc(b.name),{permanent:true,direction:'top',className:'cpin-label'}).addTo(selLayer);
  lmap.panInside([b.la,b.lo],{paddingTopLeft:[140,170],paddingBottomRight:[130,20]})}
+/* ---------- Pelancong: halal food near me ---------- */
+const T3=(m,e,z)=>L==='en'?e:L==='zh'?z:m;
+const addr=b=>[b.a,[b.pc,b.town&&b.town!==b.a?b.town:''].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+/* Coordinates are postcode estimates, so navigation searches by name + area instead of a pin. */
+const navLinks=b=>{const q=b.name+', '+addr(b);return`<div class="navbtns"><a class="btnl" href="https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes" target="_blank" rel="noopener">Waze ↗</a><a class="btnl" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Google Maps ↗</a><a class="btnl o" href="${esc(b.u)}" target="_blank" rel="noopener">${T3('Semak status halal','Check halal status','查看清真状态')} ↗</a></div>`};
+let meLayer,meAt=null,nearRes=[];
+const nearSch=()=>fSch.value===''?null:SCH[fSch.value];
+const nearName=k=>L==='zh'?sn(k):tcase(sn(k));
+function nearTitle(){const s=nearSch();if(!s)return T3('Premis Halal Terdekat','Nearest Halal Places','最近的清真场所');if(s.k==='PM')return T3('Kedai Halal Terdekat','Nearest Halal Food','最近的清真餐厅');const n=nearName(s.k);return T3(`${n} Terdekat`,`Nearest ${n}`,`最近的${n}`)}
+function nearBtnLabel(){const s=nearSch();if(!s)return T3('Cari Premis Halal Dekat Saya','Find Halal Places Near Me','查找附近的清真场所');if(s.k==='PM')return T3('Cari Kedai Halal Dekat Saya','Find Halal Food Near Me','查找附近的清真餐厅');const n=nearName(s.k);return T3(`Cari ${n} Terdekat`,`Find Nearest ${n}`,`查找附近的${n}`)}
+function nearLabels(){const bt=document.getElementById('nearBtnT');if(bt)bt.textContent=nearBtnLabel();
+ if(!meAt){const h=document.getElementById('nearH0'),q=document.getElementById('nearP0');if(h)h.textContent=nearTitle();if(q)q.textContent=T3('Tekan butang di atas untuk cari yang paling dekat. Lokasi anda hanya digunakan dalam pelayar ini dan tidak disimpan.','Tap the button above to find the closest. Your location is only used in this browser and is not saved.','点击上方按钮查找最近的地点。您的位置仅在本浏览器中使用，不会被保存。')}}
+function drawNear(){const el=document.getElementById('nearMe');if(!meAt)return;
+ const ns=nearSch(),food=B.filter(b=>(!ns||b.s.includes(ns.k))&&!bad(b));
+ nearRes=food.map(b=>({b,d:km(meAt,b)})).sort((x,y)=>x.d-y.d).slice(0,5);
+ const far=nearRes.length&&nearRes[0].d>60;
+ el.innerHTML=`<h3>${nearTitle()}</h3><p class="s" style="margin:0 0 8px">${meAt.src==='gps'?T3('Dari lokasi anda','From your location','距离您的位置'):T3('Dari','From','距离')+' '+esc(meAt.n)} · ${T3('jarak garis lurus, lokasi kedai anggaran ikut poskod','straight-line distance, shop locations approximate by postcode','直线距离，店铺位置按邮编估算')}</p>${far?`<p class="s warn" style="margin:0 0 8px">${T3('Anda kelihatan berada di luar Johor.','You appear to be outside Johor.','您似乎不在柔佛境内。')}</p>`:''}<div class="list">${nearRes.map(({b,d},i)=>`<div class="item near-it" data-i2="${i}" tabindex="0"><h4><span>${esc(b.name)}</span><span class="km">${dk(d)}</span></h4><small>${esc(addr(b))}</small><br><small>${st(b)} · ${T3('sijil hingga','certified until','证书有效至')} ${fmt(b.exp)}</small>${navLinks(b)}</div>`).join('')||`<p class="s">—</p>`}</div>`+areaPick()}
+function areaPick(){return`<label for="nearArea" style="margin-top:12px">${T3('Atau pilih kawasan','Or choose an area','或选择地区')}</label><select id="nearArea"><option value="">—</option>${AREAS.map((a,i)=>`<option value="${i}" ${meAt&&meAt.src==='area'&&meAt.n===a.n?'selected':''}>${esc(a.n+(a.d&&a.d!==a.n?' ('+a.d+')':''))}</option>`).join('')}</select>`}
+function nearShow(){drawNear();if(!lmap)return;meLayer.clearLayers();
+ LF.marker([meAt.la,meAt.lo],{icon:LF.divIcon({className:'',html:'<div class="me-dot"></div>',iconSize:[18,18]}),zIndexOffset:900,keyboard:false}).bindTooltip(meAt.src==='gps'?T3('Anda di sini','You are here','您在这里'):esc(meAt.n)).addTo(meLayer);
+ const pts=nearRes.map(x=>[x.b.la,x.b.lo]);if(nearRes.length&&nearRes[0].d<=60)pts.push([meAt.la,meAt.lo]);
+ if(pts.length)lmap.fitBounds(LF.latLngBounds(pts).pad(.2),{maxZoom:15});
+ if(innerWidth<860)document.getElementById('nearMe').scrollIntoView({behavior:'smooth',block:'start'})}
+document.getElementById('trvExit').addEventListener('click',e=>{e.preventDefault();setTrv(false);roleSet('');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('hl'));drawMap(true);nearLabels();try{localStorage.setItem('hgt-role','')}catch(x){}});
+document.getElementById('nearGo').onclick=()=>{const el=document.getElementById('nearMe'),btn=document.getElementById('nearGo');
+ if(!navigator.geolocation){el.innerHTML=`<h3>${nearTitle()}</h3><p class="s">${T3('Pelayar ini tidak menyokong lokasi.','This browser cannot share location.','此浏览器不支持定位。')}</p>`+areaPick();return}
+ btn.disabled=true;el.innerHTML=`<h3>${nearTitle()}</h3><p class="s">${T3('Mencari lokasi anda…','Finding your location…','正在获取您的位置…')}</p>`;
+ navigator.geolocation.getCurrentPosition(p=>{btn.disabled=false;meAt={la:p.coords.latitude,lo:p.coords.longitude,src:'gps'};nearShow()},
+  e=>{btn.disabled=false;el.innerHTML=`<h3>${nearTitle()}</h3><p class="s warn">${e.code===1?T3('Akses lokasi ditolak. Benarkan lokasi dalam tetapan pelayar, atau pilih kawasan di bawah.','Location access was blocked. Allow it in your browser settings, or choose an area below.','位置权限被拒绝。请在浏览器设置中允许，或在下方选择地区。'):T3('Lokasi tidak dapat dikesan. Pilih kawasan di bawah.','Could not find your location. Choose an area below.','无法获取位置，请在下方选择地区。')}</p>`+areaPick()},
+  {enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
+document.getElementById('nearMe').addEventListener('change',e=>{if(e.target.id!=='nearArea'||e.target.value==='')return;const a=AREAS[e.target.value];meAt={la:a.la,lo:a.lo,n:a.n,src:'area'};nearShow()});
+const nearPick=e=>{if(e.target.closest('a'))return;const c=e.target.closest('.near-it');if(!c)return;const b=nearRes[+c.dataset.i2].b;
+ if(lmap)pinAt(b,null);showInfo(b);if(innerWidth<860)map.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('nearMe').addEventListener('click',nearPick);
+document.getElementById('nearMe').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('.near-it')&&!e.target.closest('a')){e.preventDefault();nearPick(e)}}});
+function setTrv(on){const was=document.body.classList.contains('trv');document.body.classList.toggle('trv',on);showGap=!on;const g=document.getElementById('gapBtn');g.classList.toggle('on',showGap);g.setAttribute('aria-pressed',showGap);gapLbl();
+ if(was&&!on){fSch.value='';if(meLayer)meLayer.clearLayers()}if(was!==on&&B.length)drawMap()}
 const CPIN=`<div class="cpin"><span class="cpin-pulse"></span><svg class="cpin-svg" viewBox="0 0 40 52" width="40" height="52" aria-hidden="true"><path d="M20 2C10.6 2 3 9.6 3 19c0 12.4 14.6 28.4 15.2 29.1a2.4 2.4 0 0 0 3.6 0C22.4 47.4 37 31.4 37 19 37 9.6 29.4 2 20 2Z" fill="#12245e"/><circle cx="20" cy="19" r="8.5" fill="#fff"/><circle cx="20" cy="19" r="8.5" fill="none" stroke="#ce1126" stroke-width="3"/><circle cx="20" cy="19" r="3" fill="#ce1126"/></svg></div>`;
 function initMap(){
  if(!LF){map.innerHTML='<p class="s" style="padding:20px">Peta tidak dapat dimuatkan.</p>';return}
@@ -325,8 +623,8 @@ function initMap(){
  const tl=LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Daerah: <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC BY 4.0)'}).addTo(lmap);
  let errs=0;tl.on('tileerror',()=>{if(++errs===3)fallback()});
  cl=LF.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:c=>LF.divIcon({html:'<span>'+c.getChildCount()+'</span>',className:'cb',iconSize:[42,42]})}).addTo(lmap);
- gapLayer=LF.layerGroup().addTo(lmap);
- selLayer=LF.layerGroup().addTo(lmap);
+ lmap.createPane('gapPane').style.zIndex=450;gapLayer=LF.layerGroup().addTo(lmap);gapVis();
+ selLayer=LF.layerGroup().addTo(lmap);meLayer=LF.layerGroup().addTo(lmap);
  DEST.forEach(d=>LF.marker([d.la,d.lo],{icon:LF.divIcon({className:'port',html:'<b></b>',iconSize:[16,16]})}).bindTooltip(d.n).addTo(lmap));
  map.addEventListener('click',()=>lmap.scrollWheelZoom.enable(),{once:true})}
 const FOOD=["MM","PM","RS","OEM"];
@@ -337,7 +635,7 @@ function gaps(){return DIST.map(a=>{const here=B.filter(b=>b.d===a.n&&!bad(b)),f
 function gapCard(g){const T3=(m,e,z)=>L==='en'?e:L==='zh'?z:m;const cold=g.by.RS||g.by.MM;
  const opp=cold?T3('Gudang sejuk &amp; pengangkutan halal bersijil','Certified halal cold storage &amp; transport','认证清真冷库与运输'):T3('Gudang &amp; pengangkutan halal bersijil','Certified halal warehousing &amp; transport','认证清真仓储与运输');
  const ai=AREAS.findIndex(x=>x.d===g.a.n);
- return`<div class="item gap"><h4 class="bad">${g.a.n} · ${T3('Peluang logistik halal','Halal logistics opportunity','清真物流投资机会')}</h4>
+ return`<div class="item gap"><h4 class="bad">${g.a.n} · ${T3('Peluang Logistik Halal','Halal Logistics Opportunity','清真物流投资机会')}</h4>
  <div class="gstat"><div><b>${g.food}</b><span>${T3('pengeluar &amp; premis makanan bersijil','certified food producers &amp; premises','家认证食品生产商与餐饮')}</span></div><div><b class="bad">0</b><span>${T3('penyedia logistik halal bersijil','certified halal logistics providers','家认证清真物流商')}</span></div>${g.near?`<div><b>${dk(g.near.d)}</b><span>${T3('ke penyedia terdekat','to nearest provider','至最近服务商')} (${esc(g.near.b.a)})</span></div>`:''}</div>
  <div class="tags">${Object.entries(g.by).map(([k,n])=>`<span class="tag">${n} ${sn(k)}</span>`).join('')}</div>
  <p style="margin:8px 0 4px"><b>${T3('Peluang','Opportunity','机会')}:</b> ${opp}. ${T3('Pengeluar di sini kini bergantung pada logistik dari daerah lain.','Producers here now rely on logistics from other districts.','这里的生产商目前依赖其他县的物流。')}</p>
@@ -349,16 +647,18 @@ function drawMap(fit){
  const G=gaps();
  if(lmap){cl.clearLayers();gapLayer.clearLayers();selLayer.clearLayers();selM=null;
   cl.addLayers(vis.map(b=>LF.marker([b.la,b.lo],{title:b.name,icon:LF.divIcon({className:'pin',html:`<i style="background:${col(b)}"></i>`,iconSize:[20,20]})}).on('click',e=>{pinAt(b,e.target);showInfo(b)})));
-  if(showGap)G.forEach(g=>LF.circle([g.a.la,g.a.lo],{radius:9000,color:'#d7262b',weight:2.5,dashArray:'7 6',fillColor:'#d7262b',fillOpacity:.12,className:'pulse'}).bindTooltip(g.a.n+' · '+(L==='en'?'gap':L==='zh'?'缺口':'jurang')).addTo(gapLayer));
+  G.forEach(g=>LF.circle([g.a.la,g.a.lo],{pane:'gapPane',radius:9000,color:'#d7262b',weight:2.5,dashArray:'7 6',fillColor:'#d7262b',fillOpacity:.12,className:'pulse'}).bindTooltip(g.a.n+' · '+(L==='en'?'gap':L==='zh'?'缺口':'jurang')).addTo(gapLayer));
   if(fit===true&&vis.length&&map.offsetWidth)lmap.fitBounds(LF.latLngBounds(vis.map(b=>[b.la,b.lo])).pad(.12),{maxZoom:14})}
  const used=SCH.filter(x=>B.some(b=>b.s.includes(x.k)));
  document.getElementById('legend').innerHTML=`<h4>${L==='en'?'Category':L==='zh'?'类别':'Kategori'}</h4><ul>`+used.map(x=>`<li><i style="background:${x.c}"></i>${sn(x.k)}</li>`).join('')+`<li><i style="background:var(--ink);border-radius:0;transform:rotate(45deg) scale(.8)"></i>${L==='en'?'Port / border':L==='zh'?'港口 / 关卡':'Pelabuhan / sempadan'}</li></ul><p class="s">${vis.length} ${L==='en'?'shown':L==='zh'?'个显示':'dipaparkan'}</p>`;
  document.getElementById('gaps').innerHTML=G.length?G.map(gapCard).join('')+`<p class="s" style="margin:6px 0 0">${L==='en'?`Based on the ${B.length}-entry JAKIM sample.`:L==='zh'?`基于 ${B.length} 条 JAKIM 样本。`:`Berdasarkan sampel ${B.length} entiti JAKIM.`}</p>`:'<p class="s">—</p>';
 }
 const fZone=document.getElementById('fZone'),fSch=document.getElementById('fSch');
-document.getElementById('gapBtn').onclick=e=>{showGap=!showGap;e.currentTarget.classList.toggle('on',showGap);e.currentTarget.setAttribute('aria-pressed',showGap);drawMap()};
+function gapVis(){const m=document.getElementById('map');if(m)m.classList.toggle('nogaps',!showGap)}
+function gapLbl(){gapVis();const g=document.getElementById('gapBtn');if(g)g.textContent=showGap?T3('Sembunyi Jurang','Hide Gaps','隐藏缺口'):T3('Tunjuk Jurang','Show Gaps','显示缺口')}
+document.getElementById('gapBtn').onclick=e=>{showGap=!showGap;e.currentTarget.classList.toggle('on',showGap);e.currentTarget.setAttribute('aria-pressed',showGap);gapLbl()};
 document.getElementById('gaps').addEventListener('click',e=>{const a=e.target.closest('[data-from]');if(a&&+a.dataset.from>=0){lFrom.value=a.dataset.from;drawLog()}});
-fZone.onchange=()=>drawMap(true);fSch.onchange=()=>drawMap();
+fZone.onchange=()=>drawMap(true);fSch.onchange=()=>{drawMap();nearLabels();if(meAt)nearShow()};
 
 /* ---------- Direktori Skim + trilingual keyword search ---------- */
 const SYN={gelatin:"gelatin 明胶",chicken:"ayam 鸡",ayam:"chicken 鸡",鸡肉:"ayam chicken",鸡:"ayam chicken",面粉:"tepung flour",flour:"tepung 面粉",tepung:"flour",酱油:"kicap soy",kicap:"soy",packaging:"pembungkusan 包装 packing",包装:"pembungkusan packaging",cold:"sejuk 冷链 cold",冷链:"sejuk cold",仓库:"gudang pergudangan warehouse",warehouse:"gudang pergudangan 仓库",spices:"rempah 香料",rempah:"spice",香料:"rempah spice",sauce:"sos 酱",sos:"sauce",酱:"sos sauce",化妆品:"kosmetik cosmetic",cosmetic:"kosmetik 化妆品",巴西古当:"pasir gudang",新山:"johor bahru",明胶:"gelatin",beef:"lembu daging 牛肉",牛肉:"lembu beef",daging:"meat beef",sugar:"gula",gula:"sugar",糖:"gula sugar",noodle:"mee mi 面条",面条:"mee noodle",bread:"roti",roti:"bread",面包:"roti bread",oil:"minyak",minyak:"oil",油:"minyak oil",soap:"sabun",sabun:"soap",肥皂:"sabun soap",coffee:"kopi",kopi:"coffee",咖啡:"kopi coffee",tea:"teh",teh:"tea",茶:"teh tea",milk:"susu",susu:"milk",牛奶:"susu milk",chocolate:"coklat",coklat:"chocolate",巧克力:"coklat chocolate",chili:"cili chilli",cili:"chilli chili",辣椒:"cili chilli",vanilla:"vanila",vanila:"vanilla",perisa:"flavour flavor",flavour:"perisa flavor",香精:"perisa flavour",egg:"telur",telur:"egg",蛋:"telur egg",rice:"beras",beras:"rice",米:"beras rice",salt:"garam",garam:"salt",盐:"garam salt",fish:"ikan",ikan:"fish",鱼:"ikan fish",cream:"krim",krim:"cream",cheese:"keju",keju:"cheese",palm:"sawit",sawit:"palm",棕榈油:"sawit palm"};
@@ -378,20 +678,43 @@ function drawDir(){const s=dSch.value,qq=q.value.trim();
  document.getElementById('dCount').textContent=`${r.length} ${L==='en'?'results':L==='zh'?'条结果':'hasil'}${qq?` · "${qq}"`:''}`;
  const words=qq.toLowerCase().split(/[\s,，、]+/).filter(w=>w&&!STOP.includes(w)).flatMap(exp);
  document.getElementById('dir').innerHTML=r.slice(0,60).map(({b})=>{const hit=words.length&&prodHit(b,words);const pp=hit||(PROD&&PROD[b.id]?PROD[b.id].slice(0,2).join(' · '):(b.ac||''));
-  return`<tr><td><b>${esc(b.name)}</b><br><small>${jk(b)}</small></td><td>${schs(b)}</td><td>${esc(b.a)}<br><small>${esc(b.d||'')}</small></td><td>${esc(pp)}${b.np>2?` <small class="s">(+${b.np-(hit?1:2)})</small>`:''}</td><td>${st(b)}<br><small>${fmt(b.exp)}</small></td></tr>`}).join('')||`<tr><td colspan="5">${L==='en'?'No match. Try another word.':L==='zh'?'没有结果，请换个关键词。':'Tiada padanan. Cuba perkataan lain.'}</td></tr>`;
- document.getElementById('schChips').innerHTML=`<button class="${s===""?'on':''}" data-s="">${L==='en'?'All':L==='zh'?'全部':'Semua'}</button>`+SCH.map((x,i)=>`<button class="${s!==""&&s==i?'on':''}" data-s="${i}">${sn(x.k)} (${B.filter(b=>b.s.includes(x.k)).length})</button>`).join('')}
-document.getElementById('schChips').onclick=e=>{const v=e.target.dataset.s;if(v===undefined)return;dSch.value=v;drawDir()};
+  return`<tr><td class="c-name"><b>${esc(b.name)}</b><br><small>${jk(b)}</small></td><td class="c-sch">${schs(b)}</td><td class="c-area">${esc(b.a)}<br><small${b.d===b.a?' class="dup"':''}>${esc(b.d||'')}</small></td><td class="c-prod"><span class="pt">${esc(pp)}</span>${b.np>2?` <small class="s pn">(+${b.np-(hit?1:2)})</small>`:''}</td><td class="c-cert">${st(b)}<br><small>${fmt(b.exp)}</small></td></tr>`}).join('')||`<tr><td colspan="5">${L==='en'?'No match. Try another word.':L==='zh'?'没有结果，请换个关键词。':'Tiada padanan. Cuba perkataan lain.'}</td></tr>`;}
 q.oninput=dSch.onchange=dSort.onchange=drawDir;
 
 /* ---------- Cari Bahan Mentah ---------- */
 const ing=document.getElementById('ing'),near=document.getElementById('near');
-function drawIng(){const items=ing.value.split(/[,，、;\n]+/).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean).slice(0,6);const from=AREAS[near.value];
- if(!from||!PROD){document.getElementById('ingOut').innerHTML=`<p class="s">${L==='en'?'Loading JAKIM product list…':L==='zh'?'正在加载 JAKIM 产品清单…':'Memuatkan senarai produk JAKIM…'}</p>`;return}
- document.getElementById('ingOut').innerHTML=items.map(it=>{const ws=it.toLowerCase().split(/\s+/).filter(w=>w&&!STOP.includes(w)).flatMap(exp);
-  const r=B.filter(b=>b.t==='company'&&!bad(b)).map(b=>({b,p:prodHit(b,ws)||(ws.some(w=>hayOf(b).includes(w))?(b.ac||schs(b)):null)})).filter(x=>x.p).sort((a,b)=>km(a.b,from)-km(b.b,from)).slice(0,3);
-  return`<div class="item"><h4>${esc(it)}</h4>${r.length?r.map(({b,p})=>`<div style="margin-top:6px"><b>${esc(b.name)}</b> · ${dk(km(b,from))}<br><small>${esc(p)}</small><br><small>${schs(b)} · ${st(b)} ${L==='en'?'until':L==='zh'?'至':'hingga'} ${fmt(b.exp)} · ${jk(b)}</small></div>`).join(''):`<p class="s" style="margin:4px 0 0">${L==='en'?'No certified supplier in the sample yet: a supply gap to report.':L==='zh'?'样本内尚无认证供应商：属于供应缺口。':'Belum ada pembekal bersijil dalam sampel: jurang bekalan untuk dilaporkan.'}</p>`}</div>`}).join('')}
-document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{ing.value=b.dataset.ex;drawIng()});
-document.getElementById('ingGo').onclick=drawIng;near.onchange=drawIng;
+const tcase=t=>String(t).toLocaleLowerCase().replace(/(^|[\s(\/\-–·,.&+])(\p{L})/gu,(m,a,c)=>a+c.toLocaleUpperCase());
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const mark=(t,ws)=>{const w=[...new Set(ws.filter(x=>x.length>1||/[一-鿿]/.test(x)))].sort((a,b)=>b.length-a.length);let h=esc(t);if(!w.length)return h;return h.replace(new RegExp('((?:'+w.map(x=>reEsc(esc(x))).join('|')+')\\p{L}*)','giu'),'<mark>$1</mark>')};
+const ingItems=()=>ing.value.split(/[,，、;\n]+/).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean).slice(0,8);
+function drawIng(){const o=near.options[0];if(o&&o.value==='')o.text=T3('Semua kawasan','All areas','所有地区');
+ const out=document.getElementById('ingOut'),items=ingItems(),from=near.value===''?null:AREAS[near.value];
+ if(!PROD){out.innerHTML=`<p class="s">${T3('Memuatkan senarai produk JAKIM…','Loading JAKIM product list…','正在加载 JAKIM 产品清单…')}</p>`;return}
+ if(!items.length){out.innerHTML='';return}
+ const before=new Map([...out.querySelectorAll('.icard[data-key]')].map(c=>[c.dataset.key,c.getBoundingClientRect()]));let nNew=0;
+ out.innerHTML=items.map((it,ix)=>{const key='i'+ix,isNew=!before.has(key),cls=isNew?` enter" style="--k:${nNew++}`:'';const ws=it.toLowerCase().split(/\s+/).filter(w=>w&&!STOP.includes(w)).flatMap(exp);
+  let r=B.filter(b=>b.t==='company'&&!bad(b)).map(b=>{const ph=prodHit(b,ws);return{b,ph,p:ph||(ws.some(w=>hayOf(b).includes(w))?(b.ac?nice(b.ac):schs(b)):null)}}).filter(x=>x.p);
+  r.sort(from?(a,b)=>km(a.b,from)-km(b.b,from):(a,b)=>(!!b.ph-!!a.ph)||a.b.name.localeCompare(b.b.name));
+  const n=r.length;r=r.slice(0,3);
+  const head=`<div class="ich"><h4>${esc(tcase(it))}</h4>${n?`<span class="icn">${n} ${T3('pembekal','suppliers','家供应商')}</span>`:`<span class="icn gap">${T3('Jurang bekalan','Supply gap','供应缺口')}</span>`}</div>`;
+  if(!n)return`<article class="icard isgap${cls}" data-key="${esc(key)}">${head}<p class="s gapmsg"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5M8.5 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${T3('Belum ada pembekal bersijil dalam sampel. Laporkan sebagai jurang bekalan.','No certified supplier in the sample yet. Report it as a supply gap.','样本内尚无认证供应商，可报告为供应缺口。')}</p></article>`;
+  return`<article class="icard${cls}" data-key="${esc(key)}">${head}${r.map(({b,p})=>`<div class="sp"><div class="spt"><b>${esc(b.name)}</b>${from?`<span class="km">${dk(km(b,from))}</span>`:''}</div><p class="spp">${mark(p,ws)}</p><p class="spm">${st(b)} <span>${T3('hingga','until','至')} ${fmt(b.exp)}</span> · <span>${esc(b.a)}</span> · ${jk(b)}</p></div>`).join('')}${n>3?`<button type="button" class="more" data-dirq="${esc(it)}">${T3(`Lihat Semua ${n} dalam Semak Sijil Halal`,`See All ${n} in Check Halal Certificate`,`在「查询清真证书」中查看全部 ${n} 家`)} →</button>`:''}</article>`}).join('');
+ ingFlip(out,before)}
+function ingFlip(out,before){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!before.size)return;
+ out.querySelectorAll('.icard[data-key]').forEach(c=>{const b=before.get(c.dataset.key);if(!b)return;const a=c.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top,sx=b.width/a.width,sy=b.height/a.height;
+  if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01)return;
+  c.animate([{transformOrigin:'top left',transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:'top left',transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+document.getElementById('ingOut').addEventListener('click',e=>{const m=e.target.closest('[data-dirq]');if(!m)return;q.value=m.dataset.dirq;dSch.value='';drawDir();location.hash='skim'});
+/* grey example text in the box, cycling through BM / 中文 / English labels while it is empty */
+const ING_EX=['Tepung gandum, gula, kicap','Gelatin (E441), gula, perisa vanila','面粉, 鸡肉, 酱油','Chicken, spices, cold storage'];let ingEx=0;
+function ingPh(){ing.placeholder=T3('Cth: ','e.g. ','例如：')+ING_EX[ingEx]}
+setInterval(()=>{if(ing.value||document.activeElement===ing||document.hidden)return;ingEx=(ingEx+1)%ING_EX.length;ingPh()},3200);
+/* capitalise each comma-separated item as it is typed; grow the box to fit */
+const ingFit=()=>{ing.style.height='46px';if(ing.scrollHeight>ing.clientHeight+8)ing.style.height=Math.min(ing.scrollHeight+3,160)+'px'};
+let ingIME=false;ing.addEventListener('compositionstart',()=>{ingIME=true});ing.addEventListener('compositionend',()=>{ingIME=false;ingFit()});
+ing.addEventListener('input',e=>{if(ingIME||e.isComposing||e.inputType==='insertCompositionText')return ingFit();if(e.inputType&&e.inputType.startsWith('delete'))return ingFit();const pos=ing.selectionStart,v=ing.value,nv=v.replace(/(^|[,，、;\n]\s*)(\p{Ll})/gu,(m,a,c)=>a+c.toLocaleUpperCase());if(nv!==v){ing.value=nv;ing.setSelectionRange(pos,pos)}ingFit()});
+ing.addEventListener('keydown',e=>{if(e.isComposing||ingIME||e.keyCode===229)return;if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();drawIng()}});
+document.getElementById('ingGo').onclick=drawIng;near.onchange=()=>{if(document.querySelector('#ingOut .icard'))drawIng()};
 
 /* ---------- Bakat Halal ---------- */
 const Q=[{k:"mus",n:"Beragama Islam dan warganegara Malaysia",en:"Muslim and Malaysian citizen",zh:"穆斯林，马来西亚公民"},{k:"dip",n:"Diploma Pengurusan Halal atau setaraf",en:"Diploma in Halal Management or equivalent",zh:"清真管理文凭或同等学历"},{k:"hec",n:"Sijil Eksekutif Halal (PLH berdaftar HPB JAKIM)",en:"Halal Executive Certificate (HPB-registered provider)",zh:"清真主管证书（HPB 注册培训机构）"},{k:"iha",n:"Sijil Internal Halal Auditing (PLH berdaftar HPB)",en:"Internal Halal Auditing Certificate (HPB-registered provider)",zh:"内部清真审核证书（HPB 注册培训机构）"},{k:"hsv",n:"Kursus Kesedaran / Penyeliaan Halal",en:"Halal awareness / supervision course",zh:"清真意识/督导课程"}];
@@ -417,30 +740,41 @@ function drawPool(){const nOff=B.reduce((a,b)=>a+b.o,0),nOk=B.filter(b=>!bad(b))
    Contacts shown with the project lead's approval (3 Dec 2026). Never add IC numbers or home addresses.
    To switch on: rebuild data/bakat.json with build.py --contacts (adds ph, em), then set SHOW_CONTACT=true. */
 const SHOW_CONTACT=true;
-let tmap,tLayer,tLabs,tSel='';
-const tShade=n=>n===0?'#eef2f8':n===1?'#c9d6f0':n<=3?'#8faae0':n<=6?'#3f63b8':'#0b2a6f';
+let tmap,tLayer,tBase,tLabs,tSel='';
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(tmap)drawTMap()})}catch(e){}
+const tDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const TS_L=['#e4ebf6','#c3d2f0','#8aa7e2','#3f63b8','#0b2a6f'],TS_D=['#1c2a4d','#2c4789','#4769c2','#7c9ef0','#c4d4ff'];
+const tShade=n=>(tDark()?TS_D:TS_L)[n===0?0:n===1?1:n<=3?2:n<=6?3:4];
 const tCount=()=>{const c={};DIST.forEach(d=>c[d.n]=0);BAKAT.forEach(p=>{if(c[p.d]!==undefined)c[p.d]++});return c};
 const tLvl=f=>/phd|doktor falsafah/i.test(f)?(L==='en'?'PhD':L==='zh'?'博士':'PhD'):/sarjana muda|bachelor|bacelor|ijazah/i.test(f)?(L==='en'?"Bachelor's degree":L==='zh'?'学士':'Ijazah Sarjana Muda'):/diploma/i.test(f)?'Diploma':'';
-function tCard(p){const lv=tLvl(p.f);return`<div class="item"><h4>${esc(p.n)}</h4><small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L==='en'?'Education':L==='zh'?'教育背景':'Latar pendidikan'}</small><br>${lv?`<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span> `:''}<small>${esc(p.f)}</small><br><small class="s">${esc(p.i)}</small><div class="tags" style="margin-top:6px"><span class="tag">${esc(p.town)}</span>${p.d&&p.d!==p.town?`<span class="tag">${esc(p.d)}</span>`:''}</div>${SHOW_CONTACT&&(p.ph||p.em)?`<div class="tc">${p.ph?`<a href="tel:${esc(p.ph.replace(/[^\d+]/g,''))}">☎ ${esc(p.ph)}</a>`:''}${p.ph&&p.em?' · ':''}${p.em?`<a href="mailto:${esc(p.em)}">✉ ${esc(p.em)}</a>`:''}</div>`:''}</div>`}
+function tCard(p){const lv=tLvl(p.f);return`<div class="item"><h4>${esc(p.n)}</h4><small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L==='en'?'Education':L==='zh'?'教育背景':'Latar pendidikan'}</small><br>${lv?`<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span> `:''}<small>${esc(p.f)}</small><br><small class="s">${esc(p.i)}</small><div class="tloc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span>${esc(p.town)}${p.d&&p.d!==p.town?', '+esc(p.d):''}</span></div>${SHOW_CONTACT&&(p.ph||p.em)?`<div class="tc">${p.ph?`<a href="tel:${esc(p.ph.replace(/[^\d+]/g,''))}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg> ${esc(p.ph)}</a>`:''}${p.ph&&p.em?' · ':''}${p.em?`<a href="mailto:${esc(p.em)}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${esc(p.em)}</a>`:''}</div>`:''}</div>`}
 function tList(){const c=tCount(),list=tSel?BAKAT.filter(p=>p.d===tSel):BAKAT;
  const nm=tSel||(L==='en'?'All Johor':L==='zh'?'全柔佛':'Seluruh Johor');
- document.getElementById('tHead').innerHTML=`<h4>${esc(nm)}</h4><p class="s"><b style="font-size:30px;color:var(--r);vertical-align:-4px">${list.length}</b> ${L==='en'?'halal personnel available':L==='zh'?'名可用清真人才':'personel halal tersedia'}${tSel?` · <a href="#bakat" id="tAll">${L==='en'?'Show all':L==='zh'?'显示全部':'Tunjuk semua'}</a>`:''}${SHOW_CONTACT?'':` · ${L==='en'?'contact details hidden':L==='zh'?'联系方式未公开':'butiran hubungan disembunyikan'}`}</p>`;
+ document.getElementById('tHead').innerHTML=tSel?`<h4>${esc(nm)}</h4><p class="s"><b style="font-size:30px;color:var(--r);vertical-align:-4px">${list.length}</b> ${L==='en'?'halal personnel available':L==='zh'?'名可用清真人才':'personel halal tersedia'} · <a href="#bakat" id="tAll">${L==='en'?'Show all':L==='zh'?'显示全部':'Tunjuk semua'}</a></p>`:`<h4>${esc(nm)}</h4><p class="s">${L==='en'?'Tap a district on the map to filter this list.':L==='zh'?'点击地图上的县区以筛选名单。':'Tekan daerah pada peta untuk menapis senarai ini.'}</p>`;
  document.getElementById('talent').innerHTML=list.length?list.map(tCard).join(''):`<p class="s">${L==='en'?'No registered halal talent in this district yet.':L==='zh'?'该县暂无登记的清真人才。':'Belum ada bakat halal berdaftar di daerah ini.'}</p>`;
  const all=document.getElementById('tAll');if(all)all.onclick=e=>{e.preventDefault();tSel='';drawTMap()}}
 function drawTMap(){const el=document.getElementById('tmap');if(!el)return;
  if(!LF||!GEO){tList();return}
  if(!tmap){tmap=LF.map(el,{scrollWheelZoom:false,zoomSnap:.25,attributionControl:true}).setView([2.0,103.3],8);tmap.attributionControl.setPrefix(false).addAttribution('Daerah: <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC BY 4.0)');
   tLabs=LF.layerGroup().addTo(tmap);el.addEventListener('click',()=>tmap.scrollWheelZoom.enable(),{once:true})}
- const c=tCount();if(tLayer)tLayer.remove();tLabs.clearLayers();
- tLayer=LF.geoJSON(GEO,{style:f=>({color:f.properties.name===tSel?'#d0102e':'#ffffff',weight:f.properties.name===tSel?3.5:1.5,fillColor:tShade(c[f.properties.name]||0),fillOpacity:1}),
+ const c=tCount(),dk=tDark(),land=tShade(0),seam=dk?'#0f1a36':'#ffffff';el.classList.toggle('tdark',dk);
+ if(tLayer)tLayer.remove();tLabs.clearLayers();
+ tLayer=LF.geoJSON(GEO,{style:f=>({color:f.properties.name===tSel?'#d0102e':seam,weight:f.properties.name===tSel?3:1,lineJoin:'round',fillColor:tShade(c[f.properties.name]||0),fillOpacity:1}),
   onEachFeature:(f,l)=>{const n=f.properties.name;l.on('click',()=>{tSel=tSel===n?'':n;drawTMap();if(innerWidth<860)document.querySelector('.tpanel').scrollIntoView({behavior:'smooth',block:'start'})});
-   l.on('mouseover',()=>l.setStyle({weight:3,color:'#d0102e'}));l.on('mouseout',()=>tLayer.resetStyle(l));
+   l.on('mouseover',()=>{l.setStyle({weight:2.5,color:'#d0102e'});l.bringToFront()});l.on('mouseout',()=>tLayer.resetStyle(l));
    l.bindTooltip(`${n}: ${c[n]||0} ${L==='en'?'talent':L==='zh'?'名人才':'bakat'}`,{sticky:true})}}).addTo(tmap);
  if(tSel)tLayer.eachLayer(l=>{if(l.feature.properties.name===tSel)l.bringToFront()});
  DIST.forEach(d=>LF.marker([d.la,d.lo],{interactive:false,icon:LF.divIcon({className:'tlab'+(c[d.n]?'':' z')+((c[d.n]||0)>3?' dk':''),html:`<b>${c[d.n]||0}</b>${d.n}`,iconSize:[110,48],iconAnchor:[55,24]})}).addTo(tLabs));
  if(!tmap._fit&&el.offsetWidth){tmap.fitBounds(tLayer.getBounds(),{padding:[8,8]});tmap._fit=1}
- document.getElementById('tleg').innerHTML=[[0,'0'],[1,'1'],[2,'2–3'],[4,'4–6'],[7,'7+']].map(([n,l])=>`<span class="tleg"><i style="background:${tShade(n)};border:1px solid var(--line)"></i>${l}</span>`).join('')+`<span class="s">${BAKAT.length} ${L==='en'?'profiles':L==='zh'?'份档案':'profil'}</span>`;
+ document.getElementById('tleg').innerHTML=[[0,'0'],[1,'1'],[2,'2–3'],[4,'4–6'],[7,'7+']].map(([n,l])=>`<span class="tleg"><i style="background:${tShade(n)};border:1px solid var(--line)"></i>${l}</span>`).join('');
  tList()}
+const KURSUS=[{c:'hec',r:'Eksekutif Halal',n:{ms:"Sijil Eksekutif Halal",en:"Halal Executive Certificate",zh:"清真主管证书"},o:"UTM CFiRST",w:{ms:"Wajib untuk Eksekutif Halal; juga diterima untuk Juruaudit Halal Dalaman",en:"Required for Halal Executive; also accepted for Internal Halal Auditor",zh:"清真主管必备；内部清真审核员亦认可"}},
+ {c:'iha',r:'Juruaudit Halal Dalaman',n:{ms:"Sijil Profesional Juruaudit Halal Dalaman",en:"Professional Certificate in Internal Halal Auditing",zh:"内部清真审核专业证书"},o:"UTM CFiRST × JHDC",w:{ms:"Untuk Juruaudit Halal Dalaman",en:"For Internal Halal Auditor",zh:"适用于内部清真审核员"}},
+ {c:'hsv',r:'Penyelia Halal',n:{ms:"Kursus Kesedaran / Penyeliaan Halal",en:"Halal Awareness / Supervision Course",zh:"清真意识 / 督导课程"},o:"UTM CFiRST",w:{ms:"Disyorkan untuk Penyelia Halal",en:"Recommended for Halal Supervisor",zh:"建议清真督导修读"}},
+ {c:'dip',r:'Eksekutif Halal',n:{ms:"Diploma Pengurusan Halal",en:"Diploma in Halal Management",zh:"清真管理文凭"},o:"",w:{ms:"Untuk Eksekutif Halal (atau 5 tahun pengalaman pengurusan halal)",en:"For Halal Executive (or 5 years' halal management experience)",zh:"适用于清真主管（或 5 年清真管理经验）"}}];
+function drawKursus(){const lk=L==='ms'?'ms':L;document.getElementById('kursus').innerHTML=KURSUS.map(k=>`<div class="item"><div><h4>${k.n[lk]}</h4><small>${k.o?k.o+' · ':''}${k.w[lk]}</small></div><button type="button" data-role2="${k.r}">${L==='en'?'See requirements':L==='zh'?'查看条件':'Lihat syarat'} →</button></div>`).join('')}
+document.getElementById('kursus').addEventListener('click',e=>{const b=e.target.closest('[data-role2]');if(!b)return;pRole.value=b.dataset.role2;drawVac();bkGo('bkKerja')});
+document.querySelector('.bkgo').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)bkGo(b.dataset.go)});
 document.getElementById('matchGo').onclick=drawVac;pRole.onchange=pArea.onchange=pExp.oninput=drawVac;document.getElementById('quals').onchange=drawVac;
 
 /* ---------- Logistik Halal ---------- */
@@ -453,8 +787,8 @@ lFrom.onchange=lTo.onchange=lType.onchange=drawLog;
 
 /* ---------- Investor Gateway ---------- */
 /* Sumber: MPPHM (Domestik) 2020 dan MHMS 2020 */
-const STEPS={ms:[["Daftar syarikat dengan SSM","Perakuan Pendaftaran Perniagaan SSM yang sah ialah syarat permohonan. (MPPHM 2020, Prosedur 5(1))"],["Pilih lokasi dan dapatkan lesen PBT","Hubungi Invest Johor / IMFC-J untuk lokasi JS-SEZ. Lesen PBT diperlukan. (MPPHM 2020, Prosedur 5(2))","peta"],["Kawal bahan mentah","Wujudkan Senarai Utama Bahan Mentah; tiada bahan yang diragui status halal. (MHMS 2020, Kawalan Bahan Mentah)","bahan"],["Lantik staf halal","Besar/sederhana: Eksekutif Halal setiap cawangan + Jawatankuasa Halal Dalaman. Kecil: Penyelia Halal. (MPPHM 2020, Prosedur 18)","bakat"],["Atur logistik halal","Skim perkhidmatan logistik: pengangkutan, penggudangan dan peruncitan. (MPPHM 2020, Tafsiran)","logistik"],["Mohon SPHM melalui MYeHALAL","Beroperasi sekurang-kurangnya 3 bulan sebelum memohon. Audit halal dalaman sekurang-kurangnya sekali setahun. (MPPHM 5(7); MHMS 2020)"]],
-en:[["Register the company with SSM","A valid SSM business registration is required to apply. (MPPHM 2020, Procedure 5(1))"],["Choose a site and get a local council licence","Contact Invest Johor / IMFC-J for a JS-SEZ site. A local authority (PBT) licence is required. (MPPHM 2020, Procedure 5(2))","peta"],["Control raw materials","Keep a Raw Material Masterlist; no materials of doubtful halal status. (MHMS 2020, Raw Material Control)","bahan"],["Appoint halal staff","Large/medium: a Halal Executive at every branch + an Internal Halal Committee. Small: a Halal Supervisor. (MPPHM 2020, Procedure 18)","bakat"],["Arrange halal logistics","The logistics services scheme covers transport, warehousing and retail. (MPPHM 2020, Definitions)","logistik"],["Apply for SPHM via MYeHALAL","Operate for at least 3 months before applying. Run an internal halal audit at least once a year. (MPPHM 5(7); MHMS 2020)"]],
+const STEPS={ms:[["Daftar Syarikat dengan SSM","Perakuan Pendaftaran Perniagaan SSM yang sah ialah syarat permohonan. (MPPHM 2020, Prosedur 5(1))"],["Pilih Lokasi dan Dapatkan Lesen PBT","Hubungi Invest Johor / IMFC-J untuk lokasi JS-SEZ. Lesen PBT diperlukan. (MPPHM 2020, Prosedur 5(2))","peta"],["Kawal Bahan Mentah","Wujudkan Senarai Utama Bahan Mentah; tiada bahan yang diragui status halal. (MHMS 2020, Kawalan Bahan Mentah)","bahan"],["Lantik Staf Halal","Besar/sederhana: Eksekutif Halal setiap cawangan + Jawatankuasa Halal Dalaman. Kecil: Penyelia Halal. (MPPHM 2020, Prosedur 18)","bakat"],["Atur Logistik Halal","Skim perkhidmatan logistik: pengangkutan, penggudangan dan peruncitan. (MPPHM 2020, Tafsiran)","logistik"],["Mohon SPHM melalui MYeHALAL","Beroperasi sekurang-kurangnya 3 bulan sebelum memohon. Audit halal dalaman sekurang-kurangnya sekali setahun. (MPPHM 5(7); MHMS 2020)"]],
+en:[["Register the Company with SSM","A valid SSM business registration is required to apply. (MPPHM 2020, Procedure 5(1))"],["Choose a Site and Get a Local Council Licence","Contact Invest Johor / IMFC-J for a JS-SEZ site. A local authority (PBT) licence is required. (MPPHM 2020, Procedure 5(2))","peta"],["Control Raw Materials","Keep a Raw Material Masterlist; no materials of doubtful halal status. (MHMS 2020, Raw Material Control)","bahan"],["Appoint Halal Staff","Large/medium: a Halal Executive at every branch + an Internal Halal Committee. Small: a Halal Supervisor. (MPPHM 2020, Procedure 18)","bakat"],["Arrange Halal Logistics","The logistics services scheme covers transport, warehousing and retail. (MPPHM 2020, Definitions)","logistik"],["Apply for SPHM via MYeHALAL","Operate for at least 3 months before applying. Run an internal halal audit at least once a year. (MPPHM 5(7); MHMS 2020)"]],
 zh:[["在 SSM 注册公司","申请须持有有效的 SSM 商业注册证书。（MPPHM 2020，第5(1)程序）"],["选址并取得地方政府执照","联系 Invest Johor / IMFC-J 选择 JS-SEZ 地点，须有地方政府（PBT）执照。（MPPHM 2020，第5(2)程序）","peta"],["管控原料","建立原料总清单，不得使用清真状态可疑的原料。（MHMS 2020，原料管控）","bahan"],["任命清真人员","大中型：每个分支设清真主管，并成立内部清真委员会。小型：设清真督导。（MPPHM 2020，第18程序）","bakat"],["安排清真物流","物流服务类别涵盖运输、仓储和零售。（MPPHM 2020，释义）","logistik"],["通过 MYeHALAL 申请 SPHM","申请前须至少运营 3 个月；每年至少进行一次内部清真审核。（MPPHM 5(7)；MHMS 2020）"]]};
 const BOT=[
  {k:/eksekutif|executive|主管|staff|staf|人员|hire|lantik|penyelia|supervisor|督导/i,ms:"Industri besar dan sederhana (perolehan RM15 juta ke atas): minimum 2 pekerja Muslim tetap di kawasan pemprosesan, Eksekutif Halal di setiap cawangan, dan Jawatankuasa Halal Dalaman. Industri kecil (RM300,000 hingga bawah RM15 juta): 1 pekerja Muslim tetap dan Penyelia Halal. Mikro: 1 pekerja Muslim tetap. (MPPHM 2020, Prosedur 18(1)(f); Jadual 1)",en:"Large and medium industry (turnover RM15 million and above): at least 2 permanent Muslim workers in processing, a Halal Executive at every branch, and an Internal Halal Committee. Small (RM300,000 to under RM15 million): 1 permanent Muslim worker and a Halal Supervisor. Micro: 1 permanent Muslim worker. (MPPHM 2020, Procedure 18(1)(f); Table 1)",zh:"大型和中型企业（年营业额 RM1500 万及以上）：加工区至少 2 名长期穆斯林员工，每个分支设清真主管，并成立内部清真委员会。小型（RM30 万至低于 RM1500 万）：1 名长期穆斯林员工和清真督导。微型：1 名长期穆斯林员工。（MPPHM 2020 第18(1)(f)程序；表1）"},
@@ -474,6 +808,8 @@ document.getElementById('askF').onsubmit=e=>{e.preventDefault();const i=document
 document.getElementById('qs').onclick=e=>{if(e.target.tagName==='BUTTON')answer(e.target.textContent)};
 function drawGate(){const lk=L==='ms'?'ms':L;document.getElementById('steps').innerHTML=STEPS[lk].map(([h,p,m])=>`<div class="step"><div><h3>${h}</h3><p style="margin:0">${p}${m?` <a href="#${m}">→</a>`:''}</p></div></div>`).join('');
  document.getElementById('qs').innerHTML=SUG[lk].map(s=>`<button type="button">${s}</button>`).join('');
+ ingPh();
+ document.getElementById('q').placeholder=L==='en'?'Search by company, product, ingredient or location':L==='zh'?'按公司、产品、成分或地点搜索':'Cari ikut nama syarikat, produk, ramuan atau lokasi';
  document.getElementById('ask').placeholder=L==='en'?'Type a question…':L==='zh'?'输入问题…':'Taip soalan…';
  if(chat.children.length===1)chat.innerHTML='';if(!chat.children.length)say(L==='en'?"Hello! Ask me how to set up a halal business in Johor.":L==='zh'?"您好！可以问我如何在柔佛开展清真业务。":"Selamat datang! Tanya saya cara membuka perniagaan halal di Johor.",'bot')}
 
@@ -485,7 +821,18 @@ const TL=[
  {d:{ms:"20 Okt 2026",en:"20 Oct 2026",zh:"2026年10月20日"},c:"#e8590c",t:{ms:"Seminar halal dalam talian",en:"Online halal seminar",zh:"线上清真研讨会"},o:"JAKIM · HDC · Invest Johor"},
  {d:{ms:"17–18 Dis 2026",en:"17–18 Dec 2026",zh:"2026年12月17–18日"},c:"#d7262b",n:1,t:{ms:"Seminar Antarabangsa Kolaborasi Industri Halal, Shenzhen",en:"International Seminar on Halal Industry Collaborations, Shenzhen",zh:"深圳清真产业合作国际研讨会"},o:"Invest Johor · UTM · JHDC · JAKIM"},
  {d:{ms:"2026–2027",en:"2026–2027",zh:"2026–2027"},c:"#7048e8",n:1,t:{ms:"Perintis Halal GeoTracker JS-SEZ, Johor Bahru",en:"Halal GeoTracker JS-SEZ pilot, Johor Bahru",zh:"Halal GeoTracker JS-SEZ 新山试点"},o:"Johor Innovation Challenge 2026"}];
-function drawTL(){const lk=L==='ms'?'ms':L;document.getElementById('tl').innerHTML=TL.map(e=>`<li style="--c:${e.c}"><time>${e.d[lk]}</time><b>${e.t[lk]}</b><span>${e.o}</span>${e.n?`<br><em class="soon" style="font-style:normal">${L==='en'?'Upcoming':L==='zh'?'即将举行':'Akan datang'}</em>`:''}${e.u?`<br><a href="${e.u}" target="_blank" rel="noopener">${L==='en'?'Read more':L==='zh'?'了解更多':'Baca lagi'} ↗</a>`:''}</li>`).join('')}
+let tlIO=null;
+function tlWatch(){const tl=document.getElementById('tl');if(!tl||tl.classList.contains('go'))return;
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){tl.classList.add('go','done');return}
+ if(tlIO)return;tlIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){tl.classList.add('go');tlIO.disconnect();tlIO=null;const st=(parseFloat(getComputedStyle(tl).getPropertyValue('--tls'))||.45)*1000;setTimeout(()=>tl.classList.add('done'),TL.length*st+1200);tlFollow(tl,st)}},{threshold:.35});tlIO.observe(tl)}
+/* phones: scroll the timeline along with the line as it draws; any touch hands control back */
+function tlFollow(tl,st){if(tl.scrollWidth<=tl.clientWidth+4)return;const items=[...tl.children],t0=performance.now()+150,total=items.length*st;let stop=false;
+ const quit=()=>{stop=true;tl.style.scrollSnapType=''};['pointerdown','touchstart','wheel'].forEach(ev=>tl.addEventListener(ev,quit,{once:true,passive:true}));
+ tl.style.scrollSnapType='none';
+ const step=now=>{if(stop)return;const e=Math.max(0,now-t0),i=Math.min(items.length-1,Math.floor(e/st)),li=items[i],f=Math.min(1,(e-i*st)/st);
+  const want=Math.max(0,Math.min(tl.scrollWidth-tl.clientWidth,li.offsetLeft+li.offsetWidth*Math.min(1,.35+f)-tl.clientWidth+24));
+  tl.scrollLeft+=(want-tl.scrollLeft)*.12;if(e<total+500)requestAnimationFrame(step);else quit()};requestAnimationFrame(step)}
+function drawTL(){const lk=L==='ms'?'ms':L;document.getElementById('tl').innerHTML=TL.map((e,i)=>`<li style="--c:${e.c};--i:${i}"><time>${e.d[lk]}</time><b>${e.t[lk]}</b><span>${e.o}</span>${e.n?`<br><em class="soon" style="font-style:normal">${L==='en'?'Upcoming':L==='zh'?'即将举行':'Akan datang'}</em>`:''}${e.u?`<br><a href="${e.u}" target="_blank" rel="noopener">${L==='en'?'Read more':L==='zh'?'了解更多':'Baca lagi'} ↗</a>`:''}</li>`).join('')}
 const TEAM={core:[
  {img:"assets/team/norlila.jpg",n:{en:"Miss Norlila Chng",ms:"Cik Norlila Chng",zh:"Norlila Chng 女士"},r:{en:"Project Lead · PhD Candidate in AI Educational Psychology · JAKIM Certified Halal Executive & Internal Halal Auditor",ms:"Ketua Projek · Calon PhD Psikologi Pendidikan AI · Eksekutif Halal & Juruaudit Halal Dalaman Bertauliah JAKIM",zh:"项目负责人 · 人工智能教育心理学博士候选人 · JAKIM 认证清真主管及内部清真审核员"},f:{en:"Faculty of Educational Sciences and Technology",ms:"Fakulti Sains Pendidikan dan Teknologi",zh:"教育科学与技术学院"}},
  {img:"assets/team/tyler.jpg",n:{en:"Mr Tyler Chok Ke Qing",ms:"Encik Tyler Chok Ke Qing",zh:"Tyler Chok Ke Qing 先生"},r:{en:"AI & Software Developer",ms:"Pembangun AI & Perisian",zh:"人工智能与软件开发员"},f:{en:"Faculty of Computing",ms:"Fakulti Komputeran",zh:"计算机学院"}},
@@ -502,35 +849,162 @@ function drawTeam(){const lk=L==='ms'?'ms':L,U=L==='zh'?'马来西亚理工大�
  document.getElementById('tmCore').innerHTML=TEAM.core.map(card).join('');document.getElementById('tmAdv').innerHTML=TEAM.adv.map(card).join('')}
 function setLang(l){L=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-checked',b.dataset.l===l)});
+ document.getElementById('lcur').textContent=l==='en'?'EN':l==='zh'?'中文':'BM';
+ document.getElementById('brand').setAttribute('aria-label','Halal GeoTracker JS-SEZ: '+(l==='en'?'Home':l==='zh'?'主页':'Laman utama'));
  const fz=fZone.value,fs=fSch.value,ds=dSch.value;
  opts(fZone,DIST.map(d=>d.n),L==='en'?'All Johor':L==='zh'?'全柔佛':'Seluruh Johor');opts(fSch,SCH.map(x=>sn(x.k)),L==='en'?'All schemes':L==='zh'?'所有类别':'Semua skim');opts(dSch,SCH.map(x=>sn(x.k)),L==='en'?'All schemes':L==='zh'?'所有类别':'Semua skim');
  fZone.value=fz;fSch.value=fs;dSch.value=ds;
- drawQuals();drawMap();drawDir();drawIng();drawPool();drawVac();drawLog();drawGate();drawTL();drawTeam();
+ drawQuals();drawMap();drawDir();drawIng();drawPool();drawVac();drawLog();drawGate();drawTL();drawTeam();drawKursus();tlWatch();nearLabels();gapLbl();if(bpState==='ready')bpMount();if(window.__roleReady)roleSet(ROLE_NOW||'');if(meAt)drawNear();navInd(false);
  try{localStorage.setItem('hgt-lang',l)}catch(e){}}
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const lbtn=document.getElementById('lbtn'),lpop=document.getElementById('lpop');
+const lOpen=o=>{lpop.hidden=!o;lbtn.setAttribute('aria-expanded',o);if(o)(lpop.querySelector('.on')||lpop.firstElementChild).focus()};
+lbtn.onclick=e=>{e.stopPropagation();lOpen(lpop.hidden)};
+document.addEventListener('click',e=>{if(!lpop.hidden&&!e.target.closest('#lmenu'))lOpen(false)});
+document.getElementById('lmenu').addEventListener('keydown',e=>{if(lpop.hidden)return;const it=[...lpop.children],i=it.indexOf(document.activeElement);
+ if(e.key==='Escape'){lOpen(false);lbtn.focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
+/* language switch: words cross-fade instead of swapping in one frame (all pages).
+   View Transitions where supported (Chrome/Edge, Safari 18+, Firefox 144+): only what changes visibly fades; maps stay still.
+   Older browsers: the page text fades in softly after the swap. */
+function langSwap(l){if(l===L)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(rm){setLang(l);return}
+ if(document.startViewTransition){document.documentElement.classList.add('vt-lang');const vt=document.startViewTransition(()=>setLang(l));vt.finished.finally(()=>document.documentElement.classList.remove('vt-lang'));return}
+ setLang(l);document.querySelectorAll('nav .links,nav #lmenu,nav #roleWrap,main .mod.on,body.home #home,footer').forEach(e=>e.animate([{opacity:.25},{opacity:1}],{duration:320,easing:'ease-out'}))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lOpen(false);langSwap(b.dataset.l);lbtn.focus()});
 opts(lTo,DEST.map(d=>d.n));
-function areaOpts(){const an=AREAS.map(a=>a.n+(a.d&&a.d!==a.n?' ('+a.d+')':'')),pg=Math.max(0,AREAS.findIndex(a=>a.n==='Pasir Gudang'));[near,pArea,lFrom].forEach(x=>{opts(x,an);x.value=pg})}
+function areaOpts(){const an=AREAS.map(a=>a.n+(a.d&&a.d!==a.n?' ('+a.d+')':'')),pg=Math.max(0,AREAS.findIndex(a=>a.n==='Pasir Gudang'));[near,pArea,lFrom].forEach(x=>{opts(x,an);x.value=pg});near.insertAdjacentHTML('afterbegin','<option value=""></option>');near.value=''}
 let saved='ms';try{saved=localStorage.getItem('hgt-lang')||'ms'}catch(e){}
 setLang(saved);
 const J=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
-Promise.all([J('data/companies.json'),J('data/bakat.json'),J('data/johor-districts.geojson')]).then(([D,K,G])=>{load(D);BAKAT=K;GEO=G;areaOpts();if(fellBack)drawDist(true);else drawDist(false);setLang(L);drawMap(true);
- J('data/products.json').then(P=>{PROD=P;drawDir();drawIng()}).catch(()=>{PROD={};drawIng()})}).catch(e=>{document.getElementById('info').innerHTML='<p class="bad">Data tidak dapat dimuatkan / Data could not be loaded.</p>'});
+Promise.all([J('data/companies.json'),J('data/bakat.json'),J('data/johor-districts.geojson')]).then(([D,K,G])=>{load(D);BAKAT=K.map(x=>({...x,n:nice(x.n),f:nice(x.f),i:nice(x.i)}));GEO=G;areaOpts();if(fellBack)drawDist(true);else drawDist(false);setLang(L);drawMap(true);
+ J('data/products.json').then(P=>{for(const k in P)P[k]=P[k].map(nice);PROD=P;drawDir();drawIng()}).catch(()=>{PROD={};drawIng()})}).catch(e=>{document.getElementById('info').hidden=false;document.getElementById('info').innerHTML='<p class="bad">Data tidak dapat dimuatkan / Data could not be loaded.</p>'});
 
 const ROLE={inv:{m:["pelabur","peta","logistik","bahan"],to:"pelabur"},job:{m:["bakat"],to:"bakat"},biz:{m:["skim","bahan","logistik"],to:"skim"},trv:{m:["peta"],to:"peta",sch:"3"}};
-function show(id){if(!document.getElementById(id))id='peta';document.body.classList.remove('home');
+function navInd(anim){const links=document.querySelector('.links'),ind=links.querySelector('.ind'),c=links.querySelector('a.cur');if(!c){ind.style.opacity=0;links.classList.remove('ind-on');return}
+ ind.classList.toggle('go',anim!==false&&ind.style.opacity==='1');
+ const px=parseFloat(getComputedStyle(c).paddingLeft)||0;ind.style.width=(c.offsetWidth-2*px)+'px';ind.style.transform=`translate(${c.offsetLeft+px}px,${c.offsetTop+c.offsetHeight-5}px)`;ind.style.opacity=1;links.classList.add('ind-on');
+ const x=c.offsetLeft-(links.clientWidth-c.offsetWidth)/2;if(links.scrollWidth>links.clientWidth)links.scrollTo({left:Math.max(0,x),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+addEventListener('resize',()=>navInd(false));if(document.fonts)document.fonts.ready.then(()=>navInd(false));
+const bkTab=document.getElementById('bkTab'),bkMenu=document.getElementById('bkMenu');let bkHov;
+function bkPlace(){const r=bkTab.getBoundingClientRect(),n=bkTab.closest('nav').getBoundingClientRect(),w=bkMenu.offsetWidth;
+ bkMenu.style.left=Math.max(8,Math.min(r.left-n.left,n.width-w-8))+'px';bkMenu.style.top=(r.bottom-n.top+6)+'px'}
+function bkOpen(o,focus){if(o===!bkMenu.hidden)return;bkMenu.hidden=!o;bkTab.setAttribute('aria-expanded',o);if(o){bkPlace();if(focus)bkMenu.querySelector('button').focus()}}
+function bkGo(id){bkOpen(false);const go=()=>{const el=document.getElementById(id+'H')||document.getElementById(id);if(!el)return;const top=el.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight-12;
+ window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ if(location.hash!=='#bakat'){location.hash='bakat';setTimeout(go,120)}else go()}
+const bkFine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+bkTab.addEventListener('click',e=>{if(bkFine&&e.detail>0){bkOpen(false);return}e.preventDefault();bkOpen(bkMenu.hidden,e.detail===0)});
+bkTab.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();bkOpen(true,true)}});
+bkMenu.addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b)bkGo(b.dataset.sec)});
+bkMenu.addEventListener('keydown',e=>{const it=[...bkMenu.querySelectorAll('button')],i=it.indexOf(document.activeElement);
+ if(e.key==='Escape'){bkOpen(false);bkTab.focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
+document.addEventListener('click',e=>{if(!bkMenu.hidden&&!e.target.closest('#bkMenu,#bkTab'))bkOpen(false)});
+document.querySelector('.links').addEventListener('scroll',()=>{if(!bkMenu.hidden)bkPlace()},{passive:true});
+addEventListener('resize',()=>{if(!bkMenu.hidden)bkPlace()});
+if(bkFine){
+ const enter=()=>{clearTimeout(bkHov);bkOpen(true)},leave=()=>{clearTimeout(bkHov);bkHov=setTimeout(()=>bkOpen(false),220)};
+ [bkTab,bkMenu].forEach(el=>{el.addEventListener('mouseenter',enter);el.addEventListener('mouseleave',leave)})}
+var ROLE_NOW='';const ROLE_N={inv:'r1',job:'r2',biz:'r3',trv:'r4'},ROLE_C={inv:'light-dark(#0b2a6f,#8faaf0)',job:'#d0102e',biz:'#2f62c8',trv:'#e0475e'};
+function roleSet(r){ROLE_NOW=ROLE_N[r]?r:'';const c=document.getElementById('roleChip'),on=!!ROLE_NOW,nm=document.getElementById('roleName');
+ c.classList.add('show');c.classList.toggle('empty',!on);c.setAttribute('aria-hidden','false');c.querySelectorAll('button').forEach(b=>b.tabIndex=0);
+ document.body.classList.toggle('hasrole',on);c.style.setProperty('--rc',on?ROLE_C[r]:'var(--line)');
+ document.getElementById('roleClr').setAttribute('aria-label',T3('Kosongkan Peranan','Clear Role','清除身份'));if(!on)roleMenuOpen(false);
+ const txt=on?t(ROLE_N[r]):T3('Pilih Peranan','Choose Role','选择身份');if(nm.textContent===txt)return;
+ const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches&&c.getBoundingClientRect().width>4&&getComputedStyle(c).opacity==='1';
+ nm.textContent=txt;                                   /* new name at once: no blank badge, no '…', no width animation */
+ if(anim){(c._pop&&c._pop.cancel());c._pop=c.animate([{opacity:.45,transform:'scale(.94)'},{opacity:1,transform:'scale(1.03)',offset:.6},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+const roleMenu=document.getElementById('roleMenu'),roleGo=document.getElementById('roleGo');
+function roleMenuOpen(o){if(o===!roleMenu.hidden)return;if(o){roleMenu.innerHTML=Object.keys(ROLE_N).map(k=>`<button type="button" role="menuitemradio" aria-checked="${k===ROLE_NOW}" data-r="${k}" style="--rc:${ROLE_C[k]}"><span class="rc-dot"></span><span><b>${t(ROLE_N[k])}</b><small>${t(ROLE_N[k]+'p')}</small></span></button>`).join('')+(ROLE_NOW?`<button type="button" class="rm-clr" data-r="">${T3('Kosongkan Peranan','Clear Role','清除身份')}</button>`:'');roleMenu.hidden=false;roleMenu.style.insetInlineEnd='0px';{const wr=document.getElementById('roleWrap').getBoundingClientRect(),mw=roleMenu.offsetWidth,left=wr.right-mw;if(left<8)roleMenu.style.insetInlineEnd=(left-8)+'px';else if(wr.right>innerWidth-8)roleMenu.style.insetInlineEnd=(wr.right-innerWidth+8)+'px'}requestAnimationFrame(()=>roleMenu.classList.add('open'))}
+ else{roleMenu.classList.remove('open');setTimeout(()=>{if(!roleMenu.classList.contains('open'))roleMenu.hidden=true},180)}roleGo.setAttribute('aria-expanded',o)}
+roleGo.onclick=e=>{e.stopPropagation();roleMenuOpen(roleMenu.hidden)};
+window.__roleReady=1;roleSet('');
+roleMenu.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;roleMenuOpen(false);if(b.dataset.r)enter(b.dataset.r);else document.getElementById('roleClr').click()});
+document.addEventListener('click',e=>{if(!roleMenu.hidden&&!e.target.closest('#roleWrap'))roleMenuOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!roleMenu.hidden){roleMenuOpen(false);roleGo.focus()}});
+document.getElementById('roleClr').onclick=()=>{roleSet('');setTrv(false);document.querySelectorAll('nav a').forEach(a=>a.classList.remove('hl'));nearLabels();try{localStorage.setItem('hgt-role','')}catch(e){}};
+/* ---------- Halal Assistant (Botpress) ---------- */
+const BP={base:'https://vdk-viber-runtime-prod.bot.botpress.host',id:'de8e7fa6-0a5b-4c71-ab1e-dfdbb1af9390'};
+var bpInst=null,bpCfg=null,bpState='idle';
+function bpOpts(){const lk=L==='ms'?'ms':L;return{...bpCfg,mode:'embed',baseUrl:BP.base,botId:BP.id,target:document.getElementById('edge-chat'),autoFocus:false,
+ botName:T3('Pembantu Halal','Halal Assistant','清真助手'),avatarUrl:new URL('assets/officer-avatar.png?v=2',location.href).href,avatarPlacement:'side',color:'#0b2a6f',
+ welcomeMessage:T3('Selamat datang! Apa yang ingin anda tahu tentang pensijilan halal?','Welcome! What would you like to know about halal certification?','欢迎！您想了解哪些清真认证问题？'),
+ starters:SUG[lk].slice(),placeholder:T3('Taip soalan anda…','Type your question…','输入您的问题…'),
+ showDisclaimer:false,
+ unavailableMessage:T3('Pembantu tidak dapat dihubungi sekarang. Sila cuba lagi sebentar.','The assistant can’t be reached right now. Please try again shortly.','助手暂时无法连接，请稍后再试。'),
+ voice:false,calls:false,uploads:false,feedback:false}}
+/* reveal only once the chat is connected: Botpress shows a "Connecting…" banner ~1 s after drawing and hides it when connected.
+   Wait for that banner to come and go (or not appear within 2.5 s of drawing); give up after 8 s so a slow network still shows the chat. */
+function bpReveal(box){const t0=performance.now();let drawn=0,seen=0;clearTimeout(box._rv);
+ const done=()=>{bpProg(100,100);setTimeout(()=>{box.classList.add('ready');box.removeAttribute('aria-busy')},220)};
+ const tick=()=>{const now=performance.now(),panel=box.querySelector('.vdk-edge-panel'),img=box.querySelector('.vdk-edge-avatar img'),ban=box.querySelector('.vdk-edge-banner');
+  if(!drawn&&panel&&panel.offsetHeight>0&&(!img||img.complete)){drawn=now;bpProg(75,92)}
+  const busy=ban&&ban.offsetHeight>0&&ban.textContent.trim();if(busy&&!seen)bpProg(85,97);if(busy)seen=1;
+  if(now-t0>8000||drawn&&!busy&&(seen||now-drawn>2500)){box._rv=setTimeout(done,80);return}
+  box._rv=setTimeout(tick,50)};tick()}
+function bpMount(){if(!window.VdkEdgeWebchat||!bpCfg)return;const box=document.getElementById('edge-chat'),sk=box.querySelector('.edgesk');
+ /* restart the bar only if the placeholder is fully out of sight; otherwise keep going forward from where it is */
+ const fresh=box.classList.contains('ready')&&(!sk||+getComputedStyle(sk).opacity<.02||!box.offsetParent);
+ const go=()=>{try{bpInst&&bpInst.destroy&&bpInst.destroy()}catch(e){}[...box.children].forEach(n=>n.matches('.edgesk,.edgeload')||n.remove());
+  try{bpInst=VdkEdgeWebchat.mount(bpOpts());VdkEdgeWebchat.setUserData({language:L})}catch(e){return bpFail()}
+  if(!box.querySelector('.edgesk')){box.classList.add('ready')}else bpReveal(box)};
+ if(box.classList.contains('ready')&&box.offsetParent&&!matchMedia('(prefers-reduced-motion: reduce)').matches){box.classList.remove('ready');box.setAttribute('aria-busy','true');if(fresh)bpProgReset(0,70);setTimeout(go,300)}
+ else{if(fresh)bpProgReset(0,70);box.classList.remove('ready');go()}}
+/* estimated progress: each real loading step lifts the bar to a floor and lets it creep toward a ceiling until the next step */
+let bpPv=0,bpPcap=0,bpPt=0;
+function bpProg(floor,cap){bpPv=Math.max(bpPv,floor);bpPcap=Math.max(cap,bpPv);bpPdraw();if(!bpPt&&bpPv<100)bpPt=setInterval(()=>{bpPv+=(bpPcap-bpPv)*.06;bpPdraw()},100)}
+function bpPdraw(){const box=document.getElementById('edge-chat'),v=Math.min(100,Math.round(bpPv));box.style.setProperty('--p',v/100);
+ const pc=box.querySelector('.edgepct'),bar=box.querySelector('.edgebar');if(pc)pc.textContent=v+'%';if(bar)bar.setAttribute('aria-valuenow',v);if(v>=100){clearInterval(bpPt);bpPt=0}}
+/* new load cycle (language switch after the chat was shown): the placeholder is still invisible, so snap the bar to the start
+   without animating; within a cycle bpProg only ever moves forward */
+function bpProgReset(v,cap){const i=document.querySelector('#edge-chat .edgebar i');if(i)i.style.transition='none';bpPv=v;bpPcap=cap;bpPdraw();
+ if(i){i.getBoundingClientRect();i.style.transition=''}bpProg(v,cap)}
+function bpFail(){clearInterval(bpPt);bpPt=0;if(bpState==='fail')return;bpState='fail';const box=document.getElementById('edge-chat');box.hidden=true;document.getElementById('botLegacy').hidden=false}
+function bpLoad(){if(bpState!=='idle')return;bpState='loading';bpProg(5,30);
+ const l=document.createElement('link');l.rel='stylesheet';l.href=BP.base+'/edge/webchat.css';document.head.append(l);
+ const sc=document.createElement('script');sc.src=BP.base+'/edge/webchat.js';sc.onerror=bpFail;
+ sc.onload=()=>(bpProg(35,55),fetch(BP.base+'/edge/bots/'+BP.id+'/config').then(r=>r.ok?r.json():Promise.reject(r.status)).then(({webchat})=>{bpCfg=webchat||{};bpState='ready';bpProg(55,70);bpMount()}).catch(bpFail));
+ document.head.append(sc);setTimeout(()=>{if(bpState==='loading')bpFail()},12000)}
+/* hero globe: pin travels along the dashed path, arcs down and settles; plays every time Home is shown */
+let lgAnims=[];
+function lgPlay(){const g=document.querySelector('#heroLogo .lglobe');if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ lgAnims.forEach(a=>a.cancel());lgAnims=[];
+ const pin=g.querySelector('.lg-pin'),moon=g.querySelector('.lg-moon'),sh=g.querySelector('.lg-shadow'),rev=g.querySelector('.lg-reveal');
+ const T=1900,TIP=[159,187],N=72;
+ const q=(a,c,b,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]];
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;            // one smooth ease-in-out for the whole trip
+ const P0=[58.5,63],C1=[101,76],P1=[126,104],C2=[P1[0]+(P1[0]-C1[0])*1.25,P1[1]+(P1[1]-C1[1])*1.25];  // C2 continues the dashed line's direction: no corner
+ const B=.86,M=240,poly=[],len=[0];                              // travel+descent | settle
+ for(let i=0;i<=M;i++){const h=i/M;poly.push(h<=.5?q(P0,C1,P1,h*2):q(P1,C2,TIP,(h-.5)*2));if(i)len.push(len[i-1]+Math.hypot(poly[i][0]-poly[i-1][0],poly[i][1]-poly[i-1][1]))}
+ const L=len[M],dashFrac=len[M/2]/L;
+ const at=d=>{let lo=0,hi=M;while(hi-lo>1){const m=(lo+hi)>>1;if(len[m]<d)lo=m;else hi=m}const f=(d-len[lo])/((len[hi]-len[lo])||1);return[poly[lo][0]+(poly[hi][0]-poly[lo][0])*f,poly[lo][1]+(poly[hi][1]-poly[lo][1])*f]};
+ const kf=[];
+ for(let i=0;i<=N;i++){const u=i/N;let pt,sc,sx=1,sy=1;
+  if(u<=B){const e=ease(u/B);pt=at(e*L);sc=.22+.78*e}             // move by distance along one smooth path, one ease
+  else{const f=(u-B)/(1-B),w=Math.exp(-5*f)*Math.cos(f*Math.PI*2.4);pt=TIP;sc=1;sy=1-.09*w;sx=1+.06*w}  // damped spring squash
+  kf.push({transform:`translate(${(pt[0]-TIP[0]).toFixed(2)}px,${(pt[1]-TIP[1]).toFixed(2)}px) scale(${(sc*sx).toFixed(4)},${(sc*sy).toFixed(4)})`,opacity:Math.min(1,u*9),offset:u})}
+ lgAnims.push(pin.animate(kf,{duration:T,easing:'linear',fill:'both'}));
+ /* dashed line draws in step with the pin's travel */
+ const dk=[];for(let i=0;i<=40;i++){const u=i/40*B,e=ease(u/B);dk.push({strokeDashoffset:(100-100*Math.min(1,e/dashFrac)).toFixed(2),offset:i/40*B})}dk.push({strokeDashoffset:0,offset:1});
+ rev.style.strokeDasharray='100';lgAnims.push(rev.animate(dk,{duration:T,easing:'linear',fill:'both'}));
+ lgAnims.push(sh.animate([{opacity:0,transform:'scale(.3)'},{opacity:0,transform:'scale(.3)',offset:.6},{opacity:.28,transform:'scale(1.15)',offset:.88},{opacity:.14,transform:'scale(1)'}],{duration:T,easing:'ease-out',fill:'both'}));
+ lgAnims.push(moon.animate([{opacity:0,transform:'scale(.6)'},{opacity:0,transform:'scale(.6)',offset:.82},{opacity:1,transform:'none'}],{duration:T,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}))}
+document.querySelector('#heroLogo .lglobe').addEventListener('click',lgPlay);
+if(document.body.classList.contains('home'))lgPlay();
+addEventListener('hashchange',()=>{if(document.body.classList.contains('home'))lgPlay()});
+addEventListener('load',()=>{const go=()=>bpLoad();'requestIdleCallback' in window?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500)});
+function show(id){if(id==='pelabur')bpLoad();if(!document.getElementById(id))id='peta';document.body.classList.remove('home');
  document.querySelectorAll('main .mod').forEach(x=>x.classList.toggle('on',x.id===id));
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));navInd();
  if(id==='peta'){if(!lmap){initMap();if(GEO)drawDist(fellBack);drawMap(fZone.value!==''||fSch.value!=='')}else setTimeout(()=>lmap.invalidateSize(),30)}if(id==='bakat'&&tmap)setTimeout(()=>{tmap.invalidateSize();if(tLayer){tmap.fitBounds(tLayer.getBounds(),{padding:[8,8]});tmap._fit=1}},30);window.scrollTo(0,0)}
-function enter(r,to){const R=ROLE[r];
+function enter(r,to){const R=ROLE[r];setTrv(r==='trv');roleSet(r);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('hl',!!R&&R.m.includes(a.getAttribute('href').slice(1))));
- if(R&&R.sch!==undefined)fSch.value=R.sch;
+ if(R&&R.sch!==undefined)fSch.value=R.sch;nearLabels();
  const id=to||(R?R.to:'peta');if(location.hash!=='#'+id)location.hash=id;else show(id);
  if(R&&R.sch!==undefined)setTimeout(()=>drawMap(true),60);
  try{localStorage.setItem('hgt-role',r||'')}catch(e){}}
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h||h==='home'){document.body.classList.add('home');window.scrollTo(0,0)}else show(h)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h||h==='home'){document.body.classList.add('home');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('cur'));navInd();window.scrollTo(0,0)}else show(h)});
 document.querySelectorAll('.role').forEach(b=>b.onclick=()=>enter(b.dataset.role));
-document.getElementById('roleBtn').onclick=()=>{location.hash='home'};
+document.getElementById('brand').addEventListener('click',e=>{if(location.hash==='#home'||!location.hash){e.preventDefault();window.scrollTo(0,0)}});
 const h=location.hash.slice(1);if(h&&h!=='home'&&document.getElementById(h))show(h);
 }
 </script>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" role="img" aria-labelledby="t">
+  <title id="t">Two halal officers: a woman in a tudung and a man in a songkok, in navy uniforms with red accents</title>
+  <defs>
+    <linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14398f"/><stop offset="1" stop-color="#0b2a6f"/></linearGradient>
+    <linearGradient id="td" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4aa8"/><stop offset="1" stop-color="#12306f"/></linearGradient>
+    <clipPath id="clip"><rect width="260" height="170" rx="18"/></clipPath>
+  <clipPath id="sk"><path d="M159 67C159 57 159.7 50 161 43 173.5 37.6 190.5 37.6 203 43 204.3 50 205 57 205 67 191 72 173 72 159 67z"/></clipPath></defs>
+  <g clip-path="url(#clip)">
+    <!-- soft backdrop -->
+    <circle cx="82" cy="92" r="70" fill="#d0102e" opacity=".10"/>
+    <circle cx="182" cy="86" r="74" fill="#14398f" opacity=".12"/>
+
+    <!-- ===== Female officer (tudung) ===== -->
+    <g>
+      <!-- blazer -->
+      <path d="M22 172c2-34 22-52 60-52s58 18 60 52z" fill="url(#nv)"/>
+      <!-- tudung drape over chest -->
+      <path d="M82 34c-27 0-40 21-40 45 0 21 9 38 22 48h36c13-10 22-27 22-48 0-24-13-45-40-45z" fill="url(#td)"/>
+      <path d="M60 120c7 8 14 13 22 15 8-2 15-7 22-15-6 18-14 30-22 34-8-4-16-16-22-34z" fill="#12306f"/>
+      <!-- face -->
+      <ellipse cx="82" cy="80" rx="21" ry="24" fill="#e6b089"/>
+      <!-- tudung band framing the forehead -->
+      <path d="M58 72c2-17 13-27 24-27s22 10 24 27c-6-9-14-13-24-13s-18 4-24 13z" fill="url(#td)"/>
+      <path d="M61 64c5-8 12-12 21-12s16 4 21 12" fill="none" stroke="#d0102e" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- eyes, brows, smile, cheeks -->
+      <path d="M70 75q4-3 8 0M86 75q4-3 8 0" fill="none" stroke="#3a2416" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="74" cy="81" r="2.4" fill="#1d1622"/><circle cx="90" cy="81" r="2.4" fill="#1d1622"/>
+      <circle cx="69" cy="89" r="3.2" fill="#e0697a" opacity=".28"/><circle cx="95" cy="89" r="3.2" fill="#e0697a" opacity=".28"/>
+      <path d="M75 92q7 6 14 0" fill="none" stroke="#9b3b33" stroke-width="2" stroke-linecap="round"/>
+      <!-- red brooch + badge -->
+      <circle cx="82" cy="133" r="3.6" fill="#d0102e"/>
+      <rect x="99" y="140" width="24" height="17" rx="3" fill="#fff"/>
+      <rect x="99" y="140" width="24" height="5" rx="2" fill="#d0102e"/>
+      <circle cx="107" cy="151" r="3" fill="#0b2a6f"/><path d="M113 149h7M113 153h5" stroke="#9aa6bd" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- ===== Male officer (songkok) ===== -->
+    <g>
+      <!-- blazer -->
+      <path d="M120 172c2-34 23-50 62-50s60 16 62 50z" fill="url(#nv)"/>
+      <!-- shirt + red tie -->
+      <path d="M168 122l14 22 14-22z" fill="#f4f6fb"/>
+      <path d="M179 128h6l2 6-5 22-5-22z" fill="#d0102e"/>
+      <path d="M168 122l14 22-9 6-9-24zM196 122l-14 22 9 6 9-24z" fill="#0b2a6f"/>
+      <!-- neck -->
+      <rect x="173" y="104" width="18" height="18" rx="6" fill="#c98a5c"/>
+      <!-- ears -->
+      <ellipse cx="160" cy="84" rx="4" ry="6" fill="#c98a5c"/><ellipse cx="204" cy="84" rx="4" ry="6" fill="#c98a5c"/>
+      <!-- face -->
+      <ellipse cx="182" cy="82" rx="22" ry="25" fill="#d29a6d"/>
+      <!-- songkok -->
+      <path d="M160.5 66c-.5 3 0 7 1.6 9l2.2-1-1.2-8zM203.5 66c.5 3 0 7-1.6 9l-2.2-1 1.2-8z" fill="#1d1622"/>
+      <path d="M159 67C159 57 159.7 50 161 43 173.5 37.6 190.5 37.6 203 43 204.3 50 205 57 205 67 191 72 173 72 159 67z" fill="#161b2b"/><g clip-path="url(#sk)">
+      <path d="M161 43C173.5 48 190.5 48 203 43" fill="none" stroke="#3a4462" stroke-width="1.7"/>
+      <path d="M159.4 62.5C173 67 191 67 204.6 62.5" fill="none" stroke="#262e45" stroke-width="1.5"/></g>
+      <!-- brows, eyes, smile, beard shadow -->
+      <path d="M169 75q5-3 9 0M186 75q5-3 9 0" fill="none" stroke="#2a1a10" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="174" cy="82" r="2.4" fill="#1d1622"/><circle cx="190" cy="82" r="2.4" fill="#1d1622"/>
+      <path d="M174 94q8 6 16 0" fill="none" stroke="#7d3226" stroke-width="2" stroke-linecap="round"/>
+      <path d="M164 92c2 12 9 20 18 20s16-8 18-20c-4 6-10 9-18 9s-14-3-18-9z" fill="#3a2a22" opacity=".18"/>
+      <!-- badge -->
+      <rect x="203" y="140" width="24" height="17" rx="3" fill="#fff"/>
+      <rect x="203" y="140" width="24" height="5" rx="2" fill="#d0102e"/>
+      <circle cx="211" cy="151" r="3" fill="#0b2a6f"/><path d="M217 149h7M217 153h5" stroke="#9aa6bd" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

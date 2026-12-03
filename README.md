@@ -8,6 +8,21 @@ Live: https://norlila01.github.io/Halal-GeoTracker-JS-SEZ/
 
 > Data syarikat, produk dan personel halal ialah sampel sebenar (199 entiti) daripada Direktori Halal JAKIM, dikemas kini 3 Dis 2026, dalam `data/`. Lokasi ialah anggaran ikut poskod. Profil Bakat Halal dipaparkan tanpa telefon, e-mel atau alamat. Tiada iklan jawatan rekaan. Sempadan daerah: geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap.
 
-Pasukan UTM CFiRST: Norlila binti Amin Chng (ketua), Tyler Choke Ke Qing, Chua Kai Loon.
+Pasukan UTM CFiRST: Norlila binti Amin Chng (ketua), Tyler Chok Ke Qing, Chua Kai Loon.
 
 Fail tunggal `index.html`, tiada pemasangan diperlukan.
+
+## UN Sustainable Development Goals
+
+We support the Sustainable Development Goals. The site shows the UN's official icons, unaltered, with one line on how Halal GeoTracker relates to each goal:
+
+| Goal | How Halal GeoTracker relates |
+|---|---|
+| Goal 4: Quality Education | Shows halal training and certification paths, such as Halal Executive and Internal Halal Auditor, based on each person's skill gaps. |
+| Goal 8: Decent Work and Economic Growth | Connects local halal talent with certified companies that are required to appoint halal staff. |
+| Goal 9: Industry, Innovation and Infrastructure | Maps halal suppliers, logistics and supply gaps to guide investment in the JS-SEZ. |
+| Goal 17: Partnerships for the Goals | Brings universities, industry and halal agencies together on one platform, using JAKIM's public data. |
+
+Icons: `assets/sdg/goal-4.png`, `goal-8.png`, `goal-9.png`, `goal-17.png`, from the UN's [17 SDG Icons (WEB)](https://www.un.org/sustainabledevelopment/news/communications-material/) pack, used for informational purposes under the [UN SDG guidelines](https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf).
+
+The use of the SDG icons does not imply endorsement by the United Nations of this project or its activities. The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States. [UN Sustainable Development Goals](https://www.un.org/sustainabledevelopment/)
