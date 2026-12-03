@@ -6,7 +6,7 @@ Prototaip laman web (BM / EN / 中文) dengan enam modul: Peta Halal, Direktori 
 
 Live: https://norlila01.github.io/Halal-GeoTracker-JS-SEZ/
 
-> Semua syarikat, kekosongan dan calon dalam prototaip ini ialah **data contoh**, bukan syarikat bersijil halal sebenar.
+> Data syarikat, produk dan personel halal ialah sampel sebenar (199 entiti) daripada Direktori Halal JAKIM, dikemas kini 3 Dis 2026, dalam `data/`. Lokasi ialah anggaran ikut poskod. Profil Bakat Halal dipaparkan tanpa telefon, e-mel atau alamat. Tiada iklan jawatan rekaan. Sempadan daerah: geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap.
 
 Pasukan UTM CFiRST: Norlila binti Amin Chng (ketua), Tyler Choke Ke Qing, Chua Kai Loon.
 
