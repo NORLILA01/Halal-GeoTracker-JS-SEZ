@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Halal GeoTracker JS-SEZ</title>
+<link rel="icon" type="image/png" href="assets/icon-64.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="theme-color" content="#0b2a6f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
    PICTURE: a drawn map of the Johor Bahru coast and the Straits, live points coloured by halal scheme, gap halos.
    COLOUR and TYPE: deep halal green field, white, Johor red accent, amber for warnings; Figtree 800 + Figtree, Noto Sans SC for 中文.
    LAYOUT: sticky module bar, map first under a short title, then one band per module, footer with team and data notes. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1513);--ink:light-dark(#14201d,#e8f0ee);--mute:light-dark(#566661,#9fb2ad);--line:light-dark(#dbe4e1,#24332f);--card:light-dark(#f4f8f7,#13201d);--g:#0a6b52;--g2:light-dark(#0a6b52,#38b48f);--r:#d7262b;--a:#e8a200;--sea:light-dark(#d7ecf1,#0f2a33);--land:light-dark(#f6f3ea,#18231f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1228);--ink:light-dark(#0f1a33,#e8edf8);--mute:light-dark(#55607a,#a3b0cc);--line:light-dark(#dde3ef,#1f2b4a);--card:light-dark(#f3f6fb,#111c38);--g:#0b2a6f;--g2:light-dark(#0b2a6f,#8faaf0);--r:#d0102e;--a:#e8a200;--sea:light-dark(#d7e6f3,#0f2240);--land:light-dark(#f6f3ea,#18231f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
@@ -24,7 +25,7 @@ p{margin:0 0 1em;max-width:70ch}.lead{font-size:17px;color:var(--mute)}small,.s{
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .top{background:var(--g);color:#fff}.top a{color:#fff}
-.demo{background:var(--a);color:#1d1600;font-size:14px;padding:8px max(5vw,16px);text-align:center;font-weight:600}
+.demo{background:light-dark(#e8edf8,#16244a);color:var(--g2);font-size:14px;padding:8px max(5vw,16px);text-align:center;font-weight:600}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;align-items:center;padding:6px max(2vw,8px);overflow-x:auto}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:22px;font-size:15px}
@@ -48,7 +49,7 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .ok{color:var(--g2);font-weight:700}.warn{color:#b07a00;font-weight:700}.bad{color:var(--r);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
 .mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#cfe3ea;height:clamp(380px,62vh,620px);z-index:0}.mapbox.notiles{background:#cfe6ee}
-.cb{background:#1a73e8;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.cb{background:#0b2a6f;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin i{display:block;width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
 .port b{display:block;width:12px;height:12px;margin:2px;background:#14201d;border:2px solid #fff;transform:rotate(45deg)}
 .alab{font:700 13px Figtree,sans-serif;color:#14201d;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
@@ -63,11 +64,11 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute)}
 td.n{text-align:end;white-space:nowrap}
 .alt{background:var(--card)}
-footer{background:var(--g);color:#e6f3ef}footer a{color:#fff}
-.landing{min-height:calc(100vh - 40px);display:none;background:radial-gradient(1200px 600px at 50% -10%,light-dark(#e3f3ed,#15302a),var(--bg));text-align:center}
+footer{background:var(--g);color:#dfe6f5}.flogo{height:56px;width:auto;margin:0 0 10px -6px}footer a{color:#fff}
+.landing{min-height:calc(100vh - 40px);display:none;background:radial-gradient(1200px 600px at 50% -10%,light-dark(#e6ecf8,#14224a),var(--bg));text-align:center}
 body.home .landing{display:block}body.home .top,body.home nav,body.home main,body.home footer{display:none}
-.logo{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(28px,4vw,40px);color:var(--g2)}
-.tagl{margin:14px auto 18px;line-height:1.35}.tagl div{font-weight:700}.tagl .z{font-size:clamp(22px,3vw,30px);color:var(--r)}.tagl .b{font-size:19px;color:var(--g2)}.tagl .e{font-size:18px;color:#b07a00}
+.logo img{width:min(320px,70vw);height:auto;display:block;margin:0 auto}.navlogo{height:34px;width:auto;flex:none;margin-inline-end:6px}@media(max-width:900px){.navlogo{display:none}}
+.tagl{margin:14px auto 18px;line-height:1.35}.tagl div{font-weight:700}.tagl .z{font-size:clamp(22px,3vw,30px);color:var(--r)}.tagl .b{font-size:19px;color:var(--g2)}.tagl .e{font-size:18px;color:var(--mute)}
 .landing .lang{justify-content:center;margin:0 0 26px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1120px;margin:20px auto 0;text-align:center}
 .role{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border-radius:24px;padding:26px 20px 24px;border-top:10px solid var(--c);box-shadow:0 8px 28px light-dark(rgba(10,60,45,.12),rgba(0,0,0,.45));transition:transform .15s}
@@ -91,15 +92,15 @@ nav{box-shadow:0 2px 10px rgba(0,0,0,.06)}nav .wrap{max-width:1300px}.rolebtn{fl
 <body class="home">
 <div class="demo" data-i="demo">Prototaip · semua syarikat dan calon ialah data contoh</div>
 <section class="landing band" id="home"><div class="wrap">
- <div class="logo"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3C16 3 8 11 8 22c0 14 19 29 19 29s19-15 19-29C46 11 38 3 27 3z" fill="#0a6b52"/><circle cx="27" cy="22" r="9" fill="#fff"/><path d="M23 22l3 3 6-6" stroke="#0a6b52" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Halal GeoTracker JS-SEZ</div>
+ <div class="logo"><img src="assets/logo-v.png" alt="Halal GeoTracker JS-SEZ Johor" width="600" height="501"></div>
  <div class="tagl"><div class="z">连接柔佛清真人才 · 供应与物流</div><div class="b">Menghubungkan Bakat, Bekalan &amp; Logistik Halal Johor</div><div class="e">Connecting Johor's Halal Talent, Supply &amp; Logistics</div></div>
  <div class="lang" role="group" aria-label="Bahasa"><button data-l="zh">中文</button><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
  <h2 data-i="who">Siapa anda?</h2>
  <div class="roles">
-  <button class="role" data-role="inv" style="--c:#0a6b52"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#0a6b52" opacity=".14"/><rect x="20" y="30" width="40" height="28" rx="4" fill="#0a6b52"/><rect x="32" y="22" width="16" height="10" rx="3" fill="none" stroke="#0a6b52" stroke-width="4"/><rect x="20" y="40" width="40" height="4" fill="#fff" opacity=".6"/></svg><h3 data-i="r1">Pelabur</h3><p data-i="r1p">Buka cawangan halal di Johor.</p><span class="go" data-i="enter">Masuk →</span></button>
-  <button class="role" data-role="job" style="--c:#1a73e8"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#1a73e8" opacity=".14"/><circle cx="40" cy="30" r="10" fill="#1a73e8"/><path d="M22 60c2-11 9-16 18-16s16 5 18 16z" fill="#1a73e8"/><path d="M52 22l4 4 8-8" stroke="#d7262b" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3 data-i="r2">Pencari Kerja</h3><p data-i="r2p">Cari kerja halal yang sepadan.</p><span class="go" data-i="enter">Masuk →</span></button>
-  <button class="role" data-role="biz" style="--c:#e8590c"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#e8590c" opacity=".14"/><path d="M18 34l6-12h32l6 12z" fill="#e8590c"/><rect x="22" y="34" width="36" height="24" fill="none" stroke="#e8590c" stroke-width="4"/><rect x="34" y="44" width="12" height="14" fill="#e8590c"/></svg><h3 data-i="r3">Peniaga / PKS</h3><p data-i="r3p">Cari pembekal, rakan dan logistik.</p><span class="go" data-i="enter">Masuk →</span></button>
-  <button class="role" data-role="trv" style="--c:#c2255c"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#c2255c" opacity=".14"/><path d="M40 16c-9 0-16 7-16 16 0 12 16 30 16 30s16-18 16-30c0-9-7-16-16-16z" fill="#c2255c"/><path d="M33 31h14M36 26v10M44 26v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3 data-i="r4">Pelancong</h3><p data-i="r4p">Cari makanan halal berdekatan.</p><span class="go" data-i="enter">Masuk →</span></button>
+  <button class="role" data-role="inv" style="--c:#0b2a6f"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#0b2a6f" opacity=".14"/><rect x="20" y="30" width="40" height="28" rx="4" fill="#0b2a6f"/><rect x="32" y="22" width="16" height="10" rx="3" fill="none" stroke="#0b2a6f" stroke-width="4"/><rect x="20" y="40" width="40" height="4" fill="#fff" opacity=".6"/></svg><h3 data-i="r1">Pelabur</h3><p data-i="r1p">Buka cawangan halal di Johor.</p><span class="go" data-i="enter">Masuk →</span></button>
+  <button class="role" data-role="job" style="--c:#d0102e"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#d0102e" opacity=".14"/><circle cx="40" cy="30" r="10" fill="#d0102e"/><path d="M22 60c2-11 9-16 18-16s16 5 18 16z" fill="#d0102e"/><path d="M52 22l4 4 8-8" stroke="#d7262b" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3 data-i="r2">Pencari Kerja</h3><p data-i="r2p">Cari kerja halal yang sepadan.</p><span class="go" data-i="enter">Masuk →</span></button>
+  <button class="role" data-role="biz" style="--c:#2f62c8"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#2f62c8" opacity=".14"/><path d="M18 34l6-12h32l6 12z" fill="#2f62c8"/><rect x="22" y="34" width="36" height="24" fill="none" stroke="#2f62c8" stroke-width="4"/><rect x="34" y="44" width="12" height="14" fill="#2f62c8"/></svg><h3 data-i="r3">Peniaga / PKS</h3><p data-i="r3p">Cari pembekal, rakan dan logistik.</p><span class="go" data-i="enter">Masuk →</span></button>
+  <button class="role" data-role="trv" style="--c:#e0475e"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#e0475e" opacity=".14"/><path d="M40 16c-9 0-16 7-16 16 0 12 16 30 16 30s16-18 16-30c0-9-7-16-16-16z" fill="#e0475e"/><path d="M33 31h14M36 26v10M44 26v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3 data-i="r4">Pelancong</h3><p data-i="r4p">Cari makanan halal berdekatan.</p><span class="go" data-i="enter">Masuk →</span></button>
  </div>
  <h2 style="margin-top:48px" data-i="tlH">Perjalanan Halal Johor</h2>
  <ol class="tl" id="tl"></ol>
@@ -107,6 +108,7 @@ nav{box-shadow:0 2px 10px rgba(0,0,0,.06)}nav .wrap{max-width:1300px}.rolebtn{fl
 </div></section>
 
 <nav><div class="wrap">
+ <img class="navlogo" src="assets/logo-h.png" alt="Halal GeoTracker" width="900" height="226">
  <button class="homebtn" id="roleBtn" aria-label="Laman utama"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span data-i="home">Utama</span></button>
  <a href="#peta" data-i="m1">Peta Halal</a><a href="#skim" data-i="m2">Direktori Skim</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a><a href="#bakat" data-i="m4">Bakat Halal</a><a href="#logistik" data-i="m5">Logistik Halal</a><a href="#pelabur" data-i="m6">Investor Gateway</a>
  <div class="lang" role="group" aria-label="Bahasa"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
@@ -209,7 +211,8 @@ nav{box-shadow:0 2px 10px rgba(0,0,0,.06)}nav .wrap{max-width:1300px}.rolebtn{fl
 </main>
 
 <footer class="band"><div class="wrap">
- <h3>UTM CFiRST · Halal GeoTracker JS-SEZ</h3>
+ <img class="flogo" src="assets/logo-h-rev.png" alt="Halal GeoTracker JS-SEZ" width="900" height="233">
+ <h3>UTM CFiRST</h3>
  <p data-i="foot1">Pasukan: Norlila binti Amin Chng (ketua), Tyler Choke Ke Qing, Chua Kai Loon. Mentor: PM Dr Aminudin bin Hehsan, PM Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.</p>
  <p data-i="foot2">Data contoh sahaja. Dalam perintis, setiap penyenaraian disahkan dengan nombor sijil halal JAKIM/JAINJ (MYeHALAL). Semak status sijil sebenar di laman rasmi JAKIM.</p>
 </div></footer>
@@ -282,7 +285,7 @@ let lmap,cl,gapLayer,fellBack=false;
 function showInfo(b){document.getElementById('info').innerHTML=`<h3>${esc(b.name)}</h3><div class="tags"><span class="tag">${sn(b.s)}</span><span class="tag">${AREAS[b.a].n}</span><span class="tag">${ZONES[AREAS[b.a].z]}</span></div><p style="margin-top:10px">${esc(b.p)}${b.cap?` · ${b.cap} palet`:''}</p><p>${st(b)} · ${fmt(b.exp)}<br><span class="s">${b.cert}</span></p>`}
 function fallback(){if(fellBack)return;fellBack=true;map.classList.add('notiles');
  LF.polygon(sg,{color:'#9aa',weight:1,fillColor:'#eceee8',fillOpacity:.8,interactive:false}).addTo(lmap).bringToBack();
- LF.polygon(land,{color:'#0a6b52',weight:2,fillColor:'#f6f3ea',fillOpacity:1,interactive:false}).addTo(lmap).bringToBack();
+ LF.polygon(land,{color:'#0b2a6f',weight:2,fillColor:'#f6f3ea',fillOpacity:1,interactive:false}).addTo(lmap).bringToBack();
  AREAS.forEach(a=>LF.marker([a.la+.018,a.lo],{interactive:false,icon:LF.divIcon({className:'alab',html:a.n,iconSize:[120,18]})}).addTo(lmap))}
 function initMap(){
  if(!LF){map.innerHTML='<p class="s" style="padding:20px">Peta tidak dapat dimuatkan.</p>';return}
@@ -392,7 +395,7 @@ function drawGate(){const lk=L==='ms'?'ms':L;document.getElementById('steps').in
 const TL=[
  {d:{ms:"2025",en:"2025",zh:"2025"},c:"#c2255c",t:{ms:"Lawatan halal ke Yunnan, China",en:"Halal visit to Yunnan, China",zh:"云南清真考察"},o:"UTM CFiRST · JHDC · AHIBS",u:"https://research.utm.my/cfirst/halal-di-yunnan-china/"},
  {d:{ms:"29 Jul 2026",en:"29 Jul 2026",zh:"2026年7月29日"},c:"#1971c2",t:{ms:"Konvensyen Halal Logistik Johor",en:"Johor Halal Logistics Convention",zh:"柔佛清真物流大会"},o:"UTM CFiRST",u:"https://news.utm.my/2026/07/utm-perkukuh-peranan-dalam-pembangunan-sistem-logistik-halal-negeri-johor/"},
- {d:{ms:"10–16 Ogos 2026",en:"10–16 Aug 2026",zh:"2026年8月10–16日"},c:"#0a6b52",t:{ms:"Sijil Juruaudit Halal Dalaman: 22 graduan",en:"Internal Halal Auditor Certificate: 22 graduates",zh:"内部清真审核员证书：22 名毕业生"},o:"UTM CFiRST × JHDC"},
+ {d:{ms:"10–16 Ogos 2026",en:"10–16 Aug 2026",zh:"2026年8月10–16日"},c:"#0b2a6f",t:{ms:"Sijil Juruaudit Halal Dalaman: 22 graduan",en:"Internal Halal Auditor Certificate: 22 graduates",zh:"内部清真审核员证书：22 名毕业生"},o:"UTM CFiRST × JHDC"},
  {d:{ms:"20 Okt 2026",en:"20 Oct 2026",zh:"2026年10月20日"},c:"#e8590c",t:{ms:"Seminar halal dalam talian",en:"Online halal seminar",zh:"线上清真研讨会"},o:"JAKIM · HDC · Invest Johor"},
  {d:{ms:"17–18 Dis 2026",en:"17–18 Dec 2026",zh:"2026年12月17–18日"},c:"#d7262b",n:1,t:{ms:"Seminar Antarabangsa Kolaborasi Industri Halal, Shenzhen",en:"International Seminar on Halal Industry Collaborations, Shenzhen",zh:"深圳清真产业合作国际研讨会"},o:"Invest Johor · UTM · JHDC · JAKIM"},
  {d:{ms:"2026–2027",en:"2026–2027",zh:"2026–2027"},c:"#7048e8",n:1,t:{ms:"Perintis Halal GeoTracker JS-SEZ, Johor Bahru",en:"Halal GeoTracker JS-SEZ pilot, Johor Bahru",zh:"Halal GeoTracker JS-SEZ 新山试点"},o:"Johor Innovation Challenge 2026"}];
