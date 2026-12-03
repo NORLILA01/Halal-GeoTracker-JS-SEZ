@@ -4,7 +4,7 @@
 
 Prototaip laman web (BM / EN / 中文) dengan enam modul: Peta Halal, Direktori Skim, Cari Bahan Mentah, Bakat Halal, Logistik Halal dan Investor Gateway. Perintis: Johor Bahru, 50–100 syarikat.
 
-Live: https://norlila01.github.io/halal-geotracker-js-sez/
+Live: https://norlila01.github.io/Halal-GeoTracker-JS-SEZ/
 
 > Semua syarikat, kekosongan dan calon dalam prototaip ini ialah **data contoh**, bukan syarikat bersijil halal sebenar.
 
