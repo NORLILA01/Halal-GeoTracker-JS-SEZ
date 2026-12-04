@@ -6,11 +6,11 @@ Prototaip laman web (BM / EN / 中文) dengan enam modul: Peta Halal, Direktori 
 
 Live: https://norlila01.github.io/Halal-GeoTracker-JS-SEZ/
 
-> Data syarikat, produk dan personel halal ialah sampel sebenar (199 entiti) daripada Direktori Halal JAKIM, dikemas kini 3 Dis 2026, dalam `data/`. Lokasi ialah anggaran ikut poskod. Profil Bakat Halal dipaparkan tanpa telefon, e-mel atau alamat. Tiada iklan jawatan rekaan. Sempadan daerah: geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap.
+> Data syarikat dan produk merangkumi semua 3,559 entiti bersijil halal di Johor daripada Direktori Halal JAKIM, dikemas kini 4 Dis 2026, dan dibaca terus daripada Supabase dalam pelayar (kunci awam sahaja). Nama personel halal tidak dipaparkan; hanya bilangannya. Jika Supabase tidak dapat dihubungi, laman menggunakan sampel 199 entiti (3 Dis 2026) dalam `data/`. Lokasi ialah anggaran ikut poskod. Profil Bakat Halal dipaparkan tanpa telefon, e-mel atau alamat. Tiada iklan jawatan rekaan. Sempadan daerah: geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap.
 
 Pasukan UTM CFiRST: Norlila binti Amin Chng (ketua), Tyler Chok Ke Qing, Chua Kai Loon.
 
-Fail tunggal `index.html`, tiada pemasangan diperlukan.
+Fail tunggal `index.html`, tiada pemasangan diperlukan. Data dibaca daripada Supabase; tiada pelayan sendiri.
 
 ## UN Sustainable Development Goals
 
