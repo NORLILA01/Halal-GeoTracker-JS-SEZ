@@ -285,7 +285,12 @@
       .invlist{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 16px}.invlist b{flex:1 1 220px;min-width:0}
       @media(max-width:600px){.invlist{flex-direction:column;align-items:flex-start;padding:14px 0}}
       a.lbtn{border:1px solid var(--line);color:var(--ink);background:var(--card)}a.lbtn:hover{border-color:var(--g2)}a.pri,a.lbtn{gap:8px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .2s ease,filter .2s ease,background-color .2s ease}a.lbtn .arr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}@media(prefers-reduced-motion:no-preference){a.pri:hover,a.lbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.22)}a.lbtn:hover .arr{transform:translateX(3px)}a.pri:active,a.lbtn:active{transform:translateY(0) scale(.97);box-shadow:none;transition-duration:.08s}}a.pri:focus-visible,a.lbtn:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
-      .invinc{margin:12px 0 0}.invinc a{white-space:nowrap}
+      .jobsrc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:4px 0 6px;padding:12px 14px;border:1px dashed var(--line);border-radius:var(--rad)}.jobsrc p{margin:0;flex:1 1 220px}.tag.hire{display:inline-block;margin:0 0 6px;background:light-dark(#fff3d6,#3a2c08);color:light-dark(#7a5300,#f3cf6e);font-weight:700}.invinc{margin:12px 0 0}.invinc a{white-space:nowrap}
+      .invsub{margin:22px 0 10px;font-size:17px}.invwhy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.wi{padding:14px 14px 12px}.wi svg{color:var(--r)}.wi h5{margin:6px 0 6px;font-size:15px;line-height:1.3;color:var(--g2)}.wi ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.5;color:var(--mute)}.wi li+li{margin-top:3px}
+      .pkhnj{margin-top:18px;padding:18px;border-top:4px solid #c9a227}.pkhnj h4{margin:0 0 4px;font-size:17px;color:var(--g2)}.pkhnj h4 .s{font-weight:600}.pkhnj>p.s{margin:0 0 12px}.pksrc{margin:12px 0 0!important;font-size:12.5px}
+      .pkgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 8px}.pkgrid>.pk{flex:0 0 calc(25% - 6px)}@media(max-width:520px){.pkgrid>.pk{flex-basis:calc(50% - 4px)}}.pk{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;padding:8px 4px;border-radius:var(--rad-s);color:var(--ink);text-decoration:none}.pk b{font-size:13px;line-height:1.3}.pk small{font-size:12px;font-weight:600;color:var(--r)}
+      .hex{display:grid;place-items:center;width:58px;height:64px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#0b2a6f;color:#e3c15a}
+      a.pk{transition:background-color .2s,transform .2s}a.pk:hover{background:light-dark(#fff,#16244a);transform:translateY(-2px)}a.pk:focus-visible{outline:2px solid var(--g2);outline-offset:2px}@media(prefers-reduced-motion:reduce){a.pk{transition:none}a.pk:hover{transform:none}}
       .invmore{margin-top:12px}.invmore summary{cursor:pointer;font-weight:700}
       .invfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
       .invfacts div{border-left:3px solid var(--g2);padding:2px 0 2px 10px}.invfacts b{display:block}.invfacts span{font-size:14px;color:var(--mute)}
@@ -444,6 +449,101 @@
       .phl::after{content:"";display:inline-block;width:.8em;height:.8em;margin-inline-start:6px;vertical-align:-.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;opacity:.6;animation:phs .8s linear infinite}
       @keyframes phs{to{transform:rotate(360deg)}}
       @media(prefers-reduced-motion:reduce){.phl::after{animation:none;border-right-color:currentColor;border-style:dotted}}
+      /* Large screens: the nav becomes a left sidebar; on Home only the language switch stays (top right) */
+      @media(min-width:1100px){
+       :root{--side:244px}
+       body:not(.home){padding-inline-start:var(--side)}
+       body:not(.home) nav{position:fixed;inset:0 auto 0 0;width:var(--side);border-bottom:0;border-inline-end:1px solid var(--line);box-shadow:none;z-index:6}
+       body:not(.home) nav .wrap{flex-direction:column;align-items:stretch;flex-wrap:nowrap;height:100%;max-width:none;margin:0;gap:2px;padding:18px 12px 16px max(12px,calc(var(--sl) + 12px))}
+       body:not(.home) .brand{width:auto;margin:0 0 16px;padding:4px 8px}
+       body:not(.home) .brand .navlogo{display:block;height:46px;opacity:1;transform:none}
+       body:not(.home) .brand .navicon{display:none!important}
+       body:not(.home) .links{flex-direction:column;align-items:stretch;flex:0 1 auto;overflow:visible;gap:2px;margin:0;-webkit-mask-image:none;mask-image:none}
+       body:not(.home) .links .ind{display:none}
+       body:not(.home) nav .links a{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:var(--rad-s);font-size:15px;white-space:normal}
+       body:not(.home) nav .links a:hover{background:var(--card)}
+       body:not(.home) .links a.cur,body:not(.home) .links.ind-on a.cur,body:not(.home) .links a.cur:hover{background:var(--card);box-shadow:inset 3px 0 0 var(--g2)}
+       body:not(.home) .hasmenu .chev{margin-inline-start:auto;transform:rotate(-90deg)}
+       body:not(.home) .rolewrap{margin:auto 0 0;padding-top:12px}
+       body:not(.home) .rolechip.show{max-width:100%}
+       body:not(.home) .rolemenu{top:auto;bottom:calc(100% + 8px);inset-inline-end:auto;left:0}
+       body:not(.home) .lmenu{margin:8px 0 0}
+       body:not(.home) .lmenu .lbtn{width:100%;justify-content:flex-start}
+       body:not(.home) .lmenu .lbtn>svg:last-child{margin-inline-start:auto}
+       body:not(.home) .lpop{top:auto;bottom:calc(100% + 6px);inset-inline-end:auto;left:0}
+       body:not(.home) .nav-p{display:flex;order:9;height:30px;margin:14px 0 0;padding:14px 8px 0;border:0;border-top:1px solid var(--line);box-sizing:content-box}
+       body.home nav{position:fixed;top:14px;right:max(16px,calc(var(--sr) + 16px));left:auto;background:none;border:0;box-shadow:none}
+       body.home nav .wrap{padding:0;max-width:none}
+       body.home nav :is(.brand,.nav-p,.links,.rolewrap){display:none}
+      }
+      /* ---- Polish pass (6 Dec 2026) ---- */
+      @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+      @keyframes tfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+      /* Custom scrollbars */
+      *{scrollbar-width:thin;scrollbar-color:light-dark(#9fb0d6,#3a4d80) transparent}
+      ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
+      ::-webkit-scrollbar-thumb{background:light-dark(#9fb0d6,#3a4d80);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+      ::-webkit-scrollbar-thumb:hover{background-color:light-dark(#6f86bd,#5873b8)}
+      .tlband .tl{scrollbar-color:rgba(255,255,255,.45) rgba(255,255,255,.08)}
+      .tlband .tl::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:10px;margin-inline:40px}
+      .tlband .tl::-webkit-scrollbar-thumb{background-color:rgba(255,255,255,.45)}
+      /* Buttons that breathe on hover */
+      .heroB button,.role .go,.btnj,.treq{transition:transform .2s,box-shadow .2s,background-color .2s,color .2s}
+      .heroB button:hover,.heroB button:focus-visible,.role:hover .go,.role:focus-visible .go,.btnj:hover,.btnj:focus-visible,.treq:hover,.treq:focus-visible{animation:breathe 1.6s ease-in-out infinite}
+      .heroB .hb1:hover,.btnj:hover{box-shadow:0 8px 22px rgba(208,16,46,.38)}
+      .heroB .hb2:hover{background:color-mix(in srgb,var(--g2) 14%,transparent)}
+      .treq:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--g2) 40%,transparent)}
+      /* Role and Mandarin chips */
+      .trole button,.tzh{transition:background-color .2s,color .2s,transform .15s,box-shadow .2s}
+      .trole button:not(.on):hover{background:color-mix(in srgb,var(--g2) 16%,transparent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+      .tzh:not(.on):hover{background:color-mix(in srgb,var(--r) 14%,transparent)!important;transform:translateY(-2px)}
+      .trole button:active,.tzh:active{transform:scale(.97)}
+      /* Map: no focus box on districts; locked talent map */
+      .leaflet-interactive:focus,.leaflet-container path:focus{outline:none}
+      #tmap.leaflet-container{cursor:default}#tmap .leaflet-interactive{cursor:pointer}
+      #tmap path.leaflet-interactive{transition:fill .35s ease,stroke .2s ease}
+      #talent.tf,#tHead.tf{animation:tfade .35s ease both}
+      /* Timeline: no highlight box, ring behind content */
+      .tl li.hl{background:none;outline:0}
+      .tlband>*{position:relative;z-index:1}.tlband:after{z-index:0;pointer-events:none}
+      @media(max-width:700px){.tlband:after{display:none}}
+      /* Home stats */
+      .hstats{gap:16px}
+      .hstats div{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:20px 12px 16px;box-shadow:0 12px 30px rgba(0,8,40,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+      .hstats b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+      .hstats span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
+      @media(max-width:600px){.hstats{gap:8px}.hstats div{padding:14px 6px 12px}.hstats span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}}
+      /* Phone: the Halal Assistant button belongs to Investor Gateway only (a later .botfab rule had made it show everywhere) */
+      @media(max-width:700px){body:not(:has(#pelabur.on)) .botfab{display:none}}
+      /* Consistent type scale across pages */
+      main h2:not(.tlband h2){font-size:clamp(26px,2.4vw,34px);font-weight:800;line-height:1.15}
+      main .lead{font-size:clamp(16px,1.3vw,19px)}#pelabur .lead{font-size:clamp(16px,1.3vw,19px)}
+      main h3,main .sech,#pelabur .invmain>.sech{font-size:clamp(19px,1.6vw,22px);font-weight:800}
+      main h4,main .invsub{font-size:17px;font-weight:700}
+      @media(max-width:600px){main h4,main .invsub{font-size:16px}}
+      /* Use the full width */
+      #bakat p.s,#vac p.s,.jobsrc{max-width:none}
+      @media(min-width:1500px){.wrap{max-width:1480px}}
+      /* Investor Gateway: numbers in their own boxes */
+      .invjobs{gap:12px;border:1px solid light-dark(rgba(208,16,46,.35),rgba(240,90,110,.38));background:light-dark(#fffafb,rgba(208,16,46,.07))}
+      .invjobs .ij b{color:light-dark(#c2182f,#f06a7e)}
+      .invjobs .ij{flex:1 1 160px;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border-radius:14px;background:light-dark(#fff,rgba(255,255,255,.04));border:1px solid light-dark(rgba(208,16,46,.18),rgba(240,90,110,.2))}
+      .invjobs .ij b{font-size:34px}.invjobs .ar{align-self:center}
+      .invjobs p{flex-basis:100%}
+      @media(min-width:1600px){.invstepgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:start}#pelabur .invstepgrid .invlist{position:sticky;top:20px;margin-top:0;flex-direction:column;align-items:stretch;padding:18px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card)}#pelabur .invstepgrid .invlist b{flex:none}}
+      /* Team cards */
+      .mem .mspec{margin:-2px 0 6px;font-size:13.5px;color:var(--mute)}.mem .mdeg{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+      @media(prefers-reduced-motion:reduce){.heroB button,.role .go,.btnj,.treq{animation:none!important}#talent.tf,#tHead.tf{animation:none}}
+      @media(min-width:1100px){
+       body:not(.home) nav .links a{position:relative;transition:background-color .25s ease,color .25s ease}
+       body:not(.home) .links a.cur,body:not(.home) .links.ind-on a.cur,body:not(.home) .links a.cur:hover{background:color-mix(in srgb,var(--g2) 13%,transparent);box-shadow:none}
+       body:not(.home) nav .links a::after{content:"";position:absolute;left:0;top:50%;width:3px;height:58%;border-radius:3px;background:var(--g2);transform:translateY(-50%) scaleY(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+       body:not(.home) nav .links a.cur::after{transform:translateY(-50%) scaleY(1)}
+       body:not(.home) nav a:focus:not(:focus-visible){outline:none}
+       body:not(.home) .rolewrap,body:not(.home) .rolechip.show{width:100%}
+       body:not(.home) .rolechip .rc-go{flex:1 1 auto;min-width:0}
+       body:not(.home) .rolechip.empty .rc-go{justify-content:space-between;padding-inline:14px}
+      }
     </style>
     <script>
       new MutationObserver(() => {
@@ -505,7 +605,7 @@
               /></svg></a
           ><a href="#skim" data-i="m2">Semak Sijil Halal</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a
           ><a href="#logistik" data-i="m5">Logistik Halal</a><a href="#pelabur" class="hasmenu" id="invTab" aria-haspopup="true" aria-expanded="false" aria-controls="invMenu"
-            ><span data-i="m6">Investor Gateway</span
+            ><span data-i="m6">Gerbang Pelabur</span
             ><svg class="chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
               <path
                 d="M2.5 4.5 6 8l3.5-3.5"
@@ -630,7 +730,7 @@
     <div class="mscrim" id="mscrim" hidden></div>
     <button type="button" class="botfab" id="botFab" aria-controls="botSheet" aria-expanded="false" aria-label="Tanya Pembantu Halal">
       <span class="botsay" id="botSay" aria-hidden="true"><b>Ada soalan?</b> Tanya Pembantu Halal</span
-      ><img src="assets/officer-avatar.png?v=3" alt="" width="64" height="64" />
+      ><img src="assets/assistant-avatar.png?v=2" alt="" width="64" height="64" />
     </button>
     <div class="botsheet" id="botSheet" role="dialog" aria-modal="true" aria-label="Pembantu Halal" hidden>
       <button type="button" class="botx" id="botX" aria-label="Tutup">
@@ -1013,7 +1113,7 @@
           <div class="bkhead">
             <div>
               <h2 data-i="m4h">Bakat Halal</h2>
-              <p class="lead" data-i="m4p">Semak kelayakan anda, lihat syarikat yang wajib ada staf halal.</p>
+              <p class="lead" data-i="m4p">Semak kelayakan anda, lihat syarikat halal berdekatan yang mungkin mengambil pekerja.</p>
             </div>
             <div class="bksw" role="group" aria-label="Bakat Halal">
               <button type="button" data-bview="peta" data-i="bkV1">Peta Bakat</button
@@ -1024,6 +1124,7 @@
           <div class="stats" id="pool" style="color: var(--ink)" data-bv="peta"></div>
           <h3 class="sech" id="bkPeta" data-i="talH" data-bv="peta">Peta Bakat Halal Johor</h3>
           <p class="s" data-i="talP" data-bv="peta">Pilih jawatan yang anda perlukan, kemudian tekan daerah premis anda.</p>
+          <p class="s" data-i="talCons" data-bv="peta" style="font-size:12px;opacity:.85">Projek rintis: hanya nama, kelayakan dan bandar dipaparkan; tiada nombor telefon atau e-mel. Kelak, bakat akan mendaftar sendiri dan memberi persetujuan sebelum profil mereka dipaparkan.</p>
           <div class="trole" data-bv="peta" role="group" aria-labelledby="tRoleL"><b id="tRoleL" data-i="tRoleL">Saya perlukan:</b><span id="tRoles"></span><button type="button" id="tZh" class="tzh" aria-pressed="false"></button></div>
           <div class="grid2 tmap" data-bv="peta">
             <div>
@@ -1041,7 +1142,7 @@
           </div>
           <h3 class="sech" id="bkKerjaH" data-i="bkJ" data-bv="kerja">Cari Kerja</h3>
           <p class="s" data-i="bkJs" data-bv="kerja">
-            Isi profil anda, kemudian lihat syarikat bersijil berdekatan yang perlukan staf halal.
+            Isi profil anda, kemudian lihat syarikat bersijil berdekatan yang mungkin mengambil staf halal.
           </p>
           <div class="grid2" id="bkKerja" data-bv="kerja">
             <div class="card">
@@ -1114,7 +1215,7 @@
 
       <section class="band mod" id="pelabur">
         <div class="wrap">
-          <h2 data-i="m6h" id="invTop">Investor Gateway</h2>
+          <h2 data-i="m6h" id="invTop">Gerbang Pelabur</h2>
           <p class="lead" data-i="m6p">Labur, beli dan eksport halal dari Johor.</p>
           <div class="card invjobs" id="invJobs"></div>
           <div class="invjump" id="invJump"></div>
@@ -1123,7 +1224,10 @@
               <h3 class="sech" id="invWhyH"></h3>
               <div class="invcards" id="invStats"></div>
               <p class="s invoff" id="invOff"></p>
+              <h4 class="invsub" id="invWhyS"></h4>
+              <div class="invwhy" id="invWhy"></div>
               <p class="s invinc" id="invInc"></p>
+              <div class="card pkhnj" id="invPlan"></div>
               <details class="card invmore">
                 <summary id="invMoreS"></summary>
                 <div id="invMore"></div>
@@ -1144,8 +1248,10 @@
               </div>
               <h3 class="sech invn" id="invStepsH"></h3>
               <p class="s" id="invStepsP"></p>
-              <div class="steps" id="steps"></div>
-              <div class="invlist" id="invList"></div>
+              <div class="invstepgrid">
+                <div class="steps" id="steps"></div>
+                <div class="invlist" id="invList"></div>
+              </div>
             </div>
             <div class="invside">
             <div class="card" id="botCard">
@@ -1158,10 +1264,10 @@
                 </div>
                 <figure class="botfig">
                   <img
-                    src="assets/officers.svg?v=3"
-                    alt="Ilustrasi dua pegawai halal: wanita bertudung dan lelaki bersongkok"
-                    width="260"
-                    height="170"
+                    src="assets/assistant-duo.png?v=2"
+                    alt="Ilustrasi Pembantu Halal: wanita bertudung dan lelaki bersongkok"
+                    width="540"
+                    height="360"
                   />
                   <figcaption>
                     <span lang="ms">Pegawai halal maya anda</span><span lang="en">Your virtual halal officer</span
@@ -1230,9 +1336,9 @@
           </div>
           <h3>UTM CFiRST</h3>
           <p data-i="foot1">
-            Pasukan: Norlila binti Amin Chng (ketua), Tyler Chok Ke Qing, Chua Kai Loon. Mentor: PM Dr Aminudin bin
-            Hehsan, PM Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.
+            Pasukan: Norlila binti Amin Chng (ketua), Tyler Chok Ke Qing, Chua Kai Loon.
           </p>
+          <p data-i="foot1m">Mentor: PM Dr Aminudin bin Hehsan, PM Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.</p>
         </div>
         <div class="fcol">
           <h4 data-i="fData">Sumber Data</h4>
@@ -1307,7 +1413,7 @@
             heroH: "Hire Johor's halal talent.",
             botSub: "Ask about halal certification (SPHM), the JS-SEZ or exporting food to China.",
             botLoad: "Loading the Halal Assistant…",
-            bkJs: "Fill in your profile, then see nearby certified companies that need halal staff.",
+            bkJs: "Fill in your profile, then see nearby certified companies that may be hiring halal staff.",
             trvX: "See full map",
             roleT: "Role",
             roleX: "Clear role",
@@ -1336,6 +1442,7 @@
             nearP: "Tap “Find halal food near me”. Your location is only used in this browser and is not saved.",
             talH: "Johor Halal Talent Map",
             talP: "Pick the role you need, then tap your site's district.",
+            talCons: "Pilot: only names, qualifications and towns are shown; no phone numbers or emails. Later, talent will register themselves and give consent before their profile is shown.",
             oAll: "All",
             oWh: "Warehousing",
             oTr: "Transport",
@@ -1398,7 +1505,7 @@
             go: "Find Suppliers",
             m3n: "Prototype: trilingual keyword matching. Full version: a language model reads label photos and matches ingredients to MYeHALAL records.",
             m4h: "Halal Talent",
-            m4p: "Check your qualifications, see companies that must hire halal staff.",
+            m4p: "Check your qualifications, see nearby halal companies that may be hiring.",
             cohortH: "22 Internal Halal Auditor graduates, UTM CFiRST × JHDC (Aug 2026)",
             cohortP: "Names not shown.",
             profH: "Configure My Profile",
@@ -1422,7 +1529,8 @@
             send: "Send",
             botN: "This prototype AI assistant can make mistakes. Its answers are based only on MPPHM 2020 and MHMS 2020 (JAKIM), MIDA's JS-SEZ documents and the SFA circular on exporting food to China, which may not be current, and are not official, investment or legal advice. Please confirm with JAKIM, JAINJ or MIDA before making any decision.",
             foot1:
-              "Team: Norlila binti Amin Chng (lead), Tyler Chok Ke Qing, Chua Kai Loon. Mentors: Assoc Prof Dr Aminudin bin Hehsan, Assoc Prof Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.",
+              "Team: Norlila binti Amin Chng (lead), Tyler Chok Ke Qing, Chua Kai Loon.",
+            foot1m: "Mentors: Assoc Prof Dr Aminudin bin Hehsan, Assoc Prof Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.",
             foot2:
               "Data source: JAKIM Halal Directory (halal.gov.my), updated 3 Dec 2026; demo sample of about 15 entries per scheme, not every company in Johor. Locations are approximate by postcode. District boundaries: geoBoundaries (CC BY 4.0). Map: © OpenStreetMap. Check current certificate status on JAKIM's official site.",
           },
@@ -1438,7 +1546,7 @@
             heroH: "招聘柔佛清真人才。",
             botSub: "可咨询清真认证（SPHM）、JS-SEZ 或向中国出口食品等问题。",
             botLoad: "正在加载清真助手…",
-            bkJs: "填写您的档案，然后查看附近需要清真人员的认证公司。",
+            bkJs: "填写您的档案，然后查看附近可能招聘清真人员的认证公司。",
             trvX: "查看完整地图",
             roleT: "身份",
             roleX: "清除身份",
@@ -1466,6 +1574,7 @@
             nearP: "点击“查找附近的清真餐厅”。您的位置仅在本浏览器中使用，不会被保存。",
             talH: "柔佛清真人才地图",
             talP: "选择所需岗位，然后点击您厂址所在的县区。",
+            talCons: "试点阶段：仅显示姓名、资历和所在城镇，不显示电话或电邮。日后人才将自行注册，并在同意后才显示其档案。",
             oAll: "全部",
             oWh: "仓储",
             oTr: "运输",
@@ -1529,7 +1638,7 @@
             go: "查找供应商",
             m3n: "原型：三语关键词匹配。完整版：由语言模型读取标签照片并与 MYeHALAL 记录匹配。",
             m4h: "清真人才",
-            m4p: "检查您的资格，查看必须配备清真人员的公司。",
+            m4p: "检查您的资格，查看附近可能招聘的清真企业。",
             cohortH: "22 名内部清真审核员毕业生，UTM CFiRST × JHDC（2026年8月）",
             cohortP: "不显示姓名。",
             profH: "设置我的档案",
@@ -1552,7 +1661,8 @@
             send: "发送",
             botN: "此原型 AI 助手可能出错。其回答仅依据 MPPHM 2020 和 MHMS 2020（JAKIM）、MIDA 的 JS-SEZ 文件，以及 SFA 关于向中国出口食品的通告，内容可能并非最新，且不构成官方、投资或法律建议。作出任何决定前，请向 JAKIM、JAINJ 或 MIDA 确认。",
             foot1:
-              "团队：Norlila binti Amin Chng（负责人）、Tyler Chok Ke Qing、Chua Kai Loon。导师：Aminudin bin Hehsan 副教授博士、Mohammad Naqib bin Hamdan 副教授博士、Muhamad Zulhilmi bin Zailani 博士。",
+              "团队：Norlila binti Amin Chng（负责人）、Tyler Chok Ke Qing、Chua Kai Loon。",
+            foot1m: "导师：Aminudin bin Hehsan 副教授博士、Mohammad Naqib bin Hamdan 副教授博士、Muhamad Zulhilmi bin Zailani 博士。",
             foot2:
               "数据来源：JAKIM 清真名录（halal.gov.my），2026年12月3日更新；演示样本每个类别约 15 条，并非柔佛所有公司。位置按邮编估算。县界：geoBoundaries（CC BY 4.0）。地图：© OpenStreetMap。最新证书状态请查阅 JAKIM 官方网站。",
           },
@@ -2842,11 +2952,12 @@
             .slice(0, 6);
           document.getElementById("vac").innerHTML =
             fit +
-            `<p class="s" style="margin:4px 0">${L === "en" ? "Not job adverts: halal roles these certified companies must have (MPPHM 2020 Procedure 18; MHMS 2020). Contact them through their JAKIM record." : L === "zh" ? "并非招聘广告：这些认证公司依法必须设置的清真岗位（MPPHM 2020 第18程序；MHMS 2020）。请通过 JAKIM 记录联系。" : "Bukan iklan jawatan: peranan halal yang wajib ada di syarikat bersijil ini (MPPHM 2020 Prosedur 18; MHMS 2020). Hubungi melalui rekod JAKIM."}</p>` +
+            `<div class="jobsrc"><p class="s">${T3("Mahu iklan jawatan sebenar? Lihat jawatan halal di Johor di Indeed.", "Want real job ads? See halal vacancies in Johor on Indeed.", "想看真实招聘？在 Indeed 查看柔佛清真职位。")}</p><a class="lbtn" href="https://malaysia.indeed.com/jobs?q=halal&l=Johor" target="_blank" rel="noopener">${T3("Kerja dari Indeed", "Jobs from Indeed", "来自 Indeed 的职位")} ↗</a></div>` +
+            `<p class="s" style="margin:4px 0">${T3("<b>Mungkin mengambil pekerja</b>: disimpulkan daripada peraturan staf JAKIM (MPPHM 2020 Prosedur 18; MHMS 2020), bukan iklan jawatan. Hubungi syarikat melalui rekod JAKIM.", "<b>May be hiring</b>: inferred from JAKIM staffing rules (MPPHM 2020 Procedure 18; MHMS 2020), not job ads. Contact the company through its JAKIM record.", "<b>可能招聘</b>：根据 JAKIM 人员配置规定推断（MPPHM 2020 第18程序；MHMS 2020），并非招聘广告。请通过 JAKIM 记录联系公司。")}</p>` +
             r
               .map(
                 ({ b, d }) =>
-                  `<div class="item"><h4>${esc(b.name)}</h4><small>${esc(b.a)} · ${dk(d)} · ${schs(b)}</small><div class="tags" style="margin-top:6px">${ROLEK(
+                  `<div class="item"><span class="tag hire">${T3("Mungkin mengambil pekerja", "May be hiring", "可能招聘")}</span><h4>${esc(b.name)}</h4><small>${esc(b.a)} · ${dk(d)} · ${schs(b)}</small><div class="tags" style="margin-top:6px">${ROLEK(
                     b,
                   )
                     .map((x) => `<span class="tag">${x}</span>`)
@@ -2858,7 +2969,7 @@
         }
         function drawPool() {
           const nOff = B.reduce((a, b) => a + b.o, 0),
-            nOk = B.filter((b) => !bad(b)).length;
+            nOk = N_JOHOR.toLocaleString("en");
           document.getElementById("pool").innerHTML = [
             [
               BAKAT.length,
@@ -2877,7 +2988,7 @@
                   : "graduan Juruaudit Halal Dalaman, Ogos 2026",
             ],
             [
-              nOff,
+              nOff.toLocaleString("en"),
               L === "en"
                 ? "halal personnel listed with JAKIM"
                 : L === "zh"
@@ -2887,18 +2998,21 @@
             [
               nOk,
               L === "en"
-                ? "certified entities that must have halal staff"
+                ? "certified halal entries in Johor; most must appoint halal staff, by company size (MPPHM 2020, Procedure 18)"
                 : L === "zh"
-                  ? "必须配备清真人员的认证单位"
-                  : "entiti bersijil yang wajib ada staf halal",
+                  ? "柔佛清真认证条目；多数须按公司规模任命清真人员（MPPHM 2020 第18程序）"
+                  : "entri halal bersijil di Johor; kebanyakannya wajib melantik staf halal, ikut saiz syarikat (MPPHM 2020, Prosedur 18)",
             ],
           ]
             .map(([n, l]) => `<div class="stat card"><b>${n}</b><span>${l}</span></div>`)
             .join("");
           drawTMap();
         }
+        /* One fixed figure everywhere: public Johor entries in site_entries (JAKIM Halal Directory crawl, 4 Dec 2026). */
+        const N_JOHOR = 3574;
         const SHOW_CONTACT = false; /* phone/email removed from public data on the project lead's request (5 Dec 2026); contact goes through the team */
         let tmap,
+          tHi,
           tLayer,
           tBase,
           tLabs,
@@ -2942,7 +3056,7 @@
             .map(([k, l]) => `<button type="button" class="${tRole === k ? "on" : ""}" data-tr="${k}" aria-pressed="${tRole === k}">${l}</button>`)
             .join("");
           const z = document.getElementById("tZh");
-          z.textContent = (tZh ? "✓ " : "") + T3("Penutur Mandarin diperlukan", "Mandarin speaker required", "需会说华语");
+          z.textContent = (tZh ? "✓ " : "") + T3("Penutur Mandarin Diperlukan", "Mandarin Speaker Required", "需会说华语");
           z.classList.toggle("on", tZh);
           z.setAttribute("aria-pressed", tZh);
         }
@@ -3014,6 +3128,12 @@
             ? `<h4>${esc(nm)}</h4><p class="s"><b style="font-size:30px;color:var(--r);vertical-align:-4px">${list.length}</b> ${L === "en" ? "halal personnel available" : L === "zh" ? "名可用清真人才" : "personel halal tersedia"} · <a href="#bakat" id="tAll">${L === "en" ? "Show all" : L === "zh" ? "显示全部" : "Tunjuk semua"}</a></p>`
             : `<h4>${esc(nm)}</h4><p class="s">${L === "en" ? "Tap a district on the map to filter this list." : L === "zh" ? "点击地图上的县区以筛选名单。" : "Tekan daerah pada peta untuk menapis senarai ini."}</p>`;
           if (roleLine) document.getElementById("tHead").innerHTML += roleLine;
+          for (const id of ["talent", "tHead"]) {
+            const x = document.getElementById(id);
+            x.classList.remove("tf");
+            void x.offsetWidth;
+            x.classList.add("tf");
+          }
           document.getElementById("talent").innerHTML = list.length
             ? list.map(tCard).join("")
             : `<p class="s">${L === "en" ? "No registered halal talent in this district yet." : L === "zh" ? "该县暂无登记的清真人才。" : "Belum ada bakat halal berdaftar di daerah ini."}</p>`;
@@ -3033,7 +3153,18 @@
             return;
           }
           if (!tmap) {
-            tmap = LF.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true }).setView(
+            /* Locked view: the whole of Johor always fits, so no pan or zoom */
+            tmap = LF.map(el, {
+              scrollWheelZoom: false,
+              dragging: false,
+              touchZoom: false,
+              doubleClickZoom: false,
+              boxZoom: false,
+              keyboard: false,
+              zoomControl: false,
+              zoomSnap: 0.05,
+              attributionControl: true,
+            }).setView(
               [2.0, 103.3],
               8,
             );
@@ -3041,23 +3172,42 @@
               .setPrefix(false)
               .addAttribution('Daerah: <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC BY 4.0)');
             tLabs = LF.layerGroup().addTo(tmap);
-            el.addEventListener("click", () => tmap.scrollWheelZoom.enable(), { once: true });
+            let rz;
+            new ResizeObserver(() => {
+              clearTimeout(rz);
+              rz = setTimeout(() => {
+                if (!tLayer || !el.offsetWidth) return;
+                tmap.invalidateSize();
+                tmap.fitBounds(tLayer.getBounds(), { padding: [8, 8], animate: false });
+              }, 120);
+            }).observe(el);
           }
           const c = tCount(),
             dk = tDark(),
             land = tShade(0),
             seam = dk ? "#0f1a36" : "#ffffff";
           el.classList.toggle("tdark", dk);
-          if (tLayer) tLayer.remove();
           tLabs.clearLayers();
-          tLayer = LF.geoJSON(GEO, {
-            style: (f) => ({
+          const tTip = (n) =>
+            `${n}: ${c[n] || 0} ${tRole ? T3("sedia", "ready", "名可用") + " · " + TR[tRole]() : L === "en" ? "talent" : L === "zh" ? "名人才" : "bakat"}`;
+          const tSty = (f) => ({
               color: f.properties.name === tSel ? "#d0102e" : seam,
               weight: f.properties.name === tSel ? 3 : 1,
               lineJoin: "round",
               fillColor: tShade(c[f.properties.name] || 0),
               fillOpacity: 1,
-            }),
+            });
+          /* Keep the same district shapes between redraws so colours fade instead of blinking */
+          if (tLayer && tLayer._dk === dk) {
+            tLayer.options.style = tSty;
+            tLayer.eachLayer((l) => {
+              l.setStyle(tSty(l.feature));
+              l.setTooltipContent(tTip(l.feature.properties.name));
+            });
+          } else {
+          if (tLayer) tLayer.remove();
+          tLayer = LF.geoJSON(GEO, {
+            style: tSty,
             onEachFeature: (f, l) => {
               const n = f.properties.name;
               l.on("click", () => {
@@ -3066,16 +3216,21 @@
                 if (innerWidth < 860)
                   document.querySelector(".tpanel").scrollIntoView({ behavior: "smooth", block: "start" });
               });
+              /* Hover outline is a separate non-interactive layer: moving the district itself to the front
+                 between pointerdown and click made the browser drop the click (taps on phones). */
               l.on("mouseover", () => {
-                l.setStyle({ weight: 2.5, color: "#d0102e" });
-                l.bringToFront();
+                if (tHi) tHi.remove();
+                tHi = LF.geoJSON(f, { interactive: false, style: { weight: 2.5, color: "#d0102e", fill: false } }).addTo(tmap);
               });
-              l.on("mouseout", () => tLayer.resetStyle(l));
-              l.bindTooltip(`${n}: ${c[n] || 0} ${tRole ? T3("sedia", "ready", "名可用") + " · " + TR[tRole]() : L === "en" ? "talent" : L === "zh" ? "名人才" : "bakat"}`, {
-                sticky: true,
+              l.on("mouseout", () => {
+                if (tHi) tHi.remove();
+                tHi = null;
               });
+              l.bindTooltip(tTip(n), { sticky: true });
             },
           }).addTo(tmap);
+          tLayer._dk = dk;
+          }
           if (tSel)
             tLayer.eachLayer((l) => {
               if (l.feature.properties.name === tSel) l.bringToFront();
@@ -3114,7 +3269,8 @@
             c: "hec",
             r: "Eksekutif Halal",
             n: { ms: "Sijil Eksekutif Halal", en: "Halal Executive Certificate", zh: "清真主管证书" },
-            o: "UTM CFiRST · UTHM",
+            o: "JHDC · UTHM · UTM CFiRST",
+            u: "https://www.facebook.com/100043057696790/posts/1817831809662058/",
             w: {
               ms: "Wajib untuk Eksekutif Halal; juga diterima untuk Juruaudit Halal Dalaman",
               en: "Required for Halal Executive; also accepted for Internal Halal Auditor",
@@ -3129,7 +3285,8 @@
               en: "Professional Certificate in Internal Halal Auditing",
               zh: "内部清真审核专业证书",
             },
-            o: "UTM CFiRST × JHDC",
+            o: "UTHM EduTrain · UTM CFiRST × JHDC",
+            u: "https://uthmet.edu.my/event/internal-halal-auditor-course-2026/",
             w: { ms: "Untuk Juruaudit Halal Dalaman", en: "For Internal Halal Auditor", zh: "适用于内部清真审核员" },
           },
           {
@@ -3140,18 +3297,20 @@
               en: "Halal Awareness / Supervision Course",
               zh: "清真意识 / 督导课程",
             },
-            o: "UTM CFiRST",
+            o: "JHDC",
+            u: "https://www.facebook.com/johorhalal/posts/halal-awareness-course-perincian-program-tarikh-17-julai-2026-tempat-johor-bahru/1867171828061389/",
             w: { ms: "Disyorkan untuk Penyelia Halal", en: "Recommended for Halal Supervisor", zh: "建议清真督导修读" },
           },
           {
             c: "dip",
             r: "Eksekutif Halal",
-            n: { ms: "Diploma Pengurusan Halal", en: "Diploma in Halal Management", zh: "清真管理文凭" },
-            o: "",
+            n: { ms: "Diploma / Ijazah Pengurusan Halal", en: "Diploma / Degree in Halal Management", zh: "清真管理文凭 / 学位" },
+            o: "KUIJSI",
+            u: "https://kuijsi.edu.my/program-pengajian/",
             w: {
-              ms: "Untuk Eksekutif Halal (atau 5 tahun pengalaman pengurusan halal)",
-              en: "For Halal Executive (or 5 years' halal management experience)",
-              zh: "适用于清真主管（或 5 年清真管理经验）",
+              ms: "Untuk Eksekutif Halal: sekurang-kurangnya diploma (atau 5 tahun pengalaman pengurusan halal)",
+              en: "For Halal Executive: at least a diploma (or 5 years' halal management experience)",
+              zh: "适用于清真主管：至少文凭（或 5 年清真管理经验）",
             },
           },
         ];
@@ -3196,7 +3355,7 @@
             `<h4>${L === "en" ? "Course providers" : L === "zh" ? "课程提供方" : "Penyedia kursus"}</h4><div class="provs">${KPROV.map((k) => `<a class="prov" href="${k.u}" target="_blank" rel="noopener"><span class="plogo${k.ban ? " ban" : ""}">${k.ban ? `<img src="${k.ban}" alt="JHDC" loading="lazy">` : k.img ? k.img.map(([src, alt, c]) => `<img src="${src}" alt="${alt}"${c ? ` class="${c}"` : ""} loading="lazy">`).join("") : `<span class="pbadge">${k.b}</span>`}</span><b>${k.o}</b><p>${k.t[lk]}</p><span class="pgo">${L === "en" ? "View course" : L === "zh" ? "查看课程" : "Lihat kursus"} ↗</span></a>`).join("")}</div>`;
           document.getElementById("kursus").innerHTML = KURSUS.map(
             (k) =>
-              `<div class="item"><div><h4>${k.n[lk]}</h4><small>${k.o ? k.o + " · " : ""}${k.w[lk]}</small></div><button type="button" data-role2="${k.r}">${L === "en" ? "See requirements" : L === "zh" ? "查看条件" : "Lihat syarat"} →</button></div>`,
+              `<div class="item"><div><h4>${k.n[lk]}</h4><small>${k.o ? k.o + " · " : ""}${k.w[lk]}</small></div>${k.u ? `<a class="lbtn" href="${k.u}" target="_blank" rel="noopener">${L === "en" ? "See requirements" : L === "zh" ? "查看条件" : "Lihat syarat"} ↗</a>` : `<button type="button" data-role2="${k.r}">${L === "en" ? "See requirements" : L === "zh" ? "查看条件" : "Lihat syarat"} →</button>`}</div>`,
           ).join("");
         }
         document.getElementById("kursus").addEventListener("click", (e) => {
@@ -3529,7 +3688,7 @@
             `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
           $("invMenu").innerHTML = [
             ["invTop", "M3 12h18M3 6h18M3 18h18", T3("Semua", "All", "全部")],
-            ["invWhyH", "M12 3 4 6.5v5c0 4.4 3.4 8.3 8 9.5 4.6-1.2 8-5.1 8-9.5v-5z", T3("Kenapa Johor?", "Why Johor?", "为何选择柔佛？")],
+            ["invWhyH", "M12 3 4 6.5v5c0 4.4 3.4 8.3 8 9.5 4.6-1.2 8-5.1 8-9.5v-5z", T3("Kenapa Johor & JS-SEZ?", "Why Johor & the JS-SEZ?", "为何选择柔佛与 JS-SEZ？")],
             ["invSeekH", "M4 8h16v11H4zM9 8V5.5h6V8", T3("Syarikat Mencari Pelaburan", "Companies Seeking Investment", "寻求投资的企业")],
             ["invBuyH", "M5 6h15l-1.5 8h-12zM5 6 4 3H2M8 20a1 1 0 1 0 0-.1M17 20a1 1 0 1 0 0-.1", T3("Beli & Eksport", "Buy & Export", "采购与出口")],
             ["invStepsH", "M5 20V5h10l-1.5 3.5L15 12H5", T3("Buka Perniagaan di Johor", "Open a Business in Johor", "在柔佛开展业务")],
@@ -3540,7 +3699,7 @@
           $("botFab").setAttribute("aria-label", T3("Tanya Pembantu Halal", "Ask the Halal Assistant", "咨询清真助手"));
           $("botX").setAttribute("aria-label", T3("Tutup", "Close", "关闭"));
           $("botSay").innerHTML = `<b>${T3("Ada soalan?", "Any questions?", "有疑问吗？")}</b>${T3("Tanya Pembantu Halal", "Ask the Halal Assistant", "咨询清真助手")}`;
-          $("invWhyH").textContent = T3("Kenapa Johor?", "Why Johor?", "为何选择柔佛");
+          $("invWhyH").textContent = T3("Kenapa Johor & JS-SEZ?", "Why Johor & the JS-SEZ?", "为何选择柔佛与 JS-SEZ？");
           /* PS3 framing: every new halal investment must create halal posts (MPPHM 2020 Prosedur 18; MHMS 2020) */
           $("invJobs").innerHTML =
             `<div class="ij"><b>1</b>${T3("pelaburan halal baharu", "new halal investment", "项新清真投资")}</div><span class="ar" aria-hidden="true">→</span>` +
@@ -3574,19 +3733,96 @@
             )
             .join("");
           $("invOff").innerHTML = `${T3("Maklumat rasmi", "Official info", "官方信息")}: ${LINK("https://www.mida.gov.my/invest-malaysia-facilitation-centre-johor-imfc-j/", "IMFC-J")}`;
+          /* "Why Invest in JSSEZ" (Invest Johor deck) + MIDA zone facts */
+          const WI = [
+            [
+              "loc",
+              T3("Lokasi Strategik & Ketersambungan Kukuh", "Strategic Location & Strong Connectivity", "战略位置与强大互联"),
+              [
+                T3("Pelepasan lebih pantas dengan automasi teknologi untuk orang dan barangan", "Faster clearance with tech-driven automation for people and goods", "以科技自动化加快人员与货物通关"),
+                T3("Visa dinaik taraf, termasuk DE Rantau Nomad Pass", "Upgraded visas, including the DE Rantau Nomad Pass", "升级签证，包括 DE Rantau 数字游民准证"),
+                T3("Hab eksport strategik melalui Singapura atau Johor", "A strategic export hub via Singapore or Johor", "经新加坡或柔佛出口的战略枢纽"),
+              ],
+            ],
+            [
+              "tax",
+              T3("Dasar & Insentif Menarik", "Attractive Policies & Incentives", "优惠政策与激励"),
+              [
+                T3("Cukai korporat 5% sehingga 15 tahun untuk industri utama (AI, perubatan, aeroangkasa, perkhidmatan global)", "5% corporate tax for up to 15 years for key industries (AI, medical, aerospace, global services)", "重点产业（人工智能、医疗、航空航天、全球服务）享最长 15 年 5% 企业税"),
+                T3("Insentif tambahan di kawasan utama JS-SEZ", "Extra incentives in JS-SEZ flagship areas", "JS-SEZ 旗舰区额外优惠"),
+                T3("Cukai 15% untuk pekerja berpengetahuan selama 10 tahun", "15% tax for knowledge workers for 10 years", "知识型员工 10 年 15% 税率"),
+                T3("Duti hiburan lebih rendah mulai 1 Jan 2025", "Lower entertainment duties from 1 Jan 2025", "2025年1月1日起降低娱乐税"),
+              ],
+            ],
+            [
+              "zone",
+              T3("Zon Utama Khusus", "Designated Flagship Zones", "指定旗舰区"),
+              [
+                T3("Meliputi Iskandar Malaysia, Pengerang dan taman perindustrian utama", "Covers Iskandar Malaysia, Pengerang and key industrial parks", "涵盖依斯干达特区、边佳兰及主要工业园"),
+                T3("3,588 km² dengan sembilan zon utama, dari Johor Bahru hingga Pengerang (MIDA)", "3,588 km² with nine flagship zones, from Johor Bahru to Pengerang (MIDA)", "3,588 平方公里，九个旗舰区，从新山到边佳兰（MIDA）"),
+              ],
+            ],
+            [
+              "gov",
+              T3("Sokongan Kerajaan Kukuh", "Strong Government Support", "政府大力支持"),
+              [
+                T3("Malaysia dan Singapura komited membiayai promosi dan infrastruktur", "Malaysia and Singapore commit funding for promotion and infrastructure", "马新两国承诺为推广与基础设施提供资金"),
+                T3("IMFC-J: pusat sehenti untuk fasilitasi dan kelulusan pelaburan", "IMFC-J: a one-stop centre for investment facilitation and approvals", "IMFC-J：投资便利与审批一站式中心"),
+              ],
+            ],
+            [
+              "cost",
+              T3("Kelebihan Kos Kompetitif", "Competitive Cost Advantage", "成本竞争优势"),
+              [T3("Kos perniagaan lebih rendah: hartanah, tenaga kerja dan cukai yang mampu milik", "Lower business costs from affordable real estate, labour and taxes", "房地产、劳动力与税负较低，营商成本更低")],
+            ],
+          ];
+          const WICO = {
+            loc: '<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+            tax: ICO.tax,
+            zone: '<path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/>',
+            gov: '<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+            cost: '<path d="M4 18 9.5 12.5l3.5 3.5L20 9"/><path d="M15 9h5v5"/>',
+          };
+          $("invWhyS").textContent = T3("Kenapa Melabur di JS-SEZ", "Why Invest in the JS-SEZ", "为何投资 JS-SEZ");
+          $("invWhy").innerHTML = WI.map(
+            ([i, h, li]) =>
+              `<div class="card wi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WICO[i]}</svg><h5>${h}</h5><ul>${li.map((x) => `<li>${x}</li>`).join("")}</ul></div>`,
+          ).join("");
+          /* Pelan Kemajuan Halal Negeri Johor 2030 (PKHNJ 2030): 7 strategic thrusts */
+          const PK = [
+            ["cert", T3("Pensijilan Halal", "Halal Certification", "清真认证"), "#skim"],
+            ["cap", T3("Bakat & Kepakaran Halal", "Halal Talent & Expertise", "清真人才与专业"), "#bakat"],
+            ["shop", T3("Ekosistem Halal PKS", "Halal SME Ecosystem", "清真中小企业生态"), ""],
+            ["truck", T3("Logistik Halal", "Halal Logistics", "清真物流"), "#logistik"],
+            ["bulb", T3("Inovasi Halal", "Halal Innovation", "清真创新"), ""],
+            ["globe", T3("Pemasaran & Kerjasama Strategik Halal", "Halal Marketing & Strategic Partnerships", "清真营销与战略合作"), ""],
+            ["gear", T3("Digitalisasi Halal", "Halal Digitalisation", "清真数字化"), "#peta"],
+          ];
+          const PKI = {
+            cert: '<path d="M14 20H6V3h9l3 3v6M9 8h6M9 11.5h4"/><circle cx="17" cy="16" r="2.8"/><path d="m15.5 18.5-.7 3.5 2.2-1 2.2 1-.7-3.5"/>',
+            cap: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5"/>',
+            shop: '<path d="M3.5 9.5h17L19 5H5zM5 9.5V20h14V9.5M9.5 20v-5.5h5V20M3.5 9.5c0 1.4 1.1 2.5 2.5 2.5S8.5 10.9 8.5 9.5c0 1.4 1.1 2.5 2.5 2.5h2c1.4 0 2.5-1.1 2.5-2.5 0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5"/>',
+            truck: '<path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.5v2.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+            bulb: '<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.8 10.6c.8.7 1.3 1.6 1.3 2.6v.3h5v-.3c0-1 .5-1.9 1.3-2.6A6 6 0 0 0 12 3z"/>',
+            globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/>',
+            gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+          };
+          $("invPlan").innerHTML =
+            `<h4>${T3("Pelan Kemajuan Halal Negeri Johor 2030", "Johor Halal Development Plan 2030", "柔佛州清真发展规划 2030")} <span class="s">(PKHNJ 2030)</span></h4>` +
+            `<p class="s">${T3(
+              "Pelan menyeluruh negeri untuk memperkukuh ekosistem halal Johor secara mampan melalui 7 hala tuju strategik. Halal GeoTracker menyokong empat daripadanya.",
+              "The state's plan to strengthen Johor's halal ecosystem sustainably through 7 strategic thrusts. Halal GeoTracker supports four of them.",
+              "柔佛州通过 7 大战略方向全面、可持续地强化清真生态的规划。Halal GeoTracker 支持其中四项。",
+            )}</p>` +
+            `<div class="pkgrid">${PK.map(([i, h, href]) => {
+              const inner = `<span class="hex"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${PKI[i]}</svg></span><b>${h}</b>`;
+              return href
+                ? `<a class="pk on" href="${href}">${inner}<small>${T3("Di laman ini", "On this site", "本站功能")} →</small></a>`
+                : `<div class="pk">${inner}</div>`;
+            }).join("")}</div>` +
+            `<p class="s pksrc">${T3("Sumber", "Source", "来源")}: ${T3("Kerajaan Negeri Johor, risalah PKHNJ 2030", "Johor State Government, PKHNJ 2030 brochure", "柔佛州政府，PKHNJ 2030 宣传册")}.</p>`;
           $("invInc").innerHTML =
-            T3(
-              "Menurut Lembaga Pembangunan Pelaburan Malaysia (MIDA), JS-SEZ meliputi 3,588 km² dengan sembilan zon utama: Johor Bahru, Iskandar Puteri, Tanjung Pelepas, Tanjung Langsat–Kong Kong, Senai–Skudai, Kulai–Sedenak, Desaru–Penawar, Forest City dan Pengerang.",
-              "According to the Malaysian Investment Development Authority (MIDA), the JS-SEZ covers 3,588 km² with nine flagship zones: Johor Bahru, Iskandar Puteri, Tanjung Pelepas, Tanjung Langsat–Kong Kong, Senai–Skudai, Kulai–Sedenak, Desaru–Penawar, Forest City and Pengerang.",
-              "据马来西亚投资发展局（MIDA），JS-SEZ 面积 3,588 平方公里，设有九个旗舰区：新山、依斯干达公主城、丹戎帕拉帕斯、丹绒朗萨–哥打丁宜、士乃–士姑来、古来–士德纳、迪沙鲁–槟榔、森林城市和边佳兰。",
-            ) +
-            "<br><br>" +
-            T3(
-              "Insentif JS-SEZ: cukai korporat khas 5% sehingga 15 tahun untuk pelaburan baharu yang layak, dan cukai pendapatan 15% selama 10 tahun untuk pekerja berpengetahuan.",
-              "JS-SEZ incentives: a 5% special corporate tax rate for up to 15 years on qualifying new investment, and 15% income tax for 10 years for knowledge workers.",
-              "JS-SEZ 优惠：符合条件的新投资可享最长 15 年 5% 特别企业税率；知识型员工可享 10 年 15% 个人所得税率。",
-            ) +
-            " " +
+            `${T3("Sumber", "Sources", "来源")}: Invest Johor, “JSSEZ | Why Invest in JSSEZ”; MIDA. ` +
             [
               LINK("https://www.mida.gov.my/invest-malaysia-facilitation-centre-johor-imfc-j/", "IMFC-J"),
               LINK("https://www.investjohor.gov.my/", "Invest Johor"),
@@ -4037,7 +4273,7 @@
         function drawTL() {
           const lk = L === "ms" ? "ms" : L;
           document.getElementById("hStats").innerHTML = [
-            ["3,559", T3("syarikat bersijil halal", "certified halal companies", "家清真认证企业")],
+            [N_JOHOR.toLocaleString("en"), T3("entri halal bersijil di Johor", "certified halal entries in Johor", "个柔佛清真认证单位")],
             [BAKAT.length || 13, T3("bakat halal berdaftar", "registered halal talent", "名注册清真人才")],
             ["22", T3("juruaudit halal terlatih", "trained halal auditors", "名受训清真审核员")],
           ].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
@@ -4065,13 +4301,17 @@
             {
               img: "assets/team/tyler.jpg",
               n: { en: "Mr Tyler Chok Ke Qing", ms: "Encik Tyler Chok Ke Qing", zh: "Tyler Chok Ke Qing 先生" },
-              r: { en: "AI & Software Developer", ms: "Pembangun AI & Perisian", zh: "人工智能与软件开发员" },
+              r: { en: "Software Developer", ms: "Pembangun Perisian", zh: "软件开发员" },
+              sp: { en: "Web Platform, Maps & Forms", ms: "Platform Web, Peta & Borang", zh: "网站平台、地图与表单" },
+              g: "Bachelor of Computer Science (Computer Networks & Security) with Honours",
               f: { en: "Faculty of Computing", ms: "Fakulti Komputeran", zh: "计算机学院" },
             },
             {
               img: "assets/team/chua.jpg",
               n: { en: "Mr Chua Kai Loon", ms: "Encik Chua Kai Loon", zh: "Chua Kai Loon 先生" },
-              r: { en: "AI & Software Developer", ms: "Pembangun AI & Perisian", zh: "人工智能与软件开发员" },
+              r: { en: "Data & Security Developer", ms: "Pembangun Data & Keselamatan", zh: "数据与安全开发员" },
+              sp: { en: "Database, Data Protection & Privacy", ms: "Pangkalan Data, Perlindungan Data & Privasi", zh: "数据库、数据保护与隐私" },
+              g: "Bachelor of Computer Science (Computer Networks & Security) with Honours",
               f: { en: "Faculty of Computing", ms: "Fakulti Komputeran", zh: "计算机学院" },
             },
           ],
@@ -4141,7 +4381,7 @@
           document.getElementById("tmA").textContent =
             L === "en" ? "CFiRST UTM Advisors" : L === "zh" ? "CFiRST UTM 顾问" : "Penasihat CFiRST UTM";
           const card = (m) =>
-            `<div class="mem">${m.img ? `<img src="${m.img}" alt="${m.n.en}" decoding="async" width="360" height="360">` : `<span class="ini" aria-hidden="true">${m.ini}</span>`}<h4>${m.n[lk]}</h4><p class="mrole">${m.r[lk]}</p><p class="aff">${m.f[lk]}<br>${U}</p></div>`;
+            `<div class="mem">${m.img ? `<img src="${m.img}" alt="${m.n.en}" decoding="async" width="360" height="360">` : `<span class="ini" aria-hidden="true">${m.ini}</span>`}<h4>${m.n[lk]}</h4><p class="mrole">${m.r[lk]}</p>${m.sp ? `<p class="mspec">${m.sp[lk]}</p>` : ""}<p class="aff">${m.g ? `<span class="mdeg">${m.g}</span>` : ""}${m.f[lk]}<br>${U}</p></div>`;
           document.getElementById("tmCore").innerHTML = TEAM.core.map(card).join("");
           document.getElementById("tmAdv").innerHTML = TEAM.adv.map(card).join("");
         }
@@ -4312,11 +4552,19 @@
           if (!SUPA.url || !SUPA.key) throw Error("Supabase not configured");
           const Q = (i) =>
             `site_entries?select=id,n,t,s,la,lo,d,a,town,pc,x,note,ref,ac,w,u,o,np,ch,mc,pv&order=id&offset=${i}&limit=1000`;
-          const out = await sb(Q(0), null, 6000);
-          for (let i = 1000; out.length === i; i += 4000)
-            (await Promise.all([0, 1, 2, 3].map((k) => sb(Q(i + k * 1000), null, 15000)))).forEach((r) =>
-              out.push(...r),
-            );
+          /* A cold or waking database can fail the first call: retry before falling back to the sample */
+          const get = async (q, ms) => {
+            for (let k = 0; ; k++)
+              try {
+                return await sb(q, null, ms[k]);
+              } catch (e) {
+                if (k === ms.length - 1) throw e;
+                await new Promise((r) => setTimeout(r, 700 * (k + 1)));
+              }
+          };
+          const out = await get(Q(0), [7000, 12000, 20000]);
+          /* One page at a time: parallel pages can hit the database's 3 s statement timeout (HTTP 500) */
+          for (let i = 1000; out.length === i; i += 1000) out.push(...(await get(Q(i), [12000, 20000, 20000])));
           if (out.length < 200) throw Error("Supabase returned too few rows");
           const P = {};
           out.forEach((c) => {
@@ -4348,7 +4596,13 @@
           }
         });
         function liveText() {
-          if (SRC !== "supa") return;
+          if (SRC !== "supa") {
+            const n = B.length.toLocaleString("en");
+            BM.demo += ` · sampel demo (${n} entri)`;
+            T.en.demo += ` · demo sample (${n} entries)`;
+            T.zh.demo += ` · 演示样本（${n} 条）`;
+            return;
+          }
           const n = B.length.toLocaleString("en");
           BM.foot2 = BM.foot2.replace(
             /3 Dis 2026; sampel demo[^.]*\./,
@@ -4558,12 +4812,18 @@
           if (!q.matches) mnavOpen(false);
         });
         const navFine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+        const SIDE = matchMedia("(min-width:1100px)");
         function navDrop(tab, menu, pick) {
           let hov;
           const place = () => {
             const r = tab.getBoundingClientRect(),
               n = tab.closest("nav").getBoundingClientRect(),
               w = menu.offsetWidth;
+            if (SIDE.matches && !document.body.classList.contains("home")) {
+              menu.style.left = r.right - n.left + 8 + "px";
+              menu.style.top = r.top - n.top - 6 + "px";
+              return;
+            }
             menu.style.left = Math.max(8, Math.min(r.left - n.left, n.width - w - 8)) + "px";
             menu.style.top = r.bottom - n.top + 6 + "px";
           };
@@ -4860,7 +5120,7 @@
             target: document.getElementById("edge-chat"),
             autoFocus: false,
             botName: T3("Pembantu Halal", "Halal Assistant", "清真助手"),
-            avatarUrl: new URL("assets/officer-avatar.png?v=3", location.href).href,
+            avatarUrl: new URL("assets/assistant-avatar.png?v=2", location.href).href,
             avatarPlacement: "side",
             color: "#0b2a6f",
             welcomeMessage: T3(
