@@ -106,6 +106,13 @@
       .land-p{height:clamp(48px,7vw,70px);margin:0 auto}@media(max-width:1500px){.nav-p{display:none}}@media(max-width:900px){.navlogo{display:none}.navicon{display:block}}
       .treq{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:18px;background:var(--g2);color:var(--bg)!important;font-weight:700;font-size:14px;text-decoration:none}
       .tzh{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px dashed var(--r)!important;background:transparent;color:var(--r)!important;font-weight:700;cursor:pointer}.tzh.on{background:var(--r)!important;color:#fff!important;border-style:solid!important}.tlang{font-size:13px;color:var(--mute);margin:2px 0 4px}.tlang b{color:var(--r)}
+      .abt{max-width:960px}.abk{margin:0;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.08em;font-size:13px}.abt h2{margin:4px 0 6px}.abl{margin:0 0 18px}
+      .abp{border-inline-start:5px solid var(--r);margin-bottom:24px}.abp p{margin:6px 0 0}
+      .absteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}.abs{position:relative;display:grid;gap:6px;text-decoration:none;color:var(--ink);padding:18px}.abs svg{color:var(--g2)}.abs b{font-size:19px}.abs span:last-child{color:var(--mute);font-size:14px}.abn{position:absolute;top:12px;inset-inline-end:14px;width:26px;height:26px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+      .abwho{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px}.abwho p{margin:6px 0 0;color:var(--mute)}
+      .abnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px;text-align:center}.abnum div{background:var(--card);border-radius:14px;padding:12px 6px}.abnum b{display:block;font-size:28px;color:var(--g2)}.abnum span{font-size:13px;color:var(--mute)}
+      .abbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:26px;font-weight:700;text-decoration:none}.abbtn.hb1{background:var(--r);color:#fff}.abbtn.hb2{border:2px solid var(--g2);color:var(--g2)}
+      @media(max-width:700px){.absteps,.abwho{grid-template-columns:minmax(0,1fr)}.abnum{grid-template-columns:repeat(2,minmax(0,1fr))}}
       .trole{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px}.trole span{display:flex;flex-wrap:wrap;gap:8px}.trole button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--g2);background:transparent;color:var(--g2);font-weight:700;cursor:pointer}.trole button.on{background:var(--g2);color:var(--bg)}.tfit{font-size:13px;font-weight:700;margin:2px 0 4px}.tfit.ok{color:light-dark(#1f7a4d,#6fd39b)}.tfit.no{color:light-dark(#b26a00,#f0b35a)}.tag.cert{background:light-dark(#e6f4ec,#163828);border-color:#9fd3b4;color:light-dark(#1f6b43,#a9e6c3)}
       .hero{max-width:860px;margin:14px auto 0;text-align:center}.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.1;margin:0;color:var(--g2)}.heroT{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--r);margin:10px 0 6px}.heroP{font-size:clamp(15px,1.6vw,17px);color:var(--mute);margin:0 auto;max-width:640px}
       .heroB{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}.heroB button{min-height:48px;padding:0 22px;border-radius:26px;font-size:16px;font-weight:700;cursor:pointer}.heroB .hb1{background:var(--r);color:#fff;border:0}.heroB .hb2{background:transparent;color:var(--g2);border:2px solid var(--g2)}
@@ -622,7 +629,8 @@
             height="200"
         /></span>
         <div class="links">
-          <span class="ind" aria-hidden="true"></span><a href="#peta" data-i="m1">Peta Halal</a
+          <span class="ind" aria-hidden="true"></span><a href="#about" data-i="m0">Tentang</a
+          ><a href="#peta" data-i="m1">Peta Halal</a
           ><a href="#bakat" class="hasmenu" id="bkTab" aria-haspopup="true" aria-expanded="false" aria-controls="bkMenu"
             ><span data-i="m4">Bakat Halal</span
             ><svg class="chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
@@ -980,6 +988,9 @@
     </section>
 
     <main>
+      <section class="band mod" id="about">
+        <div class="wrap abt" id="abt"></div>
+      </section>
       <section class="band mod" id="peta">
         <div class="wrap">
           <h2 data-i="m1h">Peta Halal</h2>
@@ -1433,6 +1444,7 @@
       {
         const T = {
           en: {
+            m0: "About",
             tRoleL: "I need a:",
             othH: "Other services",
             r1c: "Halal Executive · Halal Supervisor · Internal Halal Auditor",
@@ -1566,6 +1578,7 @@
               "Data source: JAKIM Halal Directory (halal.gov.my), updated 3 Dec 2026; demo sample of about 15 entries per scheme, not every company in Johor. Locations are approximate by postcode. District boundaries: geoBoundaries (CC BY 4.0). Map: © OpenStreetMap. Check current certificate status on JAKIM's official site.",
           },
           zh: {
+            m0: "关于",
             tRoleL: "我需要：",
             othH: "其他服务",
             r1c: "清真主管 · 清真督导 · 内部清真审核员",
@@ -4340,6 +4353,32 @@
           };
           requestAnimationFrame(step);
         }
+
+        /* About page: what Halal GeoTracker JS-SEZ Johor is, in 3 steps (employer-first, PS3) */
+        function drawAbout() {
+          const ico = (d) => `<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+          const steps = [
+            ['<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', T3("Lihat", "See", "查看"), T3("Peta syarikat bersijil halal JAKIM di seluruh Johor.", "A map of JAKIM-certified halal companies across Johor.", "全柔佛 JAKIM 清真认证企业地图。"), "peta"],
+            ['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 .8 3.2 2.9 3.5 6"/>', T3("Cari", "Find", "寻找"), T3("Bakat halal tempatan ikut jawatan, daerah dan bahasa.", "Local halal talent by role, district and language.", "按岗位、县区和语言寻找本地清真人才。"), "bakat"],
+            ['<path d="M4 12h6l2-3 2 6 2-3h4"/>', T3("Padan", "Match", "匹配"), T3("Semak kelayakan dan kursus yang masih diperlukan.", "Check qualifications and the courses still needed.", "检查资格及仍需修读的课程。"), "bakat"],
+          ];
+          const who = [
+            [T3("Syarikat halal JS-SEZ", "JS-SEZ halal companies", "JS-SEZ 清真企业"), T3("Tempatan atau asing, wajib melantik Eksekutif atau Penyelia Halal.", "Local or foreign, must appoint a Halal Executive or Supervisor.", "本地或外资，须任命清真主管或督导。")],
+            [T3("Bakat halal Johor", "Johor halal talent", "柔佛清真人才"), T3("Graduan dan staf halal yang mencari kerja berdekatan.", "Graduates and halal staff looking for work nearby.", "寻找附近工作的毕业生和清真人员。")],
+          ];
+          document.getElementById("abt").innerHTML = `
+          <p class="abk">${T3("Tentang", "About", "关于")}</p>
+          <h2>Halal GeoTracker JS-SEZ Johor</h2>
+          <p class="lead abl">${T3("Peta yang menghubungkan syarikat halal JS-SEZ dengan bakat halal Johor.", "A map that connects JS-SEZ halal companies with Johor's halal talent.", "一张连接 JS-SEZ 清真企业与柔佛清真人才的地图。")}</p>
+          <div class="card abp"><b>${T3("Masalah", "The problem", "问题")}</b><p>${T3("Peraturan JAKIM mewajibkan staf halal tempatan, tetapi syarikat tidak nampak bakat berdekatan, dan graduan tidak tahu syarikat mana yang memerlukan mereka.", "JAKIM rules require local halal staff, but companies cannot see talent nearby, and graduates cannot see which companies need them.", "JAKIM 规定须聘用本地清真人员，但企业看不到附近的人才，毕业生也不知道哪些企业需要他们。")}</p></div>
+          <h3 class="sech">${T3("Cara ia berfungsi", "How it works", "如何运作")}</h3>
+          <div class="absteps">${steps.map(([d, h, t, to], i) => `<a class="card abs" href="#${to}"><span class="abn">${i + 1}</span>${ico(d)}<b>${h}</b><span>${t}</span></a>`).join("")}</div>
+          <h3 class="sech">${T3("Untuk siapa", "Who it is for", "适用对象")}</h3>
+          <div class="abwho">${who.map(([h, t]) => `<div class="card"><b>${h}</b><p>${t}</p></div>`).join("")}</div>
+          <div class="abnum">${[[B.length || 199, T3("entiti halal JAKIM", "JAKIM halal entities", "JAKIM 清真实体")], [BAKAT.length || 13, T3("bakat halal", "halal talent", "清真人才")], ["10", T3("daerah Johor", "Johor districts", "柔佛县区")], ["3", "BM · EN · 中文"]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>
+          <div class="heroB" style="justify-content:flex-start"><a class="hb1 abbtn" href="#peta">${T3("Mula di Peta Halal", "Start on the Halal Map", "从清真地图开始")} →</a><a class="hb2 abbtn" href="#bakat">${T3("Lihat Bakat Halal", "See Halal Talent", "查看清真人才")}</a></div>
+          <p class="s" style="margin-top:18px">${T3("Data: Direktori Halal JAKIM · Dibangunkan oleh UTM CFiRST untuk Johor Innovation Challenge 2026.", "Data: JAKIM Halal Directory · Built by UTM CFiRST for Johor Innovation Challenge 2026.", "数据：JAKIM 清真名录 · 由 UTM CFiRST 为 2026 柔佛创新挑战赛开发。")}</p>`;
+        }
         function drawTL() {
           const lk = L === "ms" ? "ms" : L;
           document.getElementById("hStats").innerHTML = [
@@ -4500,6 +4539,7 @@
           drawLog();
           drawGate();
           drawTL();
+          drawAbout();
           drawTeam();
           drawKursus();
           tlWatch();
