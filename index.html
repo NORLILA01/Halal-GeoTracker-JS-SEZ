@@ -105,6 +105,14 @@
       .tedu{display:block;margin:4px 0 2px;line-height:1.4}
       .mem .ini{display:grid;place-items:center;background:var(--g);color:#fff;font:800 38px Figtree,sans-serif}.adv .mem img,.adv .mem .ini{width:96px;height:96px;font-size:28px}.mem h4{margin:0 0 4px;font-size:18px;line-height:1.3}.mem .mrole{color:var(--r);font-weight:700;font-size:14px;margin:0 0 8px}.mem .aff{font-size:14px;color:var(--mute);margin:0}
       .land-p{height:clamp(48px,7vw,70px);margin:0 auto}@media(max-width:1500px){.nav-p{display:none}}@media(max-width:900px){.navlogo{display:none}.navicon{display:block}}
+      .hero{max-width:860px;margin:14px auto 0;text-align:center}.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.1;margin:0;color:var(--g2)}.heroT{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--r);margin:10px 0 6px}.heroP{font-size:clamp(15px,1.6vw,17px);color:var(--mute);margin:0 auto;max-width:640px}
+      .heroB{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}.heroB button{min-height:48px;padding:0 22px;border-radius:26px;font-size:16px;font-weight:700;cursor:pointer}.heroB .hb1{background:var(--r);color:#fff;border:0}.heroB .hb2{background:transparent;color:var(--g2);border:2px solid var(--g2)}
+      .rchips{font-size:13px!important;color:var(--c)!important;font-weight:700;margin-top:8px!important}.roles:not(.small){grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}.roles:not(.small) .role h3{font-size:clamp(22px,2.4vw,28px)}
+      .othH{margin:28px auto 0;font-size:16px;color:var(--mute);text-align:center}.roles.small{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin-top:10px}.roles.small .role{padding:14px 12px;border-top-width:6px}.roles.small .role svg{width:44px;height:44px}.roles.small .role h3{font-size:16px;margin:4px 0 0}.roles.small .role p{font-size:13px}.roles.small .go{display:none}
+      .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto 22px;text-align:center}.hstats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 8px}.hstats b{display:block;font-size:clamp(28px,4vw,42px);line-height:1.05}.hstats span{font-size:14px;opacity:.9}
+      .tl li.hl{background:rgba(255,255,255,.12);border-radius:14px;outline:2px solid #fff}.tl li.hl b{font-size:1.12em}.hlb{display:inline-block;font-style:normal;font-size:12px;font-weight:800;background:#d0102e;color:#fff;border-radius:10px;padding:1px 8px;margin-bottom:4px}
+      .roles:not(.small) .role{grid-row:span 5}.roles:not(.small) .role .rchips{padding-bottom:12px}
+      @media(max-width:600px){.roles:not(.small){grid-template-columns:minmax(0,1fr)}.roles:not(.small) .role h3{font-size:21px}.hstats span{font-size:12px}.heroB button{flex:1 1 100%}}
       .tagl{margin:10px auto 14px;line-height:1.35}.tagl div{font-weight:700}.tagl .z{font-size:clamp(22px,3vw,30px);color:var(--r)}.tagl .b{font-size:19px;color:var(--g2)}.tagl .e{font-size:18px;color:var(--mute)}
       .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1120px;margin:20px auto 0;text-align:center}
       .role{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border-radius:var(--rad);padding:26px 20px 24px;border-top:10px solid var(--c);box-shadow:0 8px 28px light-dark(rgba(10,60,45,.12),rgba(0,0,0,.45));transition:transform .15s}
@@ -482,7 +490,6 @@
         /></span>
         <div class="links">
           <span class="ind" aria-hidden="true"></span><a href="#peta" data-i="m1">Peta Halal</a
-          ><a href="#skim" data-i="m2">Semak Sijil Halal</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a
           ><a href="#bakat" class="hasmenu" id="bkTab" aria-haspopup="true" aria-expanded="false" aria-controls="bkMenu"
             ><span data-i="m4">Bakat Halal</span
             ><svg class="chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
@@ -494,6 +501,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               /></svg></a
+          ><a href="#skim" data-i="m2">Semak Sijil Halal</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a
           ><a href="#logistik" data-i="m5">Logistik Halal</a><a href="#pelabur" class="hasmenu" id="invTab" aria-haspopup="true" aria-expanded="false" aria-controls="invMenu"
             ><span data-i="m6">Investor Gateway</span
             ><svg class="chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
@@ -678,10 +686,14 @@
             <img src="assets/logo-text.png" alt="" width="674" height="226"
           /></picture>
         </div>
-        <div class="tagl">
-          <div class="z">连接柔佛清真人才 · 供应与物流</div>
-          <div class="b">Menghubungkan Bakat, Bekalan &amp; Logistik Halal Johor</div>
-          <div class="e">Connecting Johor's Halal Talent, Supply &amp; Logistics</div>
+        <div class="hero">
+          <h1 data-i="heroH">Kerjaya halal anda bermula di sini.</h1>
+          <p class="heroT" data-i="heroT">Menghubungkan bakat halal Johor dengan syarikat halal JS-SEZ.</p>
+          <p class="heroP" data-i="heroP">Syarikat halal JS-SEZ wajib mengambil Eksekutif dan Penyelia Halal tempatan. Cari siapa yang perlukan anda, dekat dengan anda.</p>
+          <div class="heroB">
+            <button type="button" class="hb1" data-go="job"><span data-i="heroB1">Cari Kerja Halal</span> →</button>
+            <button type="button" class="hb2" data-go="inv"><span data-i="heroB2">Ambil Bakat Halal</span></button>
+          </div>
         </div>
         <h2 data-i="who">Siapa Anda?</h2>
         <div class="roles">
@@ -693,7 +705,8 @@
               <path d="M52 22l4 4 8-8" stroke="#d7262b" stroke-width="4" fill="none" stroke-linecap="round" />
             </svg>
             <h3 data-i="r2">Pencari Kerja</h3>
-            <p data-i="r2p">Cari kerja halal yang sepadan.</p>
+            <p data-i="r2p">Cari kerja halal.</p>
+            <p class="rchips" data-i="r2c">Cari · Padan · Berkembang · Dikenali</p>
             <span class="go" data-i="enter">Masuk →</span>
           </button>
           <button class="role" data-role="inv" style="--c: #0b2a6f">
@@ -703,10 +716,14 @@
               <rect x="32" y="22" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
               <rect x="20" y="40" width="40" height="4" fill="#fff" opacity=".6" />
             </svg>
-            <h3 data-i="r1">Pelabur</h3>
-            <p data-i="r1p">Buka cawangan halal di Johor.</p>
+            <h3 data-i="r1">Syarikat / Pelabur</h3>
+            <p data-i="r1p">Ambil bakat halal.</p>
+            <p class="rchips" data-i="r1c">Eksekutif Halal · Penyelia Halal · Juruaudit Halal Dalaman</p>
             <span class="go" data-i="enter">Masuk →</span>
           </button>
+        </div>
+        <h3 class="othH" data-i="othH">Perkhidmatan lain</h3>
+        <div class="roles small">
           <button class="role" data-role="biz" style="--c: #2f62c8">
             <svg viewBox="0 0 80 80" aria-hidden="true">
               <circle cx="40" cy="40" r="38" fill="#2f62c8" opacity=".14" />
@@ -732,7 +749,8 @@
       </div>
       <div class="tlband">
         <div class="wrap">
-          <h2 data-i="tlH">Perjalanan Halal Johor</h2>
+          <div class="hstats" id="hStats"></div>
+          <h2 data-i="tlH">Membina Bakat Halal Johor</h2>
           <ol class="tl" id="tl"></ol>
           <p class="swipe" id="tlSwipe">
             <span class="swa" aria-hidden="true">←</span> <span data-i="swipe">Leret untuk lihat</span>
@@ -1275,6 +1293,14 @@
       {
         const T = {
           en: {
+            othH: "Other services",
+            r1c: "Halal Executive · Halal Supervisor · Internal Halal Auditor",
+            r2c: "Find · Fit · Grow · Get found",
+            heroB2: "Hire Halal Talent",
+            heroB1: "Find Halal Jobs",
+            heroP: "JS-SEZ halal companies must hire local Halal Executives and Supervisors. Find who needs you, near you.",
+            heroT: "Connecting Johor's halal talent with JS-SEZ halal companies.",
+            heroH: "Your halal career starts here.",
             botSub: "Ask about halal certification (SPHM), the JS-SEZ or exporting food to China.",
             botLoad: "Loading the Halal Assistant…",
             bkJs: "Fill in your profile, then see nearby certified companies that need halal staff.",
@@ -1313,12 +1339,12 @@
             m7: "Research Team",
             dev: "Developed by",
             swipe: "Swipe to view",
-            tlH: "Johor's Halal Journey",
+            tlH: "Building Johor's Halal Talent",
             who: "Who Are You?",
-            r1: "Investor",
-            r1p: "Open a halal branch in Johor.",
+            r1: "Company / Investor",
+            r1p: "Hire halal talent.",
             r2: "Job Seeker",
-            r2p: "Find a matching halal job.",
+            r2p: "Find a halal job.",
             r3: "Business / SME",
             r3p: "Find suppliers, partners and logistics.",
             r4: "Traveller",
@@ -1397,6 +1423,14 @@
               "Data source: JAKIM Halal Directory (halal.gov.my), updated 3 Dec 2026; demo sample of about 15 entries per scheme, not every company in Johor. Locations are approximate by postcode. District boundaries: geoBoundaries (CC BY 4.0). Map: © OpenStreetMap. Check current certificate status on JAKIM's official site.",
           },
           zh: {
+            othH: "其他服务",
+            r1c: "清真主管 · 清真督导 · 内部清真审核员",
+            r2c: "寻找 · 匹配 · 成长 · 被发现",
+            heroB2: "招聘清真人才",
+            heroB1: "寻找清真工作",
+            heroP: "JS-SEZ 清真企业必须聘用本地清真主管和清真督导。找到附近需要您的企业。",
+            heroT: "连接柔佛清真人才与 JS-SEZ 清真企业。",
+            heroH: "您的清真职业从这里开始。",
             botSub: "可咨询清真认证（SPHM）、JS-SEZ 或向中国出口食品等问题。",
             botLoad: "正在加载清真助手…",
             bkJs: "填写您的档案，然后查看附近需要清真人员的认证公司。",
@@ -1434,12 +1468,12 @@
             m7: "研究团队",
             dev: "开发单位",
             swipe: "滑动查看",
-            tlH: "柔佛清真发展历程",
+            tlH: "培养柔佛清真人才",
             who: "您是谁？",
-            r1: "投资者",
-            r1p: "在柔佛开设清真分公司。",
+            r1: "企业 / 投资者",
+            r1p: "招聘清真人才。",
             r2: "求职者",
-            r2p: "寻找合适的清真职位。",
+            r2p: "寻找清真工作。",
             r3: "商家 / 中小企业",
             r3p: "寻找供应商、伙伴和物流。",
             r4: "旅客",
@@ -3801,7 +3835,8 @@
           },
           {
             d: { ms: "10–16 Ogos 2026", en: "10–16 Aug 2026", zh: "2026年8月10–16日" },
-            c: "#0b2a6f",
+            c: "#d0102e",
+            hl: 1,
             t: {
               ms: "Sijil Juruaudit Halal Dalaman: 22 graduan",
               en: "Internal Halal Auditor Certificate: 22 graduates",
@@ -3936,9 +3971,14 @@
         }
         function drawTL() {
           const lk = L === "ms" ? "ms" : L;
+          document.getElementById("hStats").innerHTML = [
+            ["3,559", T3("syarikat bersijil halal", "certified halal companies", "家清真认证企业")],
+            [BAKAT.length || 13, T3("bakat halal berdaftar", "registered halal talent", "名注册清真人才")],
+            ["22", T3("juruaudit halal terlatih", "trained halal auditors", "名受训清真审核员")],
+          ].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
           document.getElementById("tl").innerHTML = TL.map(
             (e, i) =>
-              `<li style="--c:${e.c};--i:${i}"><time>${e.d[lk]}</time><b>${e.t[lk]}</b><span>${e.o}</span>${e.n ? `<br><em class="soon" style="font-style:normal">${L === "en" ? "Upcoming" : L === "zh" ? "即将举行" : "Akan datang"}</em>` : ""}${e.u ? `<br><a href="${e.u}" target="_blank" rel="noopener">${L === "en" ? "Read more" : L === "zh" ? "了解更多" : "Baca lagi"} ↗</a>` : ""}</li>`,
+              `<li${e.hl ? ' class="hl"' : ""} style="--c:${e.c};--i:${i}">${e.hl ? `<em class="hlb">${L === "en" ? "Talent proof" : L === "zh" ? "人才实证" : "Bukti bakat"}</em>` : ""}<time>${e.d[lk]}</time><b>${e.t[lk]}</b><span>${e.o}</span>${e.n ? `<br><em class="soon" style="font-style:normal">${L === "en" ? "Upcoming" : L === "zh" ? "即将举行" : "Akan datang"}</em>` : ""}${e.u ? `<br><a href="${e.u}" target="_blank" rel="noopener">${L === "en" ? "Read more" : L === "zh" ? "了解更多" : "Baca lagi"} ↗</a>` : ""}</li>`,
           ).join("");
         }
         const TEAM = {
@@ -4307,7 +4347,7 @@
           });
 
         const ROLE = {
-          inv: { m: ["pelabur", "peta", "logistik", "bahan"], to: "pelabur" },
+          inv: { m: ["bakat", "pelabur"], to: "bakat" },
           job: { m: ["bakat"], to: "bakat" },
           biz: { m: ["skim", "bahan", "logistik"], to: "skim" },
           trv: { m: ["peta"], to: "peta", sch: "3" },
@@ -4638,7 +4678,7 @@
           }
         }
         var ROLE_NOW = "";
-        const ROLE_N = { inv: "r1", job: "r2", biz: "r3", trv: "r4" },
+        const ROLE_N = { job: "r2", inv: "r1", biz: "r3", trv: "r4" },
           ROLE_C = { inv: "light-dark(#0b2a6f,#8faaf0)", job: "#d0102e", biz: "#2f62c8", trv: "#e0475e" };
         function roleSet(r) {
           ROLE_NOW = ROLE_N[r] ? r : "";
@@ -5090,6 +5130,7 @@
           } else show(h);
         });
         document.querySelectorAll(".role").forEach((b) => (b.onclick = () => enter(b.dataset.role)));
+        document.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => enter(b.dataset.go)));
         document.getElementById("brand").addEventListener("click", (e) => {
           if (location.hash === "#home" || !location.hash) {
             e.preventDefault();
