@@ -3445,9 +3445,9 @@
           /* PS3 framing: every new halal investment must create halal posts (MPPHM 2020 Prosedur 18; MHMS 2020) */
           $("invJobs").innerHTML =
             `<div class="ij"><b>1</b>${T3("pelaburan halal baharu", "new halal investment", "项新清真投资")}</div><span class="ar" aria-hidden="true">→</span>` +
-            `<div class="ij"><b>2+</b>${T3("jawatan halal wajib", "required halal jobs", "个法定清真岗位")}</div><span class="ar" aria-hidden="true">→</span>` +
+            `<div class="ij"><b>2+</b>${T3("jawatan halal wajib (syarikat besar/sederhana)", "required halal jobs (large/medium firms)", "个法定清真岗位（大中型企业）")}</div><span class="ar" aria-hidden="true">→</span>` +
             `<div class="ij"><b>${BAKAT.length || "…"}</b>${T3("bakat halal Johor sedia", "Johor halal talent ready", "名柔佛清真人才待聘")}</div>` +
-            `<p>${T3("Setiap syarikat halal baharu wajib melantik Eksekutif atau Penyelia Halal dan Juruaudit Halal Dalaman (MPPHM 2020 Prosedur 18; MHMS 2020). Pelabur baharu bermakna peluang kerja baharu untuk bakat halal Johor.", "Every new halal company must appoint a Halal Executive or Supervisor and an Internal Halal Auditor (MPPHM 2020 Procedure 18; MHMS 2020). New investors mean new jobs for Johor's halal talent.", "每家新清真企业都必须任命清真主管或督导及内部清真审核员（MPPHM 2020 第18程序；MHMS 2020）。新投资者意味着柔佛清真人才的新就业机会。")}</p>` +
+            `<p>${T3("Syarikat besar dan sederhana wajib melantik Eksekutif Halal dan Juruaudit Halal Dalaman; syarikat kecil melantik Penyelia Halal (MPPHM 2020 Prosedur 18; MHMS 2020 5(3)–(5)). Pelabur baharu bermakna peluang kerja baharu untuk bakat halal Johor.", "Large and medium companies must appoint a Halal Executive and an Internal Halal Auditor; small companies a Halal Supervisor (MPPHM 2020 Procedure 18; MHMS 2020 5(3)–(5)). New investors mean new jobs for Johor's halal talent.", "大中型企业须任命清真主管和内部清真审核员；小型企业须任命清真督导（MPPHM 2020 第18程序；MHMS 2020 第5(3)–(5)条）。新投资者意味着柔佛清真人才的新就业机会。")}</p>` +
             `<a class="btnj" href="#bakat">${T3("Lihat Bakat Halal", "See Halal Talent", "查看清真人才")} →</a>`;
           const menus = new Map();
           B.forEach((b) => menus.set(b.mc || b.id, b.np || 0));
