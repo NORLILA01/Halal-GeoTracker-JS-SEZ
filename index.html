@@ -104,6 +104,7 @@
       .tedu{display:block;margin:4px 0 2px;line-height:1.4}
       .mem .ini{display:grid;place-items:center;background:var(--g);color:#fff;font:800 38px Figtree,sans-serif}.adv .mem img,.adv .mem .ini{width:96px;height:96px;font-size:28px}.mem h4{margin:0 0 4px;font-size:18px;line-height:1.3}.mem .mrole{color:var(--r);font-weight:700;font-size:14px;margin:0 0 8px}.mem .aff{font-size:14px;color:var(--mute);margin:0}
       .land-p{height:clamp(48px,7vw,70px);margin:0 auto}@media(max-width:1500px){.nav-p{display:none}}@media(max-width:900px){.navlogo{display:none}.navicon{display:block}}
+      .tzh{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px dashed var(--r)!important;background:transparent;color:var(--r)!important;font-weight:700;cursor:pointer}.tzh.on{background:var(--r)!important;color:#fff!important;border-style:solid!important}.tlang{font-size:13px;color:var(--mute);margin:2px 0 4px}.tlang b{color:var(--r)}
       .trole{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px}.trole span{display:flex;flex-wrap:wrap;gap:8px}.trole button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--g2);background:transparent;color:var(--g2);font-weight:700;cursor:pointer}.trole button.on{background:var(--g2);color:var(--bg)}.tfit{font-size:13px;font-weight:700;margin:2px 0 4px}.tfit.ok{color:light-dark(#1f7a4d,#6fd39b)}.tfit.no{color:light-dark(#b26a00,#f0b35a)}.tag.cert{background:light-dark(#e6f4ec,#163828);border-color:#9fd3b4;color:light-dark(#1f6b43,#a9e6c3)}
       .hero{max-width:860px;margin:14px auto 0;text-align:center}.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.1;margin:0;color:var(--g2)}.heroT{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--r);margin:10px 0 6px}.heroP{font-size:clamp(15px,1.6vw,17px);color:var(--mute);margin:0 auto;max-width:640px}
       .heroB{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}.heroB button{min-height:48px;padding:0 22px;border-radius:26px;font-size:16px;font-weight:700;cursor:pointer}.heroB .hb1{background:var(--r);color:#fff;border:0}.heroB .hb2{background:transparent;color:var(--g2);border:2px solid var(--g2)}
@@ -1022,7 +1023,7 @@
           <div class="stats" id="pool" style="color: var(--ink)" data-bv="peta"></div>
           <h3 class="sech" id="bkPeta" data-i="talH" data-bv="peta">Peta Bakat Halal Johor</h3>
           <p class="s" data-i="talP" data-bv="peta">Pilih jawatan yang anda perlukan, kemudian tekan daerah premis anda.</p>
-          <div class="trole" data-bv="peta" role="group" aria-labelledby="tRoleL"><b id="tRoleL" data-i="tRoleL">Saya perlukan:</b><span id="tRoles"></span></div>
+          <div class="trole" data-bv="peta" role="group" aria-labelledby="tRoleL"><b id="tRoleL" data-i="tRoleL">Saya perlukan:</b><span id="tRoles"></span><button type="button" id="tZh" class="tzh" aria-pressed="false"></button></div>
           <div class="grid2 tmap" data-bv="peta">
             <div>
               <div class="mapbox tbox" id="tmap" role="region" aria-label="Peta bakat halal ikut daerah"></div>
@@ -2931,12 +2932,24 @@
           if (!hmEdu(p)) need.unshift(T3("Diploma Pengurusan Halal (atau 5 tahun pengalaman)", "Diploma in Halal Management (or 5 years' experience)", "清真管理文凭（或 5 年经验）"));
           return { ok: false, need };
         }
-        const tPool = () => (tRole ? BAKAT.filter((p) => tFit(p, tRole).ok) : BAKAT);
+        /* p.lang = languages on record, e.g. ["ms","en","zh"]; missing = not recorded yet. Fill from real data only. */
+        let tZh = false;
+        const zhOK = (p) => (p.lang || []).includes("zh");
+        const tPool = () => BAKAT.filter((p) => (!tRole || tFit(p, tRole).ok) && (!tZh || zhOK(p)));
         function drawTRoles() {
           document.getElementById("tRoles").innerHTML = [["", T3("Semua", "All", "全部")], ...Object.keys(TR).map((k) => [k, TR[k]()])]
             .map(([k, l]) => `<button type="button" class="${tRole === k ? "on" : ""}" data-tr="${k}" aria-pressed="${tRole === k}">${l}</button>`)
             .join("");
+          const z = document.getElementById("tZh");
+          z.textContent = (tZh ? "✓ " : "") + T3("Penutur Mandarin diperlukan", "Mandarin speaker required", "需会说华语");
+          z.classList.toggle("on", tZh);
+          z.setAttribute("aria-pressed", tZh);
         }
+        document.getElementById("tZh").addEventListener("click", () => {
+          tZh = !tZh;
+          drawTRoles();
+          drawTMap();
+        });
         document.getElementById("tRoles").addEventListener("click", (e) => {
           const b = e.target.closest("[data-tr]");
           if (!b) return;
@@ -2981,17 +2994,20 @@
               ? `<div class="tfit ok">✓ ${TR[tRole]()}${tRole === "sup" ? ` · <small>${T3("tiada sijil diwajibkan; mesti Muslim warganegara Malaysia", "no certificate required; must be a Muslim Malaysian citizen", "无须证书；须为马来西亚穆斯林公民")}</small>` : ""}</div>`
               : `<div class="tfit no">${T3("Perlu", "Needs", "需要")}: ${ft.need.join(" + ")}</div>`
             : "";
-          return `<div class="item"><h4>${esc(p.n)}</h4>${badge}${certs.length ? `<div class="tags" style="margin:4px 0">${certs.map((c) => `<span class="tag cert">✓ ${c}</span>`).join("")}</div>` : ""}<small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L === "en" ? "Education" : L === "zh" ? "教育背景" : "Latar pendidikan"}</small><br>${lv ? `<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span>` : ""}<small class="tedu">${esc(p.f)}</small><small class="s">${esc(p.i)}</small><div class="tloc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span>${esc(p.town)}${p.d && p.d !== p.town ? ", " + esc(p.d) : ""}</span></div>${SHOW_CONTACT && (p.ph || p.em) ? `<div class="tc">${p.ph ? `<a href="tel:${esc(p.ph.replace(/[^\d+]/g, ""))}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg> ${esc(p.ph)}</a>` : ""}${p.ph && p.em ? " · " : ""}${p.em ? `<a href="mailto:${esc(p.em)}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${esc(p.em)}</a>` : ""}</div>` : ""}</div>`;
+          const LN = { ms: T3("Bahasa Melayu", "Malay", "马来语"), en: T3("Inggeris", "English", "英语"), zh: T3("Mandarin", "Mandarin", "华语") };
+          const lang = `<div class="tlang">${T3("Bahasa", "Languages", "语言")}: ${p.lang ? p.lang.map((k) => (k === "zh" ? `<b>${LN[k]}</b>` : LN[k] || k)).join(" · ") : `<i>${T3("belum direkod", "not recorded yet", "尚未记录")}</i>`}</div>`;
+          return `<div class="item"><h4>${esc(p.n)}</h4>${badge}${lang}${certs.length ? `<div class="tags" style="margin:4px 0">${certs.map((c) => `<span class="tag cert">✓ ${c}</span>`).join("")}</div>` : ""}<small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L === "en" ? "Education" : L === "zh" ? "教育背景" : "Latar pendidikan"}</small><br>${lv ? `<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span>` : ""}<small class="tedu">${esc(p.f)}</small><small class="s">${esc(p.i)}</small><div class="tloc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span>${esc(p.town)}${p.d && p.d !== p.town ? ", " + esc(p.d) : ""}</span></div>${SHOW_CONTACT && (p.ph || p.em) ? `<div class="tc">${p.ph ? `<a href="tel:${esc(p.ph.replace(/[^\d+]/g, ""))}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg> ${esc(p.ph)}</a>` : ""}${p.ph && p.em ? " · " : ""}${p.em ? `<a href="mailto:${esc(p.em)}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${esc(p.em)}</a>` : ""}</div>` : ""}</div>`;
         }
         function tList() {
           const c = tCount(),
-            base = tSel ? BAKAT.filter((p) => p.d === tSel) : BAKAT,
+            base = (tSel ? BAKAT.filter((p) => p.d === tSel) : BAKAT).filter((p) => !tZh || zhOK(p)),
             list = tRole ? [...base].sort((a, b) => tFit(b, tRole).ok - tFit(a, tRole).ok) : base;
           drawTRoles();
           const nOk = tRole ? base.filter((p) => tFit(p, tRole).ok).length : base.length;
-          const roleLine = tRole
+          const zhLine = tZh ? `<p class="s" style="margin:0 0 8px">${T3("Hanya penutur Mandarin yang direkod. Bahasa belum direkod untuk kebanyakan profil.", "Only recorded Mandarin speakers. Languages are not yet recorded for most profiles.", "仅显示已记录的华语使用者。多数档案尚未记录语言。")}</p>` : "";
+          const roleLine = zhLine + (tRole
             ? `<p class="s" style="margin:0 0 8px"><b style="font-size:26px;color:var(--r);vertical-align:-3px">${nOk}</b> ${T3("sedia sebagai", "ready as", "名可担任")} ${TR[tRole]()} · ${base.length - nOk} ${T3("boleh layak selepas kursus", "can qualify after a course", "名修读课程后可胜任")}</p>`
-            : "";
+            : "");
           const nm = tSel || (L === "en" ? "All Johor" : L === "zh" ? "全柔佛" : "Seluruh Johor");
           document.getElementById("tHead").innerHTML = tSel
             ? `<h4>${esc(nm)}</h4><p class="s"><b style="font-size:30px;color:var(--r);vertical-align:-4px">${list.length}</b> ${L === "en" ? "halal personnel available" : L === "zh" ? "名可用清真人才" : "personel halal tersedia"} · <a href="#bakat" id="tAll">${L === "en" ? "Show all" : L === "zh" ? "显示全部" : "Tunjuk semua"}</a></p>`
