@@ -273,7 +273,7 @@
       .invside{display:grid;gap:20px;min-width:0}.invside .invtalk{margin-top:0}#pelabur .invlist{margin-top:28px}
       .invlist{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 16px}.invlist b{flex:1 1 220px;min-width:0}
       @media(max-width:600px){.invlist{flex-direction:column;align-items:flex-start;padding:14px 0}}
-      a.lbtn{border:1px solid var(--line);color:var(--ink);background:var(--card)}a.lbtn:hover{border-color:var(--g2)}
+      a.lbtn{border:1px solid var(--line);color:var(--ink);background:var(--card)}a.lbtn:hover{border-color:var(--g2)}a.pri,a.lbtn{gap:8px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .2s ease,filter .2s ease,background-color .2s ease}a.lbtn .arr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}@media(prefers-reduced-motion:no-preference){a.pri:hover,a.lbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.22)}a.lbtn:hover .arr{transform:translateX(3px)}a.pri:active,a.lbtn:active{transform:translateY(0) scale(.97);box-shadow:none;transition-duration:.08s}}a.pri:focus-visible,a.lbtn:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
       .invinc{margin:12px 0 0}.invinc a{white-space:nowrap}
       .invmore{margin-top:12px}.invmore summary{cursor:pointer;font-weight:700}
       .invfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
@@ -3328,7 +3328,13 @@
         };
         const LINK = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
         const TEAM_MAIL = "norlila01@graduate.utm.my";
-        const LIST_FORM = "";
+        const LIST_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeFT8qia_4k82adVNLbJyw3qZGb2fVHt-ueKmia4pkHcYaCXg/viewform";
+        const ASK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeN3fwGPw59wz3p7GJuEnZa9QtLMXNhw74A-JNUYqTqkl09HA/viewform";
+        const askForm = (company, interest) =>
+          ASK_FORM +
+          "?usp=pp_url" +
+          (interest ? "&entry.1045743378=" + encodeURIComponent(interest) : "") +
+          (company ? "&entry.774421970=" + encodeURIComponent(company) : "");
         const mailto = (subj, body) =>
           `mailto:${TEAM_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
         let LISTINGS = null;
@@ -3400,7 +3406,7 @@
                   const needs = (x.needs || []).map(NEED).join(", "),
                     mk = (x.markets || []).join(", "),
                     name = nice(x.name);
-                  return `<div class="card seekc"><h4>${esc(name)}</h4><p class="s">${[x.d, x.sector, SCH.some((s) => s.k === x.k) ? sn(x.k) : ""].filter(Boolean).map(esc).join(" · ")}</p><p>${needs ? `${T3("Perlukan", "Needs", "需要")}: <b>${esc(needs)}</b>` : ""}${needs && mk ? " · " : ""}${mk ? `<span class="ok">${T3("Eksport ke", "Exports to", "出口至")} ${esc(mk)}</span>` : ""}</p>${x.summary ? `<p class="s">${esc(x.summary)}</p>` : ""}<div class="seekact"><a class="pri" href="${mailto(`${T3("Minat pelaburan", "Investment interest", "投资意向")}: ${name}`, T3(`Syarikat: ${name}\nNama anda:\nOrganisasi:\nNegara:\nMesej:\n`, `Company: ${name}\nYour name:\nOrganisation:\nCountry:\nMessage:\n`, `企业：${name}\n您的姓名：\n机构：\n国家：\n留言：\n`))}">${T3("Nyatakan minat", "Express interest", "表达兴趣")}</a>${x.b ? `<button type="button" class="lnk" data-map="${esc(x.b.id)}">${T3("Peta", "Map", "地图")}</button>` : ""}</div></div>`;
+                  return `<div class="card seekc"><h4>${esc(name)}</h4><p class="s">${[x.d, x.sector, SCH.some((s) => s.k === x.k) ? sn(x.k) : ""].filter(Boolean).map(esc).join(" · ")}</p><p>${needs ? `${T3("Perlukan", "Needs", "需要")}: <b>${esc(needs)}</b>` : ""}${needs && mk ? " · " : ""}${mk ? `<span class="ok">${T3("Eksport ke", "Exports to", "出口至")} ${esc(mk)}</span>` : ""}</p>${x.summary ? `<p class="s">${esc(x.summary)}</p>` : ""}<div class="seekact"><a class="pri" target="_blank" rel="noopener" href="${esc(askForm(name, "Melabur / Invest / 投资"))}">${T3("Nyatakan minat", "Express interest", "表达兴趣")}</a>${x.b ? `<button type="button" class="lnk" data-map="${esc(x.b.id)}">${T3("Peta", "Map", "地图")}</button>` : ""}</div></div>`;
                 })
                 .join("")
             : `<p class="s">${T3("Tiada syarikat sepadan dengan penapis ini.", "No companies match these filters.", "没有符合筛选条件的企业。")}</p>`;
@@ -3582,10 +3588,10 @@
             `<div><h4>${T3("Hubungi Pasukan Halal GeoTracker", "Talk to the Halal GeoTracker Team", "联系 Halal GeoTracker 团队")}</h4>` +
             `<p class="s">${T3("Kami padankan pelabur dan pembeli dengan syarikat halal yang disahkan di Johor.", "We match investors and buyers with verified halal companies in Johor.", "我们为投资者和买家对接柔佛经核实的清真企业。")}</p>` +
             `<a class="tmail" href="mailto:${TEAM_MAIL}">${TEAM_MAIL}</a></div>` +
-            `<a class="pri tbtn" href="${mailto(T3("Pertanyaan pelabur", "Investor enquiry", "投资者咨询"), "")}">${T3("Hubungi kami", "Talk to us", "联系我们")} →</a>`;
+            `<a class="pri tbtn" target="_blank" rel="noopener" href="${ASK_FORM}">${T3("Hubungi kami", "Talk to us", "联系我们")} →</a>`;
           $("invList").innerHTML =
             `<b>${T3("Syarikat anda mencari pelabur?", "Is your company looking for investors?", "贵公司正在寻找投资者吗？")}</b>` +
-            `<a class="lbtn" href="${LIST_FORM || mailto(T3("Senarai syarikat untuk pelabur", "Company listing for investors", "企业招商登记"), T3("Nama syarikat:\nRekod JAKIM (pautan):\nDaerah:\nSektor:\nKeperluan (modal / rakan kongsi / pembesaran kilang):\nPasaran eksport:\nNama untuk dihubungi:\n", "Company name:\nJAKIM record (link):\nDistrict:\nSector:\nNeeds (capital / partner / factory expansion):\nExport markets:\nContact person:\n", "公司名称：\nJAKIM 记录（链接）：\n县区：\n行业：\n需求（资金 / 合作伙伴 / 扩厂）：\n出口市场：\n联系人：\n"))}" target="_blank" rel="noopener">${T3("Senaraikan di sini", "List here", "在此登记")}</a>`;
+            `<a class="lbtn" href="${LIST_FORM || mailto(T3("Senarai syarikat untuk pelabur", "Company listing for investors", "企业招商登记"), T3("Nama syarikat:\nRekod JAKIM (pautan):\nDaerah:\nSektor:\nKeperluan (modal / rakan kongsi / pembesaran kilang):\nPasaran eksport:\nNama untuk dihubungi:\n", "Company name:\nJAKIM record (link):\nDistrict:\nSector:\nNeeds (capital / partner / factory expansion):\nExport markets:\nContact person:\n", "公司名称：\nJAKIM 记录（链接）：\n县区：\n行业：\n需求（资金 / 合作伙伴 / 扩厂）：\n出口市场：\n联系人：\n"))}" target="_blank" rel="noopener">${T3("Senaraikan di sini", "List here", "在此登记")}<svg class="arr" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
           drawSeek();
           drawBuy();
         }
