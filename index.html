@@ -111,18 +111,42 @@
       .absteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}.abs{position:relative;display:grid;gap:6px;text-decoration:none;color:var(--ink);padding:18px}.abs svg{color:var(--g2)}.abs b{font-size:19px}.abs span:last-child{color:var(--mute);font-size:14px}.abn{position:absolute;top:12px;inset-inline-end:14px;width:26px;height:26px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
       .abwho{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px}.abwho p{margin:6px 0 0;color:var(--mute)}
       .abnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px;text-align:center}.abnum div{background:var(--card);border-radius:14px;padding:12px 6px}.abnum b{display:block;font-size:28px;color:var(--g2)}.abnum span{font-size:13px;color:var(--mute)}
-      .abt h2{font-size:clamp(30px,4vw,44px)}
-      .abscene{position:relative;margin:10px 0 26px;padding-top:28px;border:1.5px solid var(--g2)}.abtag{position:absolute;top:-12px;left:18px;background:var(--g2);color:var(--bg);font-size:12px;font-weight:800;padding:3px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.05em}
-      .absc2{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}.absc2>div:not(.abvs){display:grid;gap:6px}.absc2 svg{color:var(--g2)}.absc2>div:last-child svg{color:var(--r)}.absc2 p{margin:0;font-size:15px;line-height:1.5}
-      .abvs{width:44px;height:44px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
-      .abpunch{margin:16px 0 0;font-size:17px;text-align:center}.abpunch b{color:var(--r)}
-      .abq{font-size:clamp(16px,1.8vw,19px);line-height:1.5;border-inline-start:5px solid var(--r);padding:2px 0 2px 16px;margin:4px 0 22px}
-      .abrule{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.abrule div{background:var(--card);border-radius:14px;padding:12px 14px}.abrule b{display:block;color:var(--g2)}.abrule span{font-size:14px}.abrule .hl{background:light-dark(#fff1f3,#2a1220);border:1.5px solid var(--r)}.abrule .hl b{color:var(--r)}
-      .abwarn{font-weight:700;margin:10px 0 24px}.abwarn .s{font-weight:400;display:block;margin-top:2px}
-      .abg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
-      #abt a.abc.lnk{display:grid!important;gap:6px;align-content:start;background:var(--card)!important;border:1px solid var(--line)!important;border-top:5px solid var(--g2)!important;border-radius:var(--rad)!important;padding:18px!important;color:var(--ink)!important;text-decoration:none!important}#abt a.abc.lnk:hover{outline:2px solid var(--g2)}.abc svg{color:var(--g2)}.abc b{font-size:18px}.abc span{color:var(--mute);font-size:14px;line-height:1.45}
-      .abcrit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px}.abcrit .card{display:grid;gap:6px;align-content:start}.abcrit svg{color:var(--r)}.abcrit b{font-size:18px}.abcrit p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
-      @media(max-width:700px){.absc2{grid-template-columns:minmax(0,1fr)}.abvs{margin:0 auto}.abg3,.abrule,.abcrit{grid-template-columns:minmax(0,1fr)}}
+      .abt{max-width:1040px}
+      .axhero{position:relative;border-radius:22px;padding:clamp(22px,3.4vw,40px);color:#fff;background:radial-gradient(circle at 88% 12%,rgba(208,16,46,.45),transparent 42%),radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(135deg,#0b2a6f,#071a47);box-shadow:0 18px 40px -18px rgba(11,42,111,.55);overflow:hidden}
+      .axkick{display:inline-block;margin:0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+      .axhero h2{margin:10px 0 18px;font-size:clamp(34px,5vw,56px);line-height:1.05;color:#fff}
+      .axtag{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:6px;background:#fff;color:#0b2a6f;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+      .axscene{display:grid;grid-template-columns:1fr 90px 1fr;align-items:stretch}
+      .axp{background:#fff;color:#0f1a33;border-radius:16px;padding:18px 18px 16px;display:grid;gap:6px;align-content:start;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+      .axp b{font-size:17px}.axp p{margin:0;font-size:15px;line-height:1.55;color:#3b4660}
+      .axav{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#e8eefc;color:#0b2a6f}.axp.g .axav{background:#ffe9ec;color:#d0102e}
+      .axgap{display:flex;align-items:center;justify-content:center}.axgap i{flex:1;border-top:2px dashed rgba(255,255,255,.55)}
+      .axgap span{width:46px;height:46px;flex:none;border-radius:50%;background:#d0102e;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 0 0 6px rgba(208,16,46,.3);animation:axpulse 2.2s ease-in-out infinite}
+      @keyframes axpulse{50%{box-shadow:0 0 0 12px rgba(208,16,46,0)}}@media(prefers-reduced-motion:reduce){.axgap span{animation:none}}
+      .axpunch{margin:22px 0 0;font-size:clamp(17px,1.8vw,21px);line-height:1.45;text-align:center}.axpunch b{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:8px;background:#d0102e;color:#fff}
+      .axsec{display:flex;align-items:center;gap:12px;margin:clamp(34px,4vw,48px) 0 16px;font:800 clamp(21px,2.2vw,26px)/1.2 Figtree,sans-serif;color:var(--ink)}
+      .axsec span{font-size:13px;letter-spacing:.06em;color:#fff;background:var(--r);border-radius:8px;padding:4px 8px}
+      .axic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:light-dark(#e8eefc,#1a2a55);color:var(--g2)}.axic.r{background:light-dark(#ffe9ec,#3a1424);color:var(--fr)}
+      .axprob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+      .axprob>div,.axcrit>div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
+      .axprob b,.axcrit b{font-size:18px}.axprob p,.axcrit p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
+      .axlaw{border-radius:18px;border:1px solid var(--line);overflow:hidden}
+      .axrule{display:grid;grid-template-columns:1fr 1fr 1.15fr}.axrule>div{padding:18px;display:grid;gap:4px;align-content:start}.axrule>div+div{border-inline-start:1px solid var(--line)}
+      .axrule small{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.axrule b{font-size:17px;color:var(--g2);line-height:1.35}
+      .axrule .hl{background:light-dark(#fff1f3,#2a1220)}.axrule .hl small,.axrule .hl b{color:var(--fr)}
+      .axwarn{display:flex;gap:14px;align-items:center;padding:16px 18px;background:linear-gradient(90deg,#0b2a6f,#13398f);color:#fff}
+      .axwi{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:#d0102e}.axwarn b{display:block;font-size:16px;line-height:1.4}.axwarn small{display:block;margin-top:2px;color:#cdd8f5!important;font-size:13px}
+      .axidea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+      #abt a.axi{position:relative;display:grid!important;gap:8px;align-content:start;padding:20px!important;border-radius:16px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;text-decoration:none!important;box-shadow:0 8px 22px -16px rgba(11,42,111,.6);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+      #abt a.axi::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--g2),var(--r))}
+      #abt a.axi:hover{transform:translateY(-3px);border-color:var(--g2)!important;box-shadow:0 14px 28px -16px rgba(11,42,111,.7)}
+      .axi b{font-size:19px}.axd{color:var(--mute);font-size:14.5px;line-height:1.5}.axgo{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:800;font-size:14px;color:var(--fr)}
+      .axcrit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .axn{position:absolute;top:10px;inset-inline-end:16px;font:800 44px/1 Figtree,sans-serif;color:var(--g2);opacity:.12}
+      .axcta{margin-top:clamp(30px,4vw,44px);border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0b2a6f,#071a47);color:#fff}
+      .axcta>b{font-size:clamp(19px,2vw,24px)}.axcta div{display:flex;flex-wrap:wrap;gap:10px}
+      #abt .axcta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:26px;font-weight:700;text-decoration:none}#abt .axb1{background:#d0102e;color:#fff}#abt .axb2{border:2px solid #fff;color:#fff}
+      @media(max-width:760px){.axscene{grid-template-columns:minmax(0,1fr)}.axgap{height:56px;flex-direction:column}.axgap i{border-top:0;border-inline-start:2px dashed rgba(255,255,255,.55);width:0}.axprob,.axidea,.axcrit,.axrule{grid-template-columns:minmax(0,1fr)}.axrule>div+div{border-inline-start:0;border-top:1px solid var(--line)}}
       .abbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:26px;font-weight:700;text-decoration:none}.abbtn.hb1{background:var(--r);color:#fff}.abbtn.hb2{border:2px solid var(--g2);color:var(--g2)}
       @media(max-width:700px){.absteps,.abwho{grid-template-columns:minmax(0,1fr)}.abnum{grid-template-columns:repeat(2,minmax(0,1fr))}}
       .trole{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px}.trole span{display:flex;flex-wrap:wrap;gap:8px}.trole button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--g2);background:transparent;color:var(--g2);font-weight:700;cursor:pointer}.trole button.on{background:var(--g2);color:var(--bg)}.tfit{font-size:13px;font-weight:700;margin:2px 0 4px}.tfit.ok{color:light-dark(#1f7a4d,#6fd39b)}.tfit.no{color:light-dark(#b26a00,#f0b35a)}.tag.cert{background:light-dark(#e6f4ec,#163828);border-color:#9fd3b4;color:light-dark(#1f6b43,#a9e6c3)}
@@ -4366,9 +4390,9 @@
           requestAnimationFrame(step);
         }
 
-        /* About page: PS3 "Our Story" (lead's text, 6 Dec 2026), scannable cards */
+        /* About page: PS3 "Our Story" (lead's text, 6 Dec 2026), visual redesign */
         function drawAbout() {
-          const ico = (d) => `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+          const ico = (d, s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
           const I = {
             fac: '<path d="M3 20V10l5 3V10l5 3V6h7v14zM2 20h20"/>',
             grad: '<path d="m12 4 10 5-10 5L2 9zM6 11v5c3 2.5 9 2.5 12 0v-5"/>',
@@ -4379,45 +4403,67 @@
             app: '<path d="M12 3 4 6.5v5c0 4.4 3.4 8.3 8 9.5 4.6-1.2 8-5.1 8-9.5v-5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
             cre: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
             inn: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+            srch: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+            eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="m4 4 16 16"/>',
+            scat: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="5" width="7" height="6" rx="1.5"/><rect x="5" y="14" width="6" height="7" rx="1.5"/><rect x="15" y="15" width="5" height="5" rx="1.5"/>',
+            shield: '<path d="M12 3 4 6.5v5c0 4.4 3.4 8.3 8 9.5 4.6-1.2 8-5.1 8-9.5v-5z"/>',
+            warn: '<path d="M12 3 2 20h20zM12 10v4M12 17h.01"/>',
+            arr: '<path d="M5 12h14M13 6l6 6-6 6"/>',
           };
           const crit = [
             ["nov", T3("Kebaharuan", "Novelty", "新颖性"), T3("Aplikasi halal sedia ada menyemak sijil atau menyenaraikan restoran. Halal GeoTracker JS-SEZ dibina untuk pengambilan pekerja: syarikat bersijil dan bakat halal yang wajib mereka ambil, pada peta yang sama.", "Existing halal apps check certificates or list restaurants. Halal GeoTracker JS-SEZ is built for hiring: certified companies and the halal talent they must hire, on the same map.", "现有清真应用只查证书或列出餐厅。Halal GeoTracker JS-SEZ 专为招聘而建：认证企业与其必须聘用的清真人才，同在一张地图上。")],
             ["app", T3("Kebolehgunaan", "Applicability", "适用性"), T3("Memenuhi keperluan yang sudah wujud di bawah peraturan JAKIM. Perintis Johor Bahru dengan 50 hingga 100 syarikat dirancang, JHDC telah menyatakan minat secara lisan, dan prototaip sudah dalam talian.", "Meets a need that already exists under JAKIM's rules. A Johor Bahru pilot with 50 to 100 companies is planned, JHDC has expressed verbal interest, and a working prototype is already online.", "满足 JAKIM 规定下已经存在的需求。计划在新山试点 50 至 100 家企业，JHDC 已口头表达兴趣，可用原型已上线。")],
-            ["cre", T3("Kreativiti", "Creativity", "创意")
-              , T3("Kami ubah peraturan pematuhan menjadi alat padanan. Syarat staf halal tempatan menjadi sebab syarikat dan graduan Johor bertemu, jadi bakat yang dicipta pelaburan JS-SEZ kekal di Johor.", "We turned a compliance rule into a matching tool. The rule that halal staff be local becomes a reason for companies and Johor graduates to find each other, so the talent JS-SEZ investment creates stays in Johor.", "我们把合规规定变成匹配工具。清真人员须为本地人的规定，成为企业与柔佛毕业生相互找到的理由，让 JS-SEZ 投资所创造的人才留在柔佛。")],
-            ["inn", T3("Inovatif", "Innovative", "创新")
-              , T3("Satu platform menggabungkan data Direktori Halal JAKIM yang disahkan, carian bakat ikut daerah, pautan senarai kerja dan semakan jurang kemahiran. Kos alat percuma bawah RM150 sebulan, boleh diperluas dari Johor Bahru ke setiap daerah di Johor.", "One platform combines verified JAKIM directory data, a talent search by district, links to job listings and a skill-gap check. It runs on free tools for under RM150 a month and can expand from Johor Bahru to every district in Johor.", "一个平台结合经核实的 JAKIM 名录数据、按县区的人才搜索、职位链接和技能差距检查。使用免费工具，每月不到 RM150，可从新山扩展到柔佛各县。")],
+            ["cre", T3("Kreativiti", "Creativity", "创意"), T3("Kami ubah peraturan pematuhan menjadi alat padanan. Syarat staf halal tempatan menjadi sebab syarikat dan graduan Johor bertemu, jadi bakat yang dicipta pelaburan JS-SEZ kekal di Johor.", "We turned a compliance rule into a matching tool. The rule that halal staff be local becomes a reason for companies and Johor graduates to find each other, so the talent JS-SEZ investment creates stays in Johor.", "我们把合规规定变成匹配工具。清真人员须为本地人的规定，成为企业与柔佛毕业生相互找到的理由，让 JS-SEZ 投资所创造的人才留在柔佛。")],
+            ["inn", T3("Inovatif", "Innovative", "创新"), T3("Satu platform menggabungkan data Direktori Halal JAKIM yang disahkan, carian bakat ikut daerah, pautan senarai kerja dan semakan jurang kemahiran. Kos alat percuma bawah RM150 sebulan, boleh diperluas dari Johor Bahru ke setiap daerah di Johor.", "One platform combines verified JAKIM directory data, a talent search by district, links to job listings and a skill-gap check. It runs on free tools for under RM150 a month and can expand from Johor Bahru to every district in Johor.", "一个平台结合经核实的 JAKIM 名录数据、按县区的人才搜索、职位链接和技能差距检查。使用免费工具，每月不到 RM150，可从新山扩展到柔佛各县。")],
           ];
+          const prob = [
+            ["srch", T3("Pelabur", "Investors", "投资者"), T3("JS-SEZ membawa pelaburan halal ke Johor, tetapi tiada platform untuk pelabur, terutama pelabur asing, mencari bakat halal Johor.", "JS-SEZ is bringing halal investment into Johor, but no platform lets investors, especially foreign ones, find Johor's halal talent.", "JS-SEZ 正为柔佛带来清真投资，但没有平台让投资者（尤其是外国投资者）找到柔佛的清真人才。")],
+            ["eye", T3("Graduan", "Graduates", "毕业生"), T3("Graduan tidak nampak syarikat mana yang memerlukan mereka.", "Graduates can't see which companies need them.", "毕业生看不到哪些企业需要他们。")],
+            ["scat", T3("Kerja halal", "Halal jobs", "清真职位"), T3("Kerja halal bertaburan di portal kerja umum.", "Halal jobs are scattered across general job portals.", "清真职位分散在各个通用求职网站。")],
+          ];
+          const idea = [
+            ["#peta", "", "map", T3("Peta Halal", "Halal Map", "清真地图"), T3("Syarikat bersijil JAKIM di seluruh Johor: di mana kerja halal berada.", "JAKIM-certified companies across Johor: where the halal jobs are.", "全柔佛 JAKIM 认证企业：清真工作在哪里。")],
+            ["#bakat", "", "tal", T3("Bakat Halal", "Halal Talent", "清真人才"), T3("Syarikat cari Eksekutif, Penyelia dan Juruaudit Halal ikut daerah.", "Companies search by district for Halal Executives, Supervisors and Auditors.", "企业按县区寻找清真主管、督导和审核员。")],
+            ["#bakat", "kerja", "job", T3("Kerja Halal", "Halal Jobs", "清真工作"), T3("Graduan lihat kekosongan, syarikat berdekatan dan kemahiran yang masih diperlukan.", "Graduates see vacancies, nearby companies and the skills they still need.", "毕业生查看职位、附近企业及仍需的技能。")],
+          ];
+          const open = T3("Buka", "Open", "打开");
           document.getElementById("abt").innerHTML = `
-          <p class="abk">${T3("PS3 · Bakat untuk Industri JS-SEZ", "PS3 · Talent for JS-SEZ Industries", "PS3 · JS-SEZ 产业人才")}</p>
-          <h2>${T3("Kisah Kami", "Our Story", "我们的故事")}</h2>
-          <div class="abscene card">
-            <span class="abtag">${T3("Contoh ilustrasi", "Illustrative example", "示例情景")}</span>
-            <div class="absc2">
-              <div>${ico(I.fac)}<p>${T3("Pengurus kilang baharu di Johor sedia memohon pensijilan halal, lalu mendapati syarikat mesti ada Eksekutif Halal Muslim warganegara Malaysia.", "A factory manager at a new Johor plant is ready to apply for halal certification and finds out the company must have a Muslim Malaysian Halal Executive.", "柔佛一家新工厂的经理准备申请清真认证，才发现公司必须有一名马来西亚穆斯林清真主管。")}</p></div>
-              <div class="abvs" aria-hidden="true">?</div>
-              <div>${ico(I.grad)}<p>${T3("Beberapa kilometer dari situ, graduan Johor dengan latihan yang tepat sudah berminggu-minggu di portal kerja, tetapi tidak pernah melihat syarikat ini.", "A few kilometres away, a Johor graduate with exactly that training has spent weeks on job boards without ever seeing this company.", "几公里外，一名受过对口培训的柔佛毕业生在求职网站上找了几个星期，却从未看到这家公司。")}</p></div>
+          <div class="axhero">
+            <p class="axkick">${T3("PS3 · Bakat untuk Industri JS-SEZ", "PS3 · Talent for JS-SEZ Industries", "PS3 · JS-SEZ 产业人才")}</p>
+            <h2>${T3("Kisah Kami", "Our Story", "我们的故事")}</h2>
+            <span class="axtag">${T3("Contoh ilustrasi", "Illustrative example", "示例情景")}</span>
+            <div class="axscene">
+              <div class="axp"><span class="axav">${ico(I.fac, 30)}</span><b>${T3("Pengurus kilang", "Factory manager", "工厂经理")}</b><p>${T3("Pengurus kilang baharu di Johor sedia memohon pensijilan halal, lalu mendapati syarikat mesti ada Eksekutif Halal Muslim warganegara Malaysia.", "A factory manager at a new Johor plant is ready to apply for halal certification and finds out the company must have a Muslim Malaysian Halal Executive.", "柔佛一家新工厂的经理准备申请清真认证，才发现公司必须有一名马来西亚穆斯林清真主管。")}</p></div>
+              <div class="axgap" aria-hidden="true"><i></i><span>?</span><i></i></div>
+              <div class="axp g"><span class="axav">${ico(I.grad, 30)}</span><b>${T3("Graduan Johor", "Johor graduate", "柔佛毕业生")}</b><p>${T3("Beberapa kilometer dari situ, graduan Johor dengan latihan yang tepat sudah berminggu-minggu di portal kerja, tetapi tidak pernah melihat syarikat ini.", "A few kilometres away, a Johor graduate with exactly that training has spent weeks on job boards without ever seeing this company.", "几公里外，一名受过对口培训的柔佛毕业生在求职网站上找了几个星期，却从未看到这家公司。")}</p></div>
             </div>
-            <p class="abpunch">${T3("Mereka saling memerlukan, tetapi tidak dapat mencari satu sama lain. <b>Halal GeoTracker JS-SEZ menghubungkan mereka.</b>", "The company needs the graduate, but neither can find the other. <b>Halal GeoTracker JS-SEZ connects them.</b>", "企业需要这名毕业生，但双方都找不到对方。<b>Halal GeoTracker JS-SEZ 把他们连接起来。</b>")}</p>
+            <p class="axpunch">${T3("Mereka saling memerlukan, tetapi tidak dapat mencari satu sama lain. <b>Halal GeoTracker JS-SEZ menghubungkan mereka.</b>", "The company needs the graduate, but neither can find the other. <b>Halal GeoTracker JS-SEZ connects them.</b>", "企业需要这名毕业生，但双方都找不到对方。<b>Halal GeoTracker JS-SEZ 把他们连接起来。</b>")}</p>
           </div>
-          <h3 class="sech">${T3("Masalah", "The problem", "问题")}</h3>
-          <p class="abq">${T3("JS-SEZ membawa pelaburan halal ke Johor, tetapi tiada platform untuk pelabur, terutama pelabur asing, mencari bakat halal Johor. Graduan juga tidak nampak syarikat mana yang memerlukan mereka. Kerja halal bertaburan di portal kerja umum.", "JS-SEZ is bringing halal investment into Johor, but no platform lets investors, especially foreign ones, find Johor's halal talent. Graduates can't see which companies need them. Halal jobs are scattered across general job portals.", "JS-SEZ 正为柔佛带来清真投资，但没有平台让投资者（尤其是外国投资者）找到柔佛的清真人才。毕业生也看不到哪些企业需要他们。清真职位分散在各个通用求职网站。")}</p>
-          <h3 class="sech">${T3("Ini keperluan undang-undang", "This is a legal requirement", "这是法定要求")}</h3>
-          <div class="abrule">
-            <div><b>${T3("Sederhana & besar", "Medium & large", "中大型企业")}</b><span>${T3("Eksekutif Halal + audit halal dalaman", "Halal Executive + internal halal audits", "清真主管 + 内部清真审核")}</span></div>
-            <div><b>${T3("Kecil", "Small", "小型企业")}</b><span>${T3("Penyelia Halal", "Halal Supervisor", "清真督导")}</span></div>
-            <div class="hl"><b>${T3("Eksekutif Halal", "Halal Executive", "清真主管")}</b><span>${T3("mesti Muslim warganegara Malaysia", "must be a Muslim Malaysian citizen", "须为马来西亚穆斯林公民")}</span></div>
+
+          <p class="axsec"><span>01</span>${T3("Masalah", "The problem", "问题")}</p>
+          <div class="axprob">${prob.map(([i, h, t]) => `<div><span class="axic r">${ico(I[i], 22)}</span><b>${h}</b><p>${t}</p></div>`).join("")}</div>
+
+          <p class="axsec"><span>02</span>${T3("Ini keperluan undang-undang", "This is a legal requirement", "这是法定要求")}</p>
+          <div class="axlaw">
+            <div class="axrule">
+              <div><small>${T3("Syarikat sederhana & besar", "Medium & large companies", "中大型企业")}</small><b>${T3("Eksekutif Halal + audit halal dalaman", "Halal Executive + internal halal audits", "清真主管 + 内部清真审核")}</b></div>
+              <div><small>${T3("Syarikat kecil", "Small companies", "小型企业")}</small><b>${T3("Penyelia Halal", "Halal Supervisor", "清真督导")}</b></div>
+              <div class="hl"><small>${T3("Eksekutif Halal", "Halal Executive", "清真主管")}</small><b>${T3("mesti Muslim warganegara Malaysia", "must be a Muslim Malaysian citizen", "须为马来西亚穆斯林公民")}</b></div>
+            </div>
+            <div class="axwarn"><span class="axwi">${ico(I.warn, 24)}</span><div><b>${T3("Tanpa staf halal yang diwajibkan, syarikat tidak dapat memenuhi syarat pensijilan JAKIM.", "Without the required halal staff, a company cannot meet JAKIM's certification requirements.", "没有规定的清真人员，企业就无法满足 JAKIM 的认证要求。")}</b><small>MPPHM 2020, ${T3("Prosedur", "Procedure", "第")} 18(1)(f)${L === "zh" ? "程序" : ""}; MHMS 2020, 5(3)–5(5)</small></div></div>
           </div>
-          <p class="abwarn">${T3("Tanpa staf halal yang diwajibkan, syarikat tidak dapat memenuhi syarat pensijilan JAKIM.", "Without the required halal staff, a company cannot meet JAKIM's certification requirements.", "没有规定的清真人员，企业就无法满足 JAKIM 的认证要求。")} <span class="s">MPPHM 2020, ${T3("Prosedur", "Procedure", "第")} 18(1)(f)${L === "zh" ? "程序" : ""}; MHMS 2020, 5(3)–5(5)</span></p>
-          <h3 class="sech">${T3("Idea: satu peta untuk ekosistem halal Johor", "The idea: one map for Johor's halal ecosystem", "方案：一张柔佛清真生态地图")}</h3>
-          <div class="abg3">
-            <a class="card abc lnk" href="#peta">${ico(I.map)}<b>${T3("Peta Halal", "Halal Map", "清真地图")}</b><span>${T3("Syarikat bersijil JAKIM di seluruh Johor: di mana kerja halal berada.", "JAKIM-certified companies across Johor: where the halal jobs are.", "全柔佛 JAKIM 认证企业：清真工作在哪里。")}</span></a>
-            <a class="card abc lnk" href="#bakat">${ico(I.tal)}<b>${T3("Bakat Halal", "Halal Talent", "清真人才")}</b><span>${T3("Syarikat cari Eksekutif, Penyelia dan Juruaudit Halal ikut daerah.", "Companies search by district for Halal Executives, Supervisors and Auditors.", "企业按县区寻找清真主管、督导和审核员。")}</span></a>
-            <a class="card abc lnk" href="#bakat" data-bk="kerja">${ico(I.job)}<b>${T3("Kerja Halal", "Halal Jobs", "清真工作")}</b><span>${T3("Graduan lihat kekosongan, syarikat berdekatan dan kemahiran yang masih diperlukan.", "Graduates see vacancies, nearby companies and the skills they still need.", "毕业生查看职位、附近企业及仍需的技能。")}</span></a>
+
+          <p class="axsec"><span>03</span>${T3("Idea: satu peta untuk ekosistem halal Johor", "The idea: one map for Johor's halal ecosystem", "方案：一张柔佛清真生态地图")}</p>
+          <div class="axidea">${idea.map(([h, bk, i, t, d]) => `<a class="axi" href="${h}"${bk ? ` data-bk="${bk}"` : ""}><span class="axic">${ico(I[i], 24)}</span><b>${t}</b><span class="axd">${d}</span><span class="axgo">${open} ${ico(I.arr, 16)}</span></a>`).join("")}</div>
+
+          <p class="axsec"><span>04</span>${T3("Kenapa ia menonjol", "Why it stands out", "亮点")}</p>
+          <div class="axcrit">${crit.map(([i, h, t], k) => `<div><span class="axn">0${k + 1}</span><span class="axic r">${ico(I[i], 22)}</span><b>${h}</b><p>${t}</p></div>`).join("")}</div>
+
+          <div class="axcta">
+            <b>${T3("Mulakan sekarang", "Start now", "立即开始")}</b>
+            <div><a class="axb1" href="#bakat">${T3("Cari Bakat Halal", "Find Halal Talent", "寻找清真人才")} →</a><a class="axb2" href="#peta">${T3("Buka Peta Halal", "Open the Halal Map", "打开清真地图")}</a></div>
           </div>
-          <div class="abcrit">${crit.map(([i, h, t]) => `<div class="card">${ico(I[i])}<b>${h}</b><p>${t}</p></div>`).join("")}</div>
-          <div class="heroB" style="justify-content:flex-start"><a class="hb1 abbtn" href="#bakat">${T3("Cari Bakat Halal", "Find Halal Talent", "寻找清真人才")} →</a><a class="hb2 abbtn" href="#peta">${T3("Buka Peta Halal", "Open the Halal Map", "打开清真地图")}</a></div>
-          <p class="s" style="margin-top:18px">${T3("Data: Direktori Halal JAKIM · UTM CFiRST · Johor Innovation Challenge 2026", "Data: JAKIM Halal Directory · UTM CFiRST · Johor Innovation Challenge 2026", "数据：JAKIM 清真名录 · UTM CFiRST · 2026 柔佛创新挑战赛")}</p>`;
+          <p class="s" style="margin-top:14px">${T3("Data: Direktori Halal JAKIM · UTM CFiRST · Johor Innovation Challenge 2026", "Data: JAKIM Halal Directory · UTM CFiRST · Johor Innovation Challenge 2026", "数据：JAKIM 清真名录 · UTM CFiRST · 2026 柔佛创新挑战赛")}</p>`;
         }
         document.getElementById("abt").addEventListener("click", (e) => {
           const a = e.target.closest("[data-bk]");
