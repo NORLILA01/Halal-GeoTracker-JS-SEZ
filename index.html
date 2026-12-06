@@ -123,7 +123,7 @@
       .axgap{display:flex;align-items:center;justify-content:center}.axgap i{flex:1;border-top:2px dashed rgba(255,255,255,.55)}
       .axgap span{width:46px;height:46px;flex:none;border-radius:50%;background:#d0102e;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 0 0 6px rgba(208,16,46,.3);animation:axpulse 2.2s ease-in-out infinite}
       @keyframes axpulse{50%{box-shadow:0 0 0 12px rgba(208,16,46,0)}}@media(prefers-reduced-motion:reduce){.axgap span{animation:none}}
-      .axpunch{margin:22px 0 0;font-size:clamp(17px,1.8vw,21px);line-height:1.45;text-align:center}.axpunch b{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:8px;background:#d0102e;color:#fff}
+      .axpunch{margin:26px auto 0;max-width:none!important;font-size:clamp(17px,1.8vw,21px);line-height:1.45;text-align:center}.axpunch b{display:table;margin:14px auto 0;padding:4px 14px;border-radius:8px;background:#d0102e;color:#fff}
       .axsec{display:flex;align-items:center;gap:12px;margin:clamp(34px,4vw,48px) 0 16px;font:800 clamp(21px,2.2vw,26px)/1.2 Figtree,sans-serif;color:var(--ink)}
       .axsec span{font-size:13px;letter-spacing:.06em;color:#fff;background:var(--r);border-radius:8px;padding:4px 8px}
       .axic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:light-dark(#e8eefc,#1a2a55);color:var(--g2)}.axic.r{background:light-dark(#ffe9ec,#3a1424);color:var(--fr)}
@@ -137,10 +137,10 @@
       .axwarn{display:flex;gap:14px;align-items:center;padding:16px 18px;background:linear-gradient(90deg,#0b2a6f,#13398f);color:#fff}
       .axwi{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:#d0102e}.axwarn b{display:block;font-size:16px;line-height:1.4}.axwarn small{display:block;margin-top:2px;color:#cdd8f5!important;font-size:13px}
       .axidea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-      #abt a.axi{position:relative;display:grid!important;gap:8px;align-content:start;padding:20px!important;border-radius:16px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;text-decoration:none!important;box-shadow:0 8px 22px -16px rgba(11,42,111,.6);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+      #abt a.axi{position:relative;display:flex!important;flex-direction:column;gap:8px;padding:20px!important;border-radius:16px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;text-decoration:none!important;box-shadow:0 8px 22px -16px rgba(11,42,111,.6);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
       #abt a.axi::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--g2),var(--r))}
       #abt a.axi:hover{transform:translateY(-3px);border-color:var(--g2)!important;box-shadow:0 14px 28px -16px rgba(11,42,111,.7)}
-      .axi b{font-size:19px}.axd{color:var(--mute);font-size:14.5px;line-height:1.5}.axgo{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:800;font-size:14px;color:var(--fr)}
+      .axi b{font-size:19px}.axd{color:var(--mute);font-size:14.5px;line-height:1.5}.axgo{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;font-weight:800;font-size:14px;color:var(--fr)}
       .axcrit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
       .axn{position:absolute;top:10px;inset-inline-end:16px;font:800 44px/1 Figtree,sans-serif;color:var(--g2);opacity:.12}
       .axcta{margin-top:clamp(30px,4vw,44px);border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0b2a6f,#071a47);color:#fff}
@@ -203,7 +203,7 @@
       .sdgl li{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px}
       .sdgl img{flex:none;width:88px;height:88px;border-radius:0;filter:none;box-shadow:none;object-fit:contain}.sdgl p{margin:0;font-size:14.5px;line-height:1.45}
       .sdgn{text-align:center;margin:12px auto 0;max-width:80ch}
-      .kurlinks{margin-top:18px}.kurlinks>h4{margin:0 0 10px;font-size:17px}
+      .kurlinks{margin-top:0}.kurlinks>.sech{margin:clamp(40px,4.4vw,56px) 0 16px}
       .provs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
       .prov{display:flex;flex-direction:column;gap:8px;padding:0 0 16px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:inherit;text-decoration:none;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
       .prov:hover{border-color:var(--g2);box-shadow:0 6px 18px light-dark(#0b2a6f1f,#0006);transform:translateY(-2px)}
@@ -286,7 +286,7 @@
       .navmenu button{display:flex;align-items:center;gap:10px;border:0;border-radius:var(--rad-s);text-align:start;font-weight:600;font-size:14.5px;min-height:44px;padding:8px 12px;color:var(--ink)}
       .navmenu button:hover,.navmenu button:focus-visible{background:var(--card)}.navmenu svg{flex:none;color:var(--g2)}
       @media(prefers-reduced-motion:no-preference){.navmenu:not([hidden]){animation:popIn .16s ease-out both;transform-origin:top left}}
-      .navmenu button.on{color:var(--ink);font-weight:700}
+      .navmenu button.on{color:var(--fr)!important;font-weight:700;background:light-dark(#ffe9ec,#3a1424)!important;box-shadow:inset 3px 0 0 var(--r)}.navmenu button.on svg{color:var(--fr)}
       @media(min-width:701px) and (max-width:1600px){nav .links a{padding-inline:7px}.hasmenu{gap:4px}}
       .bkhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 24px}.bkhead>div:first-child{flex:1 1 320px}
       .bksw{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--pill);background:var(--card);margin-top:6px}
@@ -323,7 +323,7 @@
       @media(max-width:600px){.invjump{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}.invjump::-webkit-scrollbar{display:none}.invjump button{flex:none;padding:6px 10px;font-size:12.5px;white-space:nowrap}#invList b{flex:none}#invList a{flex:none;width:auto;min-width:0;padding:0 18px}}
       #steps{gap:0}#steps .step{position:relative;padding:8px 10px 20px;margin:0 -10px;--c:var(--g)}#steps .step:nth-child(even){--c:#d0102e}#steps .step:before{position:relative;z-index:1;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent);box-sizing:border-box}#steps .step:not(:last-child):after{content:"";position:absolute;left:30px;top:30px;height:100%;width:4px;border-radius:2px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 35%,var(--line)))}#steps .step:hover{transform:none}
       .botfab,.botsheet,.botscrim{display:none}
-      @media(max-width:700px){body:has(#pelabur.on) .botfab{display:flex}#botCard:not(.insheet){display:none}.invside{gap:0}.botfab{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 10px));display:flex;align-items:center;gap:8px;min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}.botfab img{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#dfe6f7}.botsay{position:relative;max-width:180px;padding:8px 12px;border-radius:14px;background:#fff;color:#0b1a3a;font-size:13px;font-weight:600;line-height:1.3;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.3)}.botsay b{display:block;color:#d0102e}.botsay:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#fff}.botfab.seen0 .botsay{display:none}.botfab.seen .botsay{animation:botSayOut .3s ease-in both;pointer-events:none}@keyframes botSayOut{to{opacity:0;transform:translateX(12px) scale(.7);visibility:hidden}}@media(prefers-reduced-motion:no-preference){.botsay{animation:botSay .5s .6s cubic-bezier(.34,1.56,.64,1) both;transform-origin:right center}@keyframes botSay{from{opacity:0;transform:scale(.6)}}}.botfab:active img{transform:scale(.94)}.botfab{transition:opacity .3s ease,transform .3s ease}.botfab[aria-expanded=true]{opacity:0;transform:translateY(10px);pointer-events:none}.botsheet:not([hidden]){display:block;position:fixed;z-index:42;left:0;right:0;bottom:0;height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.4);padding:10px 10px max(10px,env(safe-area-inset-bottom))}.botsheet #botCard{margin:0;border:0;padding-top:6px}.botscrim:not([hidden]){display:block;position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.5)}.botx{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}@media(prefers-reduced-motion:no-preference){.botsheet:not([hidden]){animation:botUp .32s cubic-bezier(.2,.8,.2,1) both}.botscrim:not([hidden]){animation:fadeIn .25s both}@keyframes botUp{from{transform:translateY(100%)}}.botsheet.out{animation:botDown .26s ease-in both}.botscrim.out{animation:fadeOut .26s both}@keyframes botDown{to{transform:translateY(100%)}}@keyframes fadeOut{to{opacity:0}}@keyframes fadeIn{from{opacity:0}}}}
+      @media(max-width:700px){body:has(#pelabur.on) .botfab,body:has(#peta.on) .botfab{display:flex}#botCard:not(.insheet){display:none}.invside{gap:0}.botfab{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 10px));display:flex;align-items:center;gap:8px;min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}.botfab img{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#dfe6f7}.botsay{position:relative;max-width:180px;padding:8px 12px;border-radius:14px;background:#fff;color:#0b1a3a;font-size:13px;font-weight:600;line-height:1.3;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.3)}.botsay b{display:block;color:#d0102e}.botsay:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#fff}.botfab.seen0 .botsay{display:none}.botfab.seen .botsay{animation:botSayOut .3s ease-in both;pointer-events:none}@keyframes botSayOut{to{opacity:0;transform:translateX(12px) scale(.7);visibility:hidden}}@media(prefers-reduced-motion:no-preference){.botsay{animation:botSay .5s .6s cubic-bezier(.34,1.56,.64,1) both;transform-origin:right center}@keyframes botSay{from{opacity:0;transform:scale(.6)}}}.botfab:active img{transform:scale(.94)}.botfab{transition:opacity .3s ease,transform .3s ease}.botfab[aria-expanded=true]{opacity:0;transform:translateY(10px);pointer-events:none}.botsheet:not([hidden]){display:block;position:fixed;z-index:42;left:0;right:0;bottom:0;height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.4);padding:10px 10px max(10px,env(safe-area-inset-bottom))}.botsheet #botCard{margin:0;border:0;padding-top:6px}.botscrim:not([hidden]){display:block;position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.5)}.botx{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}@media(prefers-reduced-motion:no-preference){.botsheet:not([hidden]){animation:botUp .32s cubic-bezier(.2,.8,.2,1) both}.botscrim:not([hidden]){animation:fadeIn .25s both}@keyframes botUp{from{transform:translateY(100%)}}.botsheet.out{animation:botDown .26s ease-in both}.botscrim.out{animation:fadeOut .26s both}@keyframes botDown{to{transform:translateY(100%)}}@keyframes fadeOut{to{opacity:0}}@keyframes fadeIn{from{opacity:0}}}}
       .invside{display:grid;gap:20px;min-width:0}.invside .invtalk{margin-top:0}#pelabur .invlist{margin-top:28px}
       .invlist{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 16px}.invlist b{flex:1 1 220px;min-width:0}
       @media(max-width:600px){.invlist{flex-direction:column;align-items:flex-start;padding:14px 0}}
@@ -477,6 +477,96 @@
       .botfig{flex:none;width:clamp(128px,34%,170px);margin:0;text-align:center}.botfig img{display:block;width:100%;height:auto;border-radius:14px}
       .botfig figcaption{display:grid;gap:1px;margin-top:6px;font-size:11.5px;line-height:1.3;color:var(--mute)}.botfig figcaption span:first-child{color:var(--ink);font-weight:700}
       @media(max-width:420px){.bothead{flex-direction:column-reverse;align-items:stretch}.botfig{width:min(220px,70%);margin:0 auto}}
+      /* Smaller assistant picture (6 Dec 2026): it took too much room, most of all under the Halal Map */
+      .botfig{width:clamp(96px,26%,132px)}.mapbot .botfig{width:clamp(84px,18%,112px)}.mapbot .botfig figcaption{display:none}
+      @media(max-width:420px){.botfig{width:min(140px,46%)}}
+      /* Top bar (701-1099px): fade whichever edge has more links to scroll to (6 Dec 2026) */
+      @property --fdl{syntax:"<length>";inherits:false;initial-value:0px}@property --fdr{syntax:"<length>";inherits:false;initial-value:0px}
+      @media(min-width:701px){.links{--fdl:0px;--fdr:0px;transition:--fdl .25s ease,--fdr .25s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fdl),#000 calc(100% - var(--fdr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fdl),#000 calc(100% - var(--fdr)),transparent)}.links.fl{--fdl:40px}.links.fr{--fdr:56px}}
+      /* Smooth switch between top bar and sidebar when the window crosses 1100px */
+      @keyframes navTop{from{opacity:0;transform:translateY(-10px)}}@keyframes navSide{from{opacity:0;transform:translateX(-18px)}}@keyframes navMain{from{opacity:.35}}
+      body.navswap nav{animation:navTop .38s cubic-bezier(.2,.8,.2,1)}body.navswap main{animation:navMain .38s ease}
+      @media(min-width:1100px){body.navswap:not(.home) nav{animation-name:navSide}}
+      @media(prefers-reduced-motion:reduce){body.navswap nav,body.navswap main{animation:none}}
+      /* About, 6 Dec 2026: CTA buttons fill their row once they wrap; longer gap connector on phones */
+      #abt .axcta div{flex:0 1 auto}#abt .axcta div a{flex:1 1 auto;justify-content:center}
+      @media(max-width:760px){.axgap{height:116px}}
+      /* TRIAL (awaiting approval): "connect" animation in Our Story, using the logo mark */
+      @media(min-width:761px){.axscene{grid-template-columns:1fr 140px 1fr}}
+      .axreset,.axreset *,.axreset *::before,.axreset *::after{transition:none!important;animation:none!important}
+      .axgap span{position:relative;z-index:2}.axgap span b{transition:opacity .3s ease 2.05s,transform .45s ease 2.05s}
+      .axgap span .axlogo{position:absolute;inset:-4px;width:54px;height:54px;border-radius:50%;background:transparent;opacity:0;transform:scale(.3) rotate(-120deg);transition:opacity .4s ease 2.2s,transform .8s cubic-bezier(.3,1.4,.5,1) 2.2s;overflow:hidden!important}
+      .axgap i{position:relative}
+      .axgap i::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;border-radius:2px;background:#ff4d6a;transform:scaleX(0);transition:transform 2.2s cubic-bezier(.45,0,.3,1)}
+      .axgap i:first-child::before{transform-origin:left}.axgap i:last-child::before{transform-origin:right}
+      .axhero.go .axgap i::before{transform:scaleX(1)}
+      .axhero.go .axgap span b{opacity:0;transform:scale(.2) rotate(120deg)}
+      .axhero.go .axgap span .axlogo{opacity:1;transform:none}
+      /* v2: the logo acts out "from where you are to where you're needed": route draws dot to pin, pin drops, one ripple */
+      .axlogo .lg-dash{stroke-width:6.2;stroke-dasharray:8 9}@media(max-width:760px){.axlogo .lg-dash{stroke-width:4.2;stroke-dasharray:7 11}}
+      .axlogo .lg-ring{stroke:#fff;stroke-width:7}.axlogo .lg-dot{fill:#fff}.axlogo .lg-lines{stroke:#8fa2d6;stroke-width:3}
+            .axgap span::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
+      .axhero.go .axgap span::after{animation:axripple 1.1s ease-out 4.5s}
+      @keyframes axripple{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+      .axhero.go .axgap i::after{content:"";position:absolute;left:0;top:-8px;width:100%;height:14px;pointer-events:none;will-change:transform,opacity;background:radial-gradient(circle at calc(100% - 7px) 50%,#fff 0 2.6px,rgba(255,255,255,.5) 3.4px,rgba(255,255,255,0) 6.5px);animation:axflowL 2.4s cubic-bezier(.45,0,.55,1) 4.6s infinite both}
+      .axhero.go .axgap i:last-child::after{background:radial-gradient(circle at 7px 50%,#fff 0 2.6px,rgba(255,255,255,.5) 3.4px,rgba(255,255,255,0) 6.5px);animation-name:axflowR}
+      /* each time a white dot arrives: the same white ripple as the one when the pin lands */
+      .axgap span::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
+      .axhero.go .axgap span{animation:none;box-shadow:0 0 0 0 rgba(208,16,46,0);transition:box-shadow .4s ease 2.2s}
+      .axhero.go .axgap span::before{animation:axrippleLoop 2.4s linear 6.8s infinite}
+      @keyframes axrippleLoop{0%{opacity:.8;transform:scale(1);animation-timing-function:ease-out}46%,100%{opacity:0;transform:scale(1.9)}}
+      @keyframes axflowL{from{transform:translateX(-100%);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(0);opacity:0}}
+      @keyframes axflowR{from{transform:translateX(100%);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(0);opacity:0}}
+      .axhero.go .axpunch b{animation:axhl .9s ease 4.3s}
+      @keyframes axhl{40%{transform:scale(1.07);box-shadow:0 0 0 8px rgba(208,16,46,.25)}}
+      @media(max-width:760px){.axgap i::before{left:-2px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0)}.axgap i:first-child::before{transform-origin:top}.axgap i:last-child::before{transform-origin:bottom}.axhero.go .axgap i::before{transform:scaleY(1)}
+       .axhero.go .axgap i::after{top:0;left:-8px;width:14px;height:100%;background:radial-gradient(circle at 50% calc(100% - 7px),#fff 0 2.6px,rgba(255,255,255,.5) 3.4px,rgba(255,255,255,0) 6.5px);animation-name:axflowD}.axhero.go .axgap i:last-child::after{background:radial-gradient(circle at 50% 7px,#fff 0 2.6px,rgba(255,255,255,.5) 3.4px,rgba(255,255,255,0) 6.5px);animation-name:axflowU}
+       @keyframes axflowD{from{transform:translateY(-100%);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateY(0);opacity:0}}@keyframes axflowU{from{transform:translateY(100%);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateY(0);opacity:0}}}
+      @media(prefers-reduced-motion:reduce){.axgap *,.axgap i::before,.axgap i::after,.axpunch b{transition:none!important;animation:none!important}}
+      /* Assistant: same compact look on Halal Map and Investor Gateway; the "virtual halal officer" line sits under the title */
+      .botfig,.mapbot .botfig{width:clamp(84px,18%,112px)}.botfig figcaption{display:none}
+      .botrole{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--fr)}
+      @media(max-width:420px){.botfig{width:min(112px,40%)}}
+      /* Investor Gateway: outlined "Talk to us" button */
+      .invtalk .tbtn{background:transparent!important;color:var(--fr)!important;border:2px solid var(--fr)!important;box-shadow:none!important;padding:0 18px!important}.invtalk .tbtn:hover{background:color-mix(in srgb,var(--fr) 10%,transparent)!important}
+      /* Phones: bigger jump pills, and fade the edge that has more pills off screen */
+      @media(max-width:600px){.invjump button{padding:9px 15px;font-size:14px}
+       .invjump{--fdl:0px;--fdr:0px;transition:--fdl .25s ease,--fdr .25s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fdl),#000 calc(100% - var(--fdr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fdl),#000 calc(100% - var(--fdr)),transparent)}.invjump.fl{--fdl:28px}.invjump.fr{--fdr:44px}}
+      @media(max-width:700px){#peta .ctl,#skim .ctl{padding:20px 14px 14px}}
+      /* About: Open links and CTA buttons animate on hover */
+      #abt .axgo svg{transition:transform .25s ease}#abt a.axi:hover .axgo svg,#abt a.axi:focus-visible .axgo svg{transform:translateX(5px)}
+      #abt a.axi:hover .axgo,#abt a.axi:focus-visible .axgo{animation:breathe 1.6s ease-in-out infinite}
+      #abt .axcta a{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+      #abt .axcta a:hover,#abt .axcta a:focus-visible{animation:breathe 1.6s ease-in-out infinite}#abt .axb1:hover{box-shadow:0 8px 22px rgba(208,16,46,.45)}#abt .axb2:hover{background:rgba(255,255,255,.12)}
+      @media(prefers-reduced-motion:reduce){#abt .axgo,#abt .axcta a{animation:none!important}}
+      /* Phone: section-aware "Try asking" bubble on the assistant button (overrides the one-time intro bubble's hidden state) */
+      .botfab.ask .botsay{display:block!important;visibility:visible;animation:botSay .45s cubic-bezier(.34,1.56,.64,1) both!important;pointer-events:auto;max-width:min(210px,calc(100vw - 110px))}.botfab.ask.asko .botsay{animation:botSayOut .3s ease-in both!important}
+      @media(prefers-reduced-motion:reduce){.botfab.ask .botsay{animation:none!important}}
+      /* Halal Map filters on tablets/computers: both dropdowns share all the free width; Hide Gaps keeps its own size */
+      @media(min-width:701px){#peta .ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important}#peta .ctl>.nearbtn{grid-column:1/-1}}
+      /* Narrowest phones: Check Halal Certificate filters one per row, so the dropdown text is not cut off */
+      @media(max-width:420px){#skim .ctl{grid-template-columns:minmax(0,1fr)!important}}
+      /* Phones: "I need a" role pills as an even 2-column grid, Mandarin toggle full width */
+      @media(max-width:600px){.trole{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.trole span{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+       .trole button,.trole .tzh{width:100%;min-height:44px;padding:6px 10px;line-height:1.2;text-align:center;white-space:normal}}
+      /* Johor Halal Development Plan tiles: keep the float on hover, no hover box */
+      .pkgrid .pk{transition:transform .25s ease}.pkgrid .pk:hover{background:transparent!important;transform:translateY(-4px)}@media(prefers-reduced-motion:reduce){.pkgrid .pk:hover{transform:none}}
+      /* Why Invest in the JS-SEZ: 3 + 2 on wide screens instead of 4 + 1 */
+      @media(min-width:1100px){.invwhy{grid-template-columns:repeat(6,minmax(0,1fr))}.invwhy>.wi{grid-column:span 2}.invwhy>.wi:nth-child(n+4){grid-column:span 3}}
+      /* Investor Gateway: "Is your company looking for investors?" as a call-to-action band below the 6 steps */
+      #pelabur .invlist{position:relative;overflow:hidden;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:34px;padding:22px 24px;border:0;border-radius:18px;color:#fff;background:radial-gradient(circle at 90% 10%,rgba(208,16,46,.45),transparent 45%),linear-gradient(135deg,#0b2a6f,#071a47);box-shadow:0 18px 40px -20px rgba(11,42,111,.7)}
+      #pelabur .invlist b{flex:1 1 260px;font-size:clamp(18px,1.8vw,22px);line-height:1.3;color:#fff}
+      #pelabur .invlist .lbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:26px;background:#d0102e;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+      #pelabur .invlist .lbtn:hover,#pelabur .invlist .lbtn:focus-visible{animation:breathe 1.6s ease-in-out infinite;box-shadow:0 8px 22px rgba(208,16,46,.5)}
+      @media(max-width:600px){#pelabur .invlist{flex-direction:column;align-items:stretch;padding:20px 18px}#pelabur .invlist b{flex:none}#pelabur .invlist .lbtn{width:100%}}
+      @media(prefers-reduced-motion:reduce){#pelabur .invlist .lbtn{animation:none!important}}
+      /* No assistant button or bubble on the home page (the last page's .on class stays set while home is shown) */
+      body.home .botfab,body.home .botsheet,body.home .botscrim{display:none!important}
+      /* Halal Assistant: hide Botpress's file-name citation chips and "Used N sources" list (internal file names);
+         answers already end with a readable "Source:" line */
+      #edge-chat .vdk-edge-cite-pill,#edge-chat .vdk-edge-sources{display:none!important}
+      /* Map legend: 2 columns on large screens */
+      @media(min-width:1100px){#legend ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}}
       .botnote{margin:10px 0 0;font-size:12.5px;line-height:1.5}
       :where(select,input,textarea):where(:not(#edge-chat *)):focus{outline:2.5px solid var(--fr);outline-offset:1px;border-color:transparent}
       .leaflet-gap-pane{transition:opacity .4s ease}.nogaps .leaflet-gap-pane{opacity:0;pointer-events:none}
@@ -557,7 +647,7 @@
       .hstats span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
       @media(max-width:600px){.hstats{gap:8px}.hstats div{padding:14px 6px 12px}.hstats span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}}
       /* Phone: the Halal Assistant button belongs to Investor Gateway only (a later .botfab rule had made it show everywhere) */
-      @media(max-width:700px){body:not(:has(#pelabur.on)) .botfab{display:none}}
+      @media(max-width:700px){body:not(:has(#pelabur.on)):not(:has(#peta.on)) .botfab{display:none}}
       /* Consistent type scale across pages */
       main h2:not(.tlband h2){font-size:clamp(26px,2.4vw,34px);font-weight:800;line-height:1.15}
       main .lead{font-size:clamp(16px,1.3vw,19px)}#pelabur .lead{font-size:clamp(16px,1.3vw,19px)}
@@ -573,7 +663,7 @@
       .invjobs .ij{flex:1 1 160px;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border-radius:14px;background:light-dark(#fff,rgba(255,255,255,.04));border:1px solid light-dark(rgba(208,16,46,.18),rgba(240,90,110,.2))}
       .invjobs .ij b{font-size:34px}.invjobs .ar{align-self:center}.invjobs{align-items:stretch}.invjobs .ij{justify-content:flex-start}.invjobs p,.invjobs .btnj{align-self:center}
       .invjobs p{flex-basis:100%}
-      @media(min-width:1600px){.invstepgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:start}#pelabur .invstepgrid .invlist{position:sticky;top:20px;margin-top:0;flex-direction:column;align-items:stretch;padding:18px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card)}#pelabur .invstepgrid .invlist b{flex:none}}
+      /* (removed: wide-screen rule that put the company listing box beside the steps; it now sits below them) */
       /* Team cards */
       .mem .mspec{margin:-2px 0 6px;font-size:13.5px;color:var(--mute)}.mem .mdeg{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
       @media(prefers-reduced-motion:reduce){.heroB button,.role .go,.btnj,.treq{animation:none!important}#talent.tf,#tHead.tf{animation:none}}
@@ -592,6 +682,16 @@
       #map .leaflet-zoom-anim .leaflet-zoom-animated{transition-duration:.4s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
       .tnum{display:inline-block;margin-inline-end:8px;font-size:28px;line-height:1;color:var(--r);vertical-align:-4px}
       #vacBar{transition:width .5s cubic-bezier(.2,.8,.2,1),background-color .5s ease}#vacPct{transition:color .5s ease}:root{--okc:light-dark(#1f8a4c,#4fd08a);--midc:light-dark(#c27a00,#f0b35a);--lowc:light-dark(#c2182f,#f06a7e)}
+      /* Numbered steps in Find a Job / Find a Course (lead, 6 Dec 2026): more room between step 1 and step 2 */
+      #bakat .sech .num{flex:none}#bkKerjaH,#bkKursusH,#bkKerja>div>.sech,.kurlinks>.sech{display:flex;align-items:center}
+      #bkKerja{gap:clamp(40px,4.4vw,56px)!important}#bkKerja>div>.sech{margin:0 0 16px}
+      #bkKerjaH+p.s,#bkKursusH+p.s{margin:0 0 22px}
+      /* About-page box style (lead, 6 Dec 2026) on the Halal Map and Check Halal Certificate filters and table */
+      #peta .ctl,#skim .ctl{position:relative;overflow:hidden;padding:24px 20px 18px;margin:18px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 8px 22px -16px rgba(11,42,111,.6)}
+      #peta .ctl::before,#skim .ctl::before,#skim .scroll::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--g2),var(--r))}
+      @media(min-width:701px){#skim .scroll{position:relative;padding:10px 16px 4px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 8px 22px -16px rgba(11,42,111,.6)}#skim .dirt tbody tr:last-child td{border-bottom:0}}
+      @media(max-width:700px){#skim .scroll::before{content:none}}
+      .mapbot>#botCard{margin-top:22px}
       #vac>.jobsrc,#vac>p{grid-column:1/-1}.jobsrc{width:100%;box-sizing:border-box}.jobsrc p{flex:1 1 260px}
       #bakat .bkhead{margin-bottom:16px}
       .lpop{z-index:60}/* above the open phone menu (z 40) */
@@ -607,7 +707,7 @@
        .invjobs .ar{display:none}
        .invjobs .ij{padding:10px 8px;gap:4px;font-size:12px;line-height:1.3;min-width:0;overflow-wrap:anywhere;hyphens:auto}
        .invjobs .ij b{font-size:24px}
-       .invjobs p,.invjobs .btnj{grid-column:1/-1}.invjobs .btnj{justify-self:start}
+       .invjobs p,.invjobs .btnj{grid-column:1/-1}.invjobs .btnj{justify-self:stretch;text-align:center}
       }
     </style>
     <script>
@@ -1085,6 +1185,7 @@
             <div>
               <div class="mapbox" id="map" role="region" aria-label="Peta Johor"></div>
               <div class="legend" id="legend"></div>
+              <div id="mapBot" class="mapbot"></div>
             </div>
             <div>
               <div class="card trv-only" id="nearMe" style="margin-bottom: 12px" aria-live="polite">
@@ -1218,7 +1319,7 @@
             <b data-i="cohortH">22 graduan Juruaudit Halal Dalaman, UTM CFiRST × JHDC (Ogos 2026)</b>
             <p class="s" style="margin: 4px 0 0" data-i="cohortP">Nama tidak dipaparkan.</p>
           </div>
-          <h3 class="sech" id="bkKerjaH" data-i="bkJ" data-bv="kerja">Cari Kerja</h3>
+          <h3 class="sech" id="bkKerjaH" data-bv="kerja"><span class="num">1</span><span data-i="bkJ">Cari Kerja</span></h3>
           <p class="s" data-i="bkJs" data-bv="kerja">
             Isi profil anda, kemudian lihat syarikat bersijil berdekatan yang mungkin mengambil staf halal.
           </p>
@@ -1251,11 +1352,11 @@
               <button class="pri" id="matchGo" style="margin-top: 12px" data-i="match">Padankan Saya</button>
             </div>
             <div>
-              <h3 data-i="vacH">Kelayakan Saya &amp; Syarikat Berdekatan</h3>
+              <h3 class="sech"><span class="num">2</span><span data-i="vacH">Kelayakan Saya &amp; Syarikat Berdekatan</span></h3>
               <div id="vac" class="list"></div>
             </div>
           </div>
-          <h3 class="sech" id="bkKursusH" data-i="bkK" data-bv="kursus">Cari Kursus</h3>
+          <h3 class="sech" id="bkKursusH" data-bv="kursus"><span class="num">1</span><span data-i="bkK">Cari Kursus</span></h3>
           <p class="s" data-i="kurP" data-bv="kursus">
             Kursus yang diperlukan atau disyorkan untuk jawatan halal (MPPHM 2020; MHMS 2020). Semak tarikh dan yuran
             dengan penyedia kursus di bawah.
@@ -1336,6 +1437,7 @@
               <div class="bothead">
                 <div class="bottxt">
                   <h3 data-i="botH">Tanya Pembantu Halal</h3>
+                  <p class="botrole" data-i="botRole">Pegawai halal maya anda</p>
                   <p class="s botsub" data-i="botSub">
                     Tanya tentang pensijilan halal (SPHM), JS-SEZ atau eksport makanan ke China.
                   </p>
@@ -1481,6 +1583,7 @@
         const T = {
           en: {
             m0: "About",
+            botRole: "Your virtual halal officer",
             tRoleL: "I need a:",
             othH: "Other services",
             r1c: "Halal Executive · Halal Supervisor · Internal Halal Auditor",
@@ -1615,6 +1718,7 @@
           },
           zh: {
             m0: "关于",
+            botRole: "您的虚拟清真官员",
             tRoleL: "我需要：",
             othH: "其他服务",
             r1c: "清真主管 · 清真督导 · 内部清真审核员",
@@ -2921,6 +3025,8 @@
         const ingFit = () => {
           ing.style.height = "46px";
           if (ing.scrollHeight > ing.clientHeight + 8) ing.style.height = Math.min(ing.scrollHeight + 3, 160) + "px";
+          /* no inner scrollbar until the box reaches its 160px cap (Android showed one on a single line) */
+          ing.style.overflowY = ing.scrollHeight > 163 ? "auto" : "hidden";
         };
         let ingIME = false;
         ing.addEventListener("compositionstart", () => {
@@ -3071,11 +3177,11 @@
           document.getElementById("vac").innerHTML =
             fit +
             `<div class="jobsrc"><p class="s">${T3("Mahu iklan jawatan sebenar? Lihat jawatan halal di Johor di Indeed.", "Want real job ads? See halal vacancies in Johor on Indeed.", "想看真实招聘？在 Indeed 查看柔佛清真职位。")}</p><a class="lbtn" href="https://malaysia.indeed.com/jobs?q=halal&l=Johor" target="_blank" rel="noopener">${T3("Kerja dari Indeed", "Jobs from Indeed", "来自 Indeed 的职位")} ↗</a></div>` +
-            `<p class="s" style="margin:4px 0">${T3("<b>Mungkin mengambil pekerja</b>: disimpulkan daripada peraturan staf JAKIM (MPPHM 2020 Prosedur 18; MHMS 2020), bukan iklan jawatan. Hubungi syarikat melalui rekod JAKIM.", "<b>May be hiring</b>: inferred from JAKIM staffing rules (MPPHM 2020 Procedure 18; MHMS 2020), not job ads. Contact the company through its JAKIM record.", "<b>可能招聘</b>：根据 JAKIM 人员配置规定推断（MPPHM 2020 第18程序；MHMS 2020），并非招聘广告。请通过 JAKIM 记录联系公司。")}</p>` +
+            `<p class="s" style="margin:4px 0">${T3("<b>Sedang Mengambil Pekerja</b>: disimpulkan daripada peraturan staf JAKIM (MPPHM 2020 Prosedur 18; MHMS 2020), bukan iklan jawatan. Hubungi syarikat melalui rekod JAKIM.", "<b>Hiring</b>: inferred from JAKIM staffing rules (MPPHM 2020 Procedure 18; MHMS 2020), not job ads. Contact the company through its JAKIM record.", "<b>招聘中</b>：根据 JAKIM 人员配置规定推断（MPPHM 2020 第18程序；MHMS 2020），并非招聘广告。请通过 JAKIM 记录联系公司。")}</p>` +
             r
               .map(
                 ({ b, d }) =>
-                  `<div class="item"><span class="tag hire">${T3("Mungkin mengambil pekerja", "May be hiring", "可能招聘")}</span><h4>${esc(b.name)}</h4><small>${esc(b.a)} · ${dk(d)} · ${schs(b)}</small><div class="tags" style="margin-top:6px">${ROLEK(
+                  `<div class="item"><span class="tag hire">${T3("Sedang Mengambil Pekerja", "Hiring", "招聘中")}</span><h4>${esc(b.name)}</h4><small>${esc(b.a)} · ${dk(d)} · ${schs(b)}</small><div class="tags" style="margin-top:6px">${ROLEK(
                     b,
                   )
                     .map((x) => `<span class="tag">${x}</span>`)
@@ -3149,7 +3255,7 @@
           TS_D = ["#1c2a4d", "#2c4789", "#4769c2", "#7c9ef0", "#c4d4ff"];
         const tShade = (n) => (tDark() ? TS_D : TS_L)[n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4];
         /* Employer filter: role readiness per MPPHM 2020 (Tafsiran Eksekutif/Penyelia Halal) and MHMS 2020 5(5)(c).
-           p.c = certificates on record (hec = Halal Executive Cert, iha = Internal Halal Auditing Cert). */
+           p.c = certificates on record (hec = Halal Executive Cert, iha = Internal Halal Auditing Cert, hsv = Halal Supervision Cert). */
         let tRole = "";
         const TR = {
           exec: () => T3("Eksekutif Halal", "Halal Executive", "清真主管"),
@@ -3222,7 +3328,7 @@
         function tCard(p) {
           const lv = tLvl(p.f);
           const ft = tRole ? tFit(p, tRole) : null;
-          const certs = (p.c || []).map((k) => (k === "hec" ? T3("Sijil Eksekutif Halal", "Halal Executive Cert.", "清真主管证书") : T3("Sijil Internal Halal Auditing", "Internal Halal Auditing Cert.", "内部清真审核证书")));
+          const certs = (p.c || []).map((k) => (k === "hec" ? T3("Sijil Eksekutif Halal", "Halal Executive Cert.", "清真主管证书") : k === "hsv" ? T3("Sijil Penyeliaan Halal", "Halal Supervision Cert.", "清真督导证书") : T3("Sijil Internal Halal Auditing", "Internal Halal Auditing Cert.", "内部清真审核证书")));
           const badge = ft
             ? ft.ok
               ? `<div class="tfit ok">✓ ${TR[tRole]()}${tRole === "sup" ? ` · <small>${T3("tiada sijil diwajibkan; mesti Muslim warganegara Malaysia", "no certificate required; must be a Muslim Malaysian citizen", "无须证书；须为马来西亚穆斯林公民")}</small>` : ""}</div>`
@@ -3471,7 +3577,7 @@
         function drawKursus() {
           const lk = L === "ms" ? "ms" : L;
           document.getElementById("kurLinks").innerHTML =
-            `<h4>${L === "en" ? "Course providers" : L === "zh" ? "课程提供方" : "Penyedia kursus"}</h4><div class="provs">${KPROV.map((k) => `<a class="prov" href="${k.u}" target="_blank" rel="noopener"><span class="plogo${k.ban ? " ban" : ""}">${k.ban ? `<img src="${k.ban}" alt="JHDC" loading="lazy">` : k.img ? k.img.map(([src, alt, c]) => `<img src="${src}" alt="${alt}"${c ? ` class="${c}"` : ""} loading="lazy">`).join("") : `<span class="pbadge">${k.b}</span>`}</span><b>${k.o}</b><p>${k.t[lk]}</p><span class="pgo">${L === "en" ? "View course" : L === "zh" ? "查看课程" : "Lihat kursus"} ↗</span></a>`).join("")}</div>`;
+            `<h3 class="sech"><span class="num">2</span>${L === "en" ? "Course Providers" : L === "zh" ? "课程提供方" : "Penyedia Kursus"}</h3><div class="provs">${KPROV.map((k) => `<a class="prov" href="${k.u}" target="_blank" rel="noopener"><span class="plogo${k.ban ? " ban" : ""}">${k.ban ? `<img src="${k.ban}" alt="JHDC" loading="lazy">` : k.img ? k.img.map(([src, alt, c]) => `<img src="${src}" alt="${alt}"${c ? ` class="${c}"` : ""} loading="lazy">`).join("") : `<span class="pbadge">${k.b}</span>`}</span><b>${k.o}</b><p>${k.t[lk]}</p><span class="pgo">${L === "en" ? "View course" : L === "zh" ? "查看课程" : "Lihat kursus"} ↗</span></a>`).join("")}</div>`;
           document.getElementById("kursus").innerHTML = KURSUS.map(
             (k) =>
               `<div class="item"><div><h4>${k.n[lk]}</h4><small>${k.o ? k.o + " · " : ""}${k.w[lk]}</small></div>${k.u ? `<a class="lbtn" href="${k.u}" target="_blank" rel="noopener">${L === "en" ? "See requirements" : L === "zh" ? "查看条件" : "Lihat syarat"} ↗</a>` : `<button type="button" data-role2="${k.r}">${L === "en" ? "See requirements" : L === "zh" ? "查看条件" : "Lihat syarat"} →</button>`}</div>`,
@@ -4433,9 +4539,9 @@
             <h2>${T3("Kisah Kami", "Our Story", "我们的故事")}</h2>
             <span class="axtag">${T3("Contoh ilustrasi", "Illustrative example", "示例情景")}</span>
             <div class="axscene">
-              <div class="axp"><span class="axav">${ico(I.fac, 30)}</span><b>${T3("Pengurus kilang", "Factory manager", "工厂经理")}</b><p>${T3("Pengurus kilang baharu di Johor sedia memohon pensijilan halal, lalu mendapati syarikat mesti ada Eksekutif Halal Muslim warganegara Malaysia.", "A factory manager at a new Johor plant is ready to apply for halal certification and finds out the company must have a Muslim Malaysian Halal Executive.", "柔佛一家新工厂的经理准备申请清真认证，才发现公司必须有一名马来西亚穆斯林清真主管。")}</p></div>
-              <div class="axgap" aria-hidden="true"><i></i><span>?</span><i></i></div>
-              <div class="axp g"><span class="axav">${ico(I.grad, 30)}</span><b>${T3("Graduan Johor", "Johor graduate", "柔佛毕业生")}</b><p>${T3("Beberapa kilometer dari situ, graduan Johor dengan latihan yang tepat sudah berminggu-minggu di portal kerja, tetapi tidak pernah melihat syarikat ini.", "A few kilometres away, a Johor graduate with exactly that training has spent weeks on job boards without ever seeing this company.", "几公里外，一名受过对口培训的柔佛毕业生在求职网站上找了几个星期，却从未看到这家公司。")}</p></div>
+              <div class="axp"><span class="axav">${ico(I.fac, 30)}</span><b>${T3("Pengurus Kilang", "Factory Manager", "工厂经理")}</b><p>${T3("Pengurus kilang baharu di Johor sedia memohon pensijilan halal, lalu mendapati syarikat mesti ada Eksekutif Halal Muslim warganegara Malaysia.", "A factory manager at a new Johor plant is ready to apply for halal certification and finds out the company must have a Muslim Malaysian Halal Executive.", "柔佛一家新工厂的经理准备申请清真认证，才发现公司必须有一名马来西亚穆斯林清真主管。")}</p></div>
+              <div class="axgap" aria-hidden="true"><i></i><span><b>?</b><img src="assets/mark-128.png" alt="" width="54" height="54"></span><i></i></div>
+              <div class="axp g"><span class="axav">${ico(I.grad, 30)}</span><b>${T3("Graduan Johor", "Johor Graduate", "柔佛毕业生")}</b><p>${T3("Beberapa kilometer dari situ, graduan Johor dengan latihan yang tepat sudah berminggu-minggu di portal kerja, tetapi tidak pernah melihat syarikat ini.", "A few kilometres away, a Johor graduate with exactly that training has spent weeks on job boards without ever seeing this company.", "几公里外，一名受过对口培训的柔佛毕业生在求职网站上找了几个星期，却从未看到这家公司。")}</p></div>
             </div>
             <p class="axpunch">${T3("Mereka saling memerlukan, tetapi tidak dapat mencari satu sama lain. <b>Halal GeoTracker JS-SEZ menghubungkan mereka.</b>", "The company needs the graduate, but neither can find the other. <b>Halal GeoTracker JS-SEZ connects them.</b>", "企业需要这名毕业生，但双方都找不到对方。<b>Halal GeoTracker JS-SEZ 把他们连接起来。</b>")}</p>
           </div>
@@ -4446,9 +4552,9 @@
           <p class="axsec"><span>02</span>${T3("Ini keperluan undang-undang", "This is a legal requirement", "这是法定要求")}</p>
           <div class="axlaw">
             <div class="axrule">
-              <div><small>${T3("Syarikat sederhana & besar", "Medium & large companies", "中大型企业")}</small><b>${T3("Eksekutif Halal + audit halal dalaman", "Halal Executive + internal halal audits", "清真主管 + 内部清真审核")}</b></div>
-              <div><small>${T3("Syarikat kecil", "Small companies", "小型企业")}</small><b>${T3("Penyelia Halal", "Halal Supervisor", "清真督导")}</b></div>
-              <div class="hl"><small>${T3("Eksekutif Halal", "Halal Executive", "清真主管")}</small><b>${T3("mesti Muslim warganegara Malaysia", "must be a Muslim Malaysian citizen", "须为马来西亚穆斯林公民")}</b></div>
+              <div><small>${T3("Syarikat Sederhana & Besar", "Medium & Large Companies", "中大型企业")}</small><b>${T3("Eksekutif Halal + Audit Halal Dalaman", "Halal Executive + Internal Halal Audits", "清真主管 + 内部清真审核")}</b></div>
+              <div><small>${T3("Syarikat Kecil", "Small Companies", "小型企业")}</small><b>${T3("Penyelia Halal", "Halal Supervisor", "清真督导")}</b></div>
+              <div class="hl"><small>${T3("Eksekutif Halal", "Halal Executive", "清真主管")}</small><b>${T3("Mesti Muslim Warganegara Malaysia", "Must Be a Muslim Malaysian Citizen", "须为马来西亚穆斯林公民")}</b></div>
             </div>
             <div class="axwarn"><span class="axwi">${ico(I.warn, 24)}</span><div><b>${T3("Tanpa staf halal yang diwajibkan, syarikat tidak dapat memenuhi syarat pensijilan JAKIM.", "Without the required halal staff, a company cannot meet JAKIM's certification requirements.", "没有规定的清真人员，企业就无法满足 JAKIM 的认证要求。")}</b><small>MPPHM 2020, ${T3("Prosedur", "Procedure", "第")} 18(1)(f)${L === "zh" ? "程序" : ""}; MHMS 2020, 5(3)–5(5)</small></div></div>
           </div>
@@ -4464,6 +4570,243 @@
             <div><a class="axb1" href="#bakat">${T3("Cari Bakat Halal", "Find Halal Talent", "寻找清真人才")} →</a><a class="axb2" href="#peta">${T3("Buka Peta Halal", "Open the Halal Map", "打开清真地图")}</a></div>
           </div>
           <p class="s" style="margin-top:14px">${T3("Data: Direktori Halal JAKIM · UTM CFiRST · Johor Innovation Challenge 2026", "Data: JAKIM Halal Directory · UTM CFiRST · Johor Innovation Challenge 2026", "数据：JAKIM 清真名录 · UTM CFiRST · 2026 柔佛创新挑战赛")}</p>`;
+        }
+        /* Phones (Investor Gateway + Halal Map): "Any questions?" shows only once, on the first visit (the intro bubble).
+           After that the bubble appears only with a question about the section on screen: after ~3 s without scrolling it
+           shows for 8 s, then fades; a scroll lets it stay ~2.5 s before fading. Still idle: the next question for that
+           section, in random order, once each. Tapping the bubble or the officer opens the assistant with that question typed in. */
+        const ASKQ = [
+          ["#invJobs", [
+            () => T3("Apakah syarat Eksekutif Halal?", "What does a Halal Executive need?", "清真主管需要什么条件？"),
+            () => T3("Syarikat kecil perlukan siapa?", "Who must a small company appoint?", "小型企业须委任谁？")]],
+          ["#invWhyH", [
+            () => T3("Apakah insentif cukai JS-SEZ?", "What are the JS-SEZ tax incentives?", "JS-SEZ 有哪些税务优惠？"),
+            () => T3("Apa itu IMFC-J?", "What is IMFC-J?", "IMFC-J 是什么？")]],
+          ["#invSeekH", [
+            () => T3("Bagaimana syarikat disenaraikan di sini?", "How are companies listed here?", "企业如何在这里上榜？"),
+            () => T3("Bagaimana menyatakan minat pada syarikat?", "How do I express interest in a company?", "如何表达对企业的兴趣？")]],
+          ["#invBuyH", [
+            () => T3("Bagaimana daftar eksport makanan ke China?", "How do I register to export food to China?", "如何注册向中国出口食品？"),
+            () => T3("Apa itu CIFER?", "What is CIFER?", "CIFER 是什么？")]],
+          ["#invStepsH", [
+            () => T3("Bagaimana memohon sijil halal (SPHM)?", "How do I apply for halal certification (SPHM)?", "如何申请清真认证（SPHM）？"),
+            () => T3("Berapa lama sijil halal sah?", "How long is a halal certificate valid?", "清真证书有效期多久？")]],
+          ["#gaps", [
+            () => T3("Daerah mana ada jurang logistik halal?", "Which districts have a halal logistics gap?", "哪些县有清真物流缺口？"),
+            () => T3("Apa maksud jurang logistik halal?", "What does a halal logistics gap mean?", "清真物流缺口是什么意思？")]],
+          ["#map", [
+            () => T3("Apa maksud warna pada peta?", "What do the colours on the map mean?", "地图上的颜色代表什么？"),
+            () => T3("Apa maksud bulatan merah?", "What do the red circles mean?", "红色圆圈代表什么？"),
+            () => T3("Bagaimana semak sijil halal syarikat?", "How do I check a company's halal certificate?", "如何查询企业的清真证书？")]],
+        ];
+        /* per-section queue: questions in random order, each shown once while the visitor stays in that section;
+           it refills when they move to another section and come back, or leave the page and return */
+        let askSec = "",
+          askList = [];
+        const shuffle = (a) => {
+          for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+          }
+          return a;
+        };
+        let askIdle,
+          askHide,
+          askFade = false,
+          askQ = "";
+        const askPhone = matchMedia("(max-width:700px)");
+        function askOff(delay) {
+          clearTimeout(askHide);
+          askHide = setTimeout(() => {
+            if (!botFab.classList.contains("ask")) return;
+            botFab.classList.add("asko");
+            setTimeout(() => {
+              botFab.classList.remove("ask", "asko");
+              askQ = "";
+              askFade = false;
+            }, 320);
+          }, delay || 0);
+        }
+        /* the section on screen = the last section heading above the middle of the screen */
+        function askHit() {
+          const mid = innerHeight * 0.5;
+          let hit = null,
+            best = -Infinity;
+          ASKQ.forEach((q) => {
+            const el = document.querySelector("main .mod.on " + q[0]);
+            if (!el || !el.offsetParent) return;
+            const t = el.getBoundingClientRect().top;
+            if (t <= mid && t > best) {
+              best = t;
+              hit = q;
+            }
+          });
+          return hit;
+        }
+        function askTry() {
+          clearTimeout(askIdle);
+          if (!askPhone.matches || !botSheet.hidden || !document.querySelector("#pelabur.on, #peta.on")) return;
+          if (!botFab.classList.contains("seen")) {
+            /* the "Any questions?" intro is still up: try again shortly */
+            clearTimeout(askIdle);
+            askIdle = setTimeout(askTry, 3000);
+            return;
+          }
+          const hit = askHit();
+          if (!hit) return;
+          if (hit[0] !== askSec) {
+            askSec = hit[0];
+            askList = shuffle(hit[1].slice());
+          }
+          if (!askList.length) return; /* all of this section's questions shown: stop until they move on */
+          askQ = askList.shift()();
+          if (askList.length) askIdle = setTimeout(askTry, 11300); /* next one 3 s after this one has faded (8 s shown + 0.3 s fade), if still idle */
+          document.getElementById("botSay").innerHTML = `<b>${T3("Cuba tanya", "Try asking", "试着问")}</b>${esc(askQ)}`;
+          botFab.classList.remove("asko");
+          botFab.classList.add("ask");
+          askFade = false;
+          askOff(8000);
+        }
+        const askReset = () => {
+          if (askSec && askPhone.matches) {
+            const h = askHit();
+            if (!h || h[0] !== askSec) {
+              askSec = "";
+              askList = [];
+            }
+          }
+          if (askQ && !askFade && botFab.classList.contains("ask")) {
+            askFade = true;
+            askOff(2500);
+          }
+          clearTimeout(askIdle);
+          askIdle = setTimeout(askTry, 3000);
+        };
+        function askMode() {}
+        ["scroll", "touchstart", "keydown"].forEach((t) => addEventListener(t, askReset, { passive: true }));
+        addEventListener("hashchange", () => {
+          botFab.classList.remove("ask", "asko");
+          askQ = "";
+          askSec = "";
+          askList = [];
+          askReset();
+        });
+        /* "More Facts" fold-out: fade and slide open/closed instead of jumping */
+        (() => {
+          const d = document.querySelector("details.invmore"),
+            body = document.getElementById("invMore");
+          if (!d || !body) return;
+          let anim = null;
+          d.querySelector("summary").addEventListener("click", (e) => {
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            e.preventDefault();
+            if (anim) anim.cancel();
+            body.style.overflow = "hidden";
+            if (!d.open) {
+              d.open = true;
+              const h = body.scrollHeight;
+              anim = body.animate(
+                [{ height: "0px", opacity: 0, transform: "translateY(-6px)" }, { height: h + "px", opacity: 1, transform: "none" }],
+                { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" },
+              );
+            } else {
+              const h = body.offsetHeight;
+              anim = body.animate(
+                [{ height: h + "px", opacity: 1, transform: "none" }, { height: "0px", opacity: 0, transform: "translateY(-6px)" }],
+                { duration: 260, easing: "ease-in", fill: "forwards" },
+              );
+              const a = anim;
+              a.onfinish = () => {
+                d.open = false;
+                a.cancel();
+              };
+            }
+            anim.addEventListener("finish", () => {
+              body.style.overflow = "";
+              anim = null;
+            });
+          });
+        })();
+        /* Put the question in the Botpress chat box and send it (tap on a suggested question = ask it directly).
+           Retries briefly while the chat is still loading; if no send button is found, presses Enter instead. */
+        function botFill(q, tries = 0) {
+          if (!q) return;
+          const t = document.querySelector("#edge-chat textarea, #edge-chat input[type=text], #edge-chat input:not([type])");
+          if (!t) {
+            if (tries < 20) setTimeout(() => botFill(q, tries + 1), 300);
+            return;
+          }
+          const set = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(t), "value").set;
+          set.call(t, q);
+          t.dispatchEvent(new Event("input", { bubbles: true }));
+          t.focus();
+          setTimeout(() => {
+            const send = document.querySelector('#edge-chat button[type=submit], #edge-chat button[aria-label*="end" i], #edge-chat form button:last-of-type');
+            if (send && !send.disabled) send.click();
+            else t.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+          }, 120);
+        }
+        /* TRIAL: play the Our Story "connect" animation once it is on screen (kept after a language switch) */
+        let aboutSeen = false;
+        const aboutIO = new IntersectionObserver((es) => {
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            aboutSeen = true;
+            const t = e.target;
+            aboutIdle(() => aboutGo(t));
+            aboutIO.unobserve(e.target);
+          });
+        }, { threshold: 0.45 });
+        /* Start the story about 0.5-1 s after it comes into view, nudged to just after the company data is drawn when that
+           happens within the first second, so map/directory rendering is less likely to make the pin flight stutter. */
+        let hgtReady = false;
+        addEventListener("hgt-ready", () => (hgtReady = true), { once: true });
+        function aboutIdle(fn) {
+          const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 250 }) : setTimeout(fn, 100));
+          if (hgtReady) return setTimeout(idle, 500);
+          let done = false;
+          const once = () => {
+            if (done) return;
+            done = true;
+            idle();
+          };
+          addEventListener("hgt-ready", () => setTimeout(once, 150), { once: true });
+          setTimeout(once, 900);
+        }
+        function aboutGo(h) {
+          h.classList.add("go");
+          const g = h.querySelector(".axlogo");
+          if (g) lgPlay(g, 2650); /* as the logo finishes spinning in; the pin lands at ~4.55 s */
+        }
+        function aboutWatch() {
+          const h = document.querySelector("#abt .axhero");
+          if (!h) return;
+          const img = h.querySelector(".axgap img"),
+            src = document.querySelector("#heroLogo .lglobe");
+          if (img && src) {
+            const g = src.cloneNode(true);
+            g.classList.add("axlogo");
+            g.querySelector("mask").id = "axDashMask";
+            g.querySelector(".lg-dash").setAttribute("mask", "url(#axDashMask)");
+            /* match the blue mark (assets/mark-512.png): larger dot, thicker route, pin 1.28x around its tip */
+            g.querySelector(".lg-dot").setAttribute("r", "14.5");
+            /* navy disc under the grid lines (the mark is a filled globe), white edge drawn by .lg-ring on top */
+            const disc = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            disc.setAttribute("cx", "112.5");
+            disc.setAttribute("cy", "112.5");
+            disc.setAttribute("r", "106");
+            disc.setAttribute("fill", "#0b2a6f");
+            g.querySelector(".lg-lines").before(disc);
+            const pin = g.querySelector(".lg-pin"),
+              wrap = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            wrap.setAttribute("transform", "translate(159 187) scale(1.28) translate(-159 -187)");
+            pin.replaceWith(wrap);
+            wrap.append(pin);
+            g._k = 1.28;
+            img.replaceWith(g);
+          }
+          if (aboutSeen) aboutGo(h);
+          else aboutIO.observe(h);
         }
         document.getElementById("abt").addEventListener("click", (e) => {
           const a = e.target.closest("[data-bk]");
@@ -4629,7 +4972,12 @@
           drawLog();
           drawGate();
           drawTL();
-          drawAbout();
+          /* the story only depends on the language: don't redraw (and restart its animation) when data finishes loading */
+          if (drawAbout.l !== L) {
+            drawAbout.l = L;
+            drawAbout();
+            aboutWatch();
+          }
           drawTeam();
           drawKursus();
           tlWatch();
@@ -4840,6 +5188,7 @@
             else drawDist(false);
             setLang(L);
             drawMap(true);
+            setTimeout(() => dispatchEvent(new Event("hgt-ready")), 0); /* heavy first render done (About story waits for this) */
             if (SRC === "supa") {
               drawDir();
               drawIng();
@@ -4858,6 +5207,7 @@
               });
           })
           .catch((e) => {
+            dispatchEvent(new Event("hgt-ready"));
             dataFail = true;
             drawDir();
             document.getElementById("info").hidden = false;
@@ -4896,7 +5246,25 @@
               behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
             });
         }
-        addEventListener("resize", () => navInd(false));
+        function edgeFade(l) {
+          if (!l) return;
+          const x = Math.abs(l.scrollLeft),
+            more = l.scrollWidth - l.clientWidth > 2;
+          l.classList.toggle("fl", more && x > 2);
+          l.classList.toggle("fr", more && x < l.scrollWidth - l.clientWidth - 2);
+        }
+        const linkFade = () => {
+          edgeFade(document.querySelector(".links"));
+          edgeFade(document.getElementById("invJump"));
+        };
+        document.getElementById("invJump").addEventListener("scroll", linkFade, { passive: true });
+        new ResizeObserver(linkFade).observe(document.getElementById("invJump"));
+        document.querySelector(".links").addEventListener("scroll", linkFade, { passive: true });
+        addEventListener("resize", () => {
+          navInd(false);
+          linkFade();
+        });
+        new ResizeObserver(linkFade).observe(document.querySelector(".links"));
         if (document.fonts) document.fonts.ready.then(() => navInd(false));
         const bkTab = document.getElementById("bkTab"),
           bkMenu = document.getElementById("bkMenu");
@@ -4949,7 +5317,7 @@
             "</div>";
         }
         function mnavOpen(o, focus) {
-          if (o === mnav.classList.contains("open")) return;
+          if (o ? mnav.classList.contains("open") : mnav.hidden) return;
           const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
           hbg.setAttribute("aria-expanded", o);
           hbgLabel();
@@ -5013,6 +5381,17 @@
         });
         const navFine = matchMedia("(hover:hover) and (pointer:fine)").matches;
         const SIDE = matchMedia("(min-width:1100px)");
+        let swapT;
+        SIDE.addEventListener("change", () => {
+          const b = document.body;
+          b.classList.remove("navswap");
+          void b.offsetWidth;
+          b.classList.add("navswap");
+          clearTimeout(swapT);
+          swapT = setTimeout(() => b.classList.remove("navswap"), 450);
+          navInd(false);
+          linkFade();
+        });
         function navDrop(tab, menu, pick) {
           let hov;
           const place = () => {
@@ -5103,7 +5482,15 @@
           botSheet = document.getElementById("botSheet"),
           botScrim = document.getElementById("botScrim"),
           botCard = document.getElementById("botCard"),
-          botHome = botCard.parentNode;
+          botInv = botCard.parentNode;
+        let botHome = botInv;
+        /* One Botpress chat, shown on two pages: under the Halal Map legend and in Investor Gateway.
+           Moving the card keeps the chat (the phone sheet already moves it the same way). */
+        function botPlace(id) {
+          const to = id === "peta" ? document.getElementById("mapBot") : botInv;
+          botHome = to;
+          if (!botCard.classList.contains("insheet") && botCard.parentNode !== to) to.prepend(botCard);
+        }
         try {
           if (sessionStorage.getItem("botSeen")) botFab.classList.add("seen", "seen0");
         } catch (e) {}
@@ -5139,7 +5526,12 @@
           document.documentElement.style.overflow = o ? "hidden" : "";
           (o ? document.getElementById("botX") : botFab).focus({ preventScroll: true });
         }
-        botFab.addEventListener("click", () => botOpen(true));
+        botFab.addEventListener("click", () => {
+          const q = askQ;
+          askOff();
+          botOpen(true);
+          if (q) setTimeout(() => botFill(q), 450);
+        });
         document.getElementById("botX").addEventListener("click", () => botOpen(false));
         botScrim.addEventListener("click", () => botOpen(false));
         document.addEventListener("keydown", (e) => {
@@ -5485,16 +5877,18 @@
             if (bpState === "loading") bpFail();
           }, 12000);
         }
-        let lgAnims = [];
-        function lgPlay() {
-          const g = document.querySelector("#heroLogo .lglobe");
+        /* Logo animation (pin flies from the dot along the dashed route, then settles). Used by the home logo and,
+           with a delay, by the logo in About > Our Story. */
+        function lgPlay(target, delay = 0) {
+          const g = target instanceof Element ? target : document.querySelector("#heroLogo .lglobe");
           if (!g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          lgAnims.forEach((a) => a.cancel());
-          lgAnims = [];
+          (g._lgA || []).forEach((a) => a.cancel());
+          const lgAnims = (g._lgA = []);
           const pin = g.querySelector(".lg-pin"),
             moon = g.querySelector(".lg-moon"),
             sh = g.querySelector(".lg-shadow"),
             rev = g.querySelector(".lg-reveal");
+          const K = g._k || 1; /* pin drawn larger inside a scaled group: keep its flight starting at the dot */
           const T = 1900,
             TIP = [159, 187],
             N = 72;
@@ -5549,12 +5943,12 @@
               sx = 1 + 0.06 * w;
             }
             kf.push({
-              transform: `translate(${(pt[0] - TIP[0]).toFixed(2)}px,${(pt[1] - TIP[1]).toFixed(2)}px) scale(${(sc * sx).toFixed(4)},${(sc * sy).toFixed(4)})`,
+              transform: `translate(${((pt[0] - TIP[0]) / K).toFixed(2)}px,${((pt[1] - TIP[1]) / K).toFixed(2)}px) scale(${(sc * sx).toFixed(4)},${(sc * sy).toFixed(4)})`,
               opacity: Math.min(1, u * 9),
               offset: u,
             });
           }
-          lgAnims.push(pin.animate(kf, { duration: T, easing: "linear", fill: "both" }));
+          lgAnims.push(pin.animate(kf, { duration: T, delay, easing: "linear", fill: "both" }));
           const dk = [];
           for (let i = 0; i <= 40; i++) {
             const u = (i / 40) * B,
@@ -5563,7 +5957,7 @@
           }
           dk.push({ strokeDashoffset: 0, offset: 1 });
           rev.style.strokeDasharray = "100";
-          lgAnims.push(rev.animate(dk, { duration: T, easing: "linear", fill: "both" }));
+          lgAnims.push(rev.animate(dk, { duration: T, delay, easing: "linear", fill: "both" }));
           lgAnims.push(
             sh.animate(
               [
@@ -5572,7 +5966,7 @@
                 { opacity: 0.28, transform: "scale(1.15)", offset: 0.88 },
                 { opacity: 0.14, transform: "scale(1)" },
               ],
-              { duration: T, easing: "ease-out", fill: "both" },
+              { duration: T, delay, easing: "ease-out", fill: "both" },
             ),
           );
           lgAnims.push(
@@ -5582,22 +5976,24 @@
                 { opacity: 0, transform: "scale(.6)", offset: 0.82 },
                 { opacity: 1, transform: "none" },
               ],
-              { duration: T, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" },
+              { duration: T, delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" },
             ),
           );
         }
-        document.querySelector("#heroLogo .lglobe").addEventListener("click", lgPlay);
+        document.querySelector("#heroLogo .lglobe").addEventListener("click", () => lgPlay());
         if (document.body.classList.contains("home")) lgPlay();
         addEventListener("hashchange", () => {
           if (document.body.classList.contains("home")) lgPlay();
         });
         addEventListener("load", () => {
-          const go = () => bpLoad();
+          /* the chat widget is heavy: on About, load it after the story has played */
+          const go = () => (/^#about$/.test(location.hash) ? setTimeout(bpLoad, 9000) : bpLoad());
           "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1500);
         });
         function show(id) {
-          if (id === "pelabur") bpLoad();
+          if (id === "pelabur" || id === "peta") bpLoad();
           if (!document.getElementById(id)) id = "peta";
+          if (id === "peta" || id === "pelabur") botPlace(id);
           document.body.classList.remove("home");
           document.querySelectorAll("main .mod").forEach((x) => x.classList.toggle("on", x.id === id));
           document
@@ -5616,11 +6012,32 @@
             bkNext = null;
           }
           window.scrollTo(0, 0);
-          if (id === "pelabur") {
-            const f = document.getElementById("botFab");
-            clearTimeout(show.bubT);
-            if (!f.classList.contains("seen")) show.bubT = setTimeout(() => f.classList.add("seen"), 8600);
+          if (id === "about") {
+            /* replay the Our Story animation each time About is opened */
+            aboutSeen = false;
+            const h = document.querySelector("#abt .axhero");
+            if (h) {
+              h.classList.add("axreset");
+              h.classList.remove("go");
+              void h.offsetWidth;
+              h.classList.remove("axreset");
+              aboutIO.unobserve(h);
+              aboutWatch();
+            }
           }
+          if (id === "pelabur" || id === "peta") {
+            /* "Any questions?" intro bubble plays every time the visitor opens Investor Gateway or the Halal Map */
+            const f = document.getElementById("botFab"),
+              say = document.getElementById("botSay");
+            clearTimeout(show.bubT);
+            f.classList.remove("seen", "seen0", "ask", "asko");
+            say.innerHTML = `<b>${T3("Ada soalan?", "Any questions?", "有疑问吗？")}</b>${T3("Tanya Pembantu Halal", "Ask the Halal Assistant", "咨询清真助手")}`;
+            say.style.animation = "none";
+            void say.offsetWidth;
+            say.style.animation = "";
+            show.bubT = setTimeout(() => f.classList.add("seen"), 6600);
+          }
+          askMode();
           if (id === "pelabur" && invNext) {
             const t = invNext;
             invNext = null;
@@ -5649,6 +6066,8 @@
           const h = location.hash.slice(1);
           if (!h || h === "home") {
             document.body.classList.add("home");
+            mnavOpen(false); /* going home closes the phone menu */
+            document.getElementById("botFab").classList.remove("ask", "asko");
             document.querySelectorAll("nav a").forEach((a) => a.classList.remove("cur"));
             navInd();
             window.scrollTo(0, 0);
