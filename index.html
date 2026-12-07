@@ -469,37 +469,6 @@
       .fxnote p{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:#b9c6e6;max-width:900px}
       @media(max-width:860px){.fx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fxbrand{grid-column:1/-1}}
       @media(max-width:520px){.fx{grid-template-columns:minmax(0,1fr)}.fxbot{flex-direction:column;align-items:flex-start}}
-      .dmo{display:block;max-width:900px;margin:30px auto 8px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 26px 60px -30px rgba(11,42,111,.55);overflow:hidden;text-align:start;color:var(--ink)!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
-      .dmo[hidden]{display:none}.dmo:hover{transform:translateY(-3px);box-shadow:0 32px 70px -30px rgba(11,42,111,.7)}
-      .dbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:light-dark(#eef2fa,#111c38);border-bottom:1px solid var(--line)}.dbar i{width:10px;height:10px;border-radius:50%;background:#c7cfe0}.dbar i:first-child{background:#ff6159}.dbar i:nth-child(2){background:#ffbd2e}.dbar i:nth-child(3){background:#28c941}
-      .dbar span{margin-inline-start:10px;font-size:13px;font-weight:700;color:var(--mute)}
-      .dbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;padding:16px}
-      .dmap svg{width:100%;height:auto;display:block}.dmap path{fill:#e6ebf5;stroke:#fff;stroke-width:1;animation:dFill 10s infinite}
-      .dmap path.dsel{animation:dFill 10s infinite,dSel 10s infinite}
-      .dpin{animation:dPin 10s infinite}.dpin text{fill:#fff;font:800 11px Figtree,sans-serif;text-anchor:middle}
-      .dtap{fill:none;stroke:#d0102e;stroke-width:3;opacity:0;animation:dTap 10s infinite}
-      .dside{display:grid;gap:8px;align-content:start}
-      .dchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--mute)}
-      .dchip{padding:5px 12px;border-radius:999px;border:1.5px solid var(--g2);color:var(--g2);font-size:13px;animation:dChip 10s infinite}
-      .dhead{font-size:14px;color:var(--mute);opacity:0;animation:dHead 10s infinite}.dhead b{color:var(--r)}
-      .dcard{display:grid;gap:3px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);opacity:0}
-      .dcard b{font-size:14px}.dcard small{font-size:12.5px;color:var(--mute)}.dok{width:fit-content;font-size:12px;font-weight:700;color:#1f7a45;background:light-dark(#e7f6ec,#12301f);border-radius:999px;padding:2px 8px}
-      .dbtn{width:fit-content;margin-top:4px;padding:5px 12px;border-radius:999px;background:var(--g2);color:var(--bg);font-size:12.5px;font-weight:700;animation:dBtn 10s infinite}
-      .dc1{animation:dC1 10s infinite}.dc2{animation:dC2 10s infinite}.dc3{animation:dC3 10s infinite}
-      .dsteps{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700}
-      .dsteps span{display:inline-flex;align-items:center;gap:6px}.dsteps b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--r);color:#fff;font-size:12px}.dsteps em{margin-inline-start:auto;font-style:normal;color:var(--fr)}
-      @keyframes dChip{0%,8%{background:transparent;color:var(--g2)}12%,92%{background:var(--g2);color:var(--bg)}100%{background:transparent;color:var(--g2)}}
-      @keyframes dFill{0%,14%{fill:#e6ebf5}24%,92%{fill:var(--f)}100%{fill:#e6ebf5}}
-      @keyframes dPin{0%,16%{opacity:0}24%,92%{opacity:1}100%{opacity:0}}
-      @keyframes dTap{0%,30%{opacity:0;r:10}34%{opacity:1;r:10}42%{opacity:0;r:22}100%{opacity:0}}
-      @keyframes dSel{0%,34%{stroke:#fff;stroke-width:1}40%,92%{stroke:#d0102e;stroke-width:3}100%{stroke:#fff;stroke-width:1}}
-      @keyframes dHead{0%,38%{opacity:0}44%,92%{opacity:1}100%{opacity:0}}
-      @keyframes dC1{0%,42%{opacity:0;transform:translateY(12px)}48%,92%{opacity:1;transform:none}100%{opacity:0}}
-      @keyframes dC2{0%,48%{opacity:0;transform:translateY(12px)}54%,92%{opacity:1;transform:none}100%{opacity:0}}
-      @keyframes dC3{0%,54%{opacity:0;transform:translateY(12px)}60%,92%{opacity:1;transform:none}100%{opacity:0}}
-      @keyframes dBtn{0%,66%{box-shadow:0 0 0 0 rgba(208,16,46,0)}72%{box-shadow:0 0 0 6px rgba(208,16,46,.35)}80%,100%{box-shadow:0 0 0 0 rgba(208,16,46,0)}}
-      @media(prefers-reduced-motion:reduce){.dmo *{animation:none!important}.dmap path{fill:var(--f)}.dmap path.dsel{stroke:#d0102e;stroke-width:3}.dcard,.dhead{opacity:1}.dchip{background:var(--g2);color:var(--bg)}}
-      @media(max-width:640px){.dbody{grid-template-columns:minmax(0,1fr)}.dmo{margin:22px 0 4px}.dsteps em{margin-inline-start:0}}
       .hbg,.mnav,.mscrim{display:none}
       @media(max-width:1099px){
        nav .links{display:none}nav .wrap{flex-wrap:nowrap}
@@ -1089,7 +1058,6 @@
             <button type="button" class="hb2" data-go="job"><span data-i="heroB1">Cari Kerja Halal</span></button>
           </div>
         </div>
-        <a class="dmo" id="dmo" href="#bakat" hidden></a>
         <h2 data-i="who">Siapa Anda?</h2>
         <div class="roles">
           <button class="role" data-role="inv" style="--c: #0b2a6f">
@@ -5178,60 +5146,6 @@
               <div class="ctci"><span class="axic">${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</span><small>${T3("Telefon", "Phone", "电话")}</small><b>${CONTACT.telShow}</b><a href="tel:${CONTACT.tel}">${T3("Telefon kami", "Call us", "致电我们")} →</a></div>
             </div>`;
         }
-        /* Home: short looping demo of the Talent Map (real district counts, names and towns only; no contacts) */
-        function drawDemo() {
-          const el = document.getElementById("dmo");
-          if (!el || !GEO || !BAKAT.length) return;
-          const pts = [];
-          const rings = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
-          GEO.features.forEach((f) => rings(f.geometry).forEach((pl) => pl.forEach((r) => r.forEach((c) => pts.push(c)))));
-          const x0 = Math.min(...pts.map((c) => c[0])), x1 = Math.max(...pts.map((c) => c[0]));
-          const y0 = Math.min(...pts.map((c) => c[1])), y1 = Math.max(...pts.map((c) => c[1]));
-          const W = 400, sc = W / (x1 - x0), H = Math.round((y1 - y0) * sc);
-          const P = (c) => [((c[0] - x0) * sc).toFixed(1), ((y1 - c[1]) * sc).toFixed(1)];
-          const cnt = {};
-          BAKAT.forEach((b) => (cnt[b.d] = (cnt[b.d] || 0) + 1));
-          const col = (n) => (n >= 7 ? "#0b2a6f" : n >= 4 ? "#3d63c9" : n >= 2 ? "#8faaf0" : n >= 1 ? "#c4d4ff" : "#e6ebf5");
-          const SEL = "Johor Bahru";
-          let paths = "", pins = "";
-          GEO.features.forEach((f) => {
-            const nm = f.properties.name, n = cnt[nm] || 0;
-            let big = null, ba = 0;
-            const d = rings(f.geometry)
-              .map((pl) => {
-                const r = pl[0];
-                const a = Math.abs(r.reduce((s, c, i) => { const q = r[(i + 1) % r.length]; return s + c[0] * q[1] - q[0] * c[1]; }, 0));
-                if (a > ba) (ba = a), (big = r);
-                return pl.map((rr) => "M" + rr.map((c) => P(c).join(",")).join("L") + "Z").join("");
-              })
-              .join("");
-            paths += `<path class="${nm === SEL ? "dsel" : ""}" d="${d}" style="--f:${col(n)}"/>`;
-            const cx = big.reduce((s, c) => s + c[0], 0) / big.length, cy = big.reduce((s, c) => s + c[1], 0) / big.length;
-            const [px, py] = P([cx, cy]);
-            pins += `<g class="dpin" transform="translate(${px} ${py})">${nm === SEL ? '<circle class="dtap" r="12"/>' : ""}<circle r="10" fill="${n ? "#d0102e" : "#9aa6bf"}"/><text y="4">${n}</text></g>`;
-          });
-          const list = BAKAT.filter((b) => b.d === SEL).slice(0, 3);
-          const cert = T3("Eksekutif Halal", "Halal Executive", "清真主管");
-          const cards = list
-            .map((b, i) => `<div class="dcard dc${i + 1}"><b>${esc(b.n)}</b>${b.c && b.c.includes("hec") ? `<span class="dok">✓ ${cert}</span>` : ""}<small>📍 ${esc(b.town || b.d)}</small>${i === 0 ? `<span class="dbtn">✉ ${T3("Minta hubungan", "Request contact", "申请联系方式")}</span>` : ""}</div>`)
-            .join("");
-          el.setAttribute("aria-label", T3("Demo Peta Bakat Halal: buka Peta Bakat", "Halal Talent Map demo: open the Talent Map", "清真人才地图演示：打开人才地图"));
-          el.innerHTML = `
-            <div class="dbar"><i></i><i></i><i></i><span>${T3("Peta Bakat Halal Johor", "Johor Halal Talent Map", "柔佛清真人才地图")}</span></div>
-            <div class="dbody">
-              <div class="dmap"><svg viewBox="-6 -6 ${W + 12} ${H + 12}" aria-hidden="true">${paths}${pins}</svg></div>
-              <div class="dside">
-                <div class="dchips"><span>${T3("Saya perlukan:", "I need:", "我需要：")}</span><b class="dchip">${cert}</b></div>
-                <div class="dhead">${SEL} · <b>${cnt[SEL] || 0}</b> ${T3("bakat", "talent", "名人才")}</div>
-                ${cards}
-              </div>
-            </div>
-            <div class="dsteps"><span><b>1</b>${T3("Pilih jawatan", "Pick a role", "选岗位")}</span><span><b>2</b>${T3("Tekan daerah", "Tap a district", "点县区")}</span><span><b>3</b>${T3("Hubungi bakat", "Reach the talent", "联系人才")}</span><em>${T3("Cuba sekarang →", "Try it now →", "立即试用 →")}</em></div>`;
-          el.hidden = false;
-        }
-        document.getElementById("dmo").addEventListener("click", () => {
-          bkNext = "peta";
-        });
         function drawTL() {
           const lk = L === "ms" ? "ms" : L;
           document.getElementById("hStats").innerHTML = [
@@ -5401,7 +5315,6 @@
             aboutWatch();
           }
           drawTeam();
-          drawDemo();
           drawKursus();
           tlWatch();
           nearLabels();
