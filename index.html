@@ -517,6 +517,17 @@
       #talent .item{background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid var(--g2);border-radius:14px}#talent .item h4{font-size:16.5px}
       @media(max-width:860px){#bakat #pool{grid-template-columns:repeat(2,minmax(0,1fr))}#bakat #pool .stat:nth-child(3){border-inline-start:0}#bakat #pool .stat:nth-child(n+3){border-top:1px solid var(--line)}}
       @media(max-width:600px){#bakat .bksw{margin-top:8px}#bakat #pool{margin-inline:8px}#bakat #pool .stat{padding:14px}}
+      #peta .pmhead{position:relative;padding:clamp(24px,3.4vw,40px) clamp(22px,3.4vw,40px) clamp(64px,7vw,84px);border-radius:22px;color:#fff;background:radial-gradient(circle at 92% 0%,rgba(208,16,46,.5),transparent 40%),radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(135deg,#0b2a6f,#071a47);box-shadow:0 18px 40px -20px rgba(11,42,111,.55)}
+      #peta .pmhead h2{color:#fff;margin:8px 0 6px;font-size:clamp(32px,4.4vw,50px)}#peta .pmhead .lead{color:#d7e0f7;margin:0;max-width:640px}#peta .pmhead a{color:#fff}
+      body.trv #peta .pmhead{padding-bottom:clamp(24px,3.4vw,40px);margin-bottom:16px}
+      #peta #mapStats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:calc(-1*clamp(44px,5vw,56px)) clamp(12px,2.4vw,28px) 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(11,42,111,.45);overflow:hidden}
+      #peta #mapStats .stat{background:transparent;border:0;border-radius:0;padding:18px 20px;display:grid;gap:4px;align-content:start}#peta #mapStats .stat+.stat{border-inline-start:1px solid var(--line)}
+      #peta #mapStats .stat b{font-size:clamp(28px,3vw,38px);color:var(--g2)}#peta #mapStats .stat:last-child b{color:var(--fr)}#peta #mapStats .stat span{font-size:13px;line-height:1.4;color:var(--mute);opacity:1}
+      #peta .maphint{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:10px;background:light-dark(#eef2fa,#111c38);font-size:13px}
+      #peta .ctl{padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:12px 0 14px}
+      #peta .mapbox{border-radius:18px;box-shadow:0 14px 34px -24px rgba(11,42,111,.5)}
+      @media(max-width:860px){#peta #mapStats{grid-template-columns:repeat(2,minmax(0,1fr))}#peta #mapStats .stat:nth-child(3){border-inline-start:0}#peta #mapStats .stat:nth-child(n+3){border-top:1px solid var(--line)}}
+      @media(max-width:600px){#peta #mapStats{margin-inline:8px}#peta #mapStats .stat{padding:14px}}
       .hbg,.mnav,.mscrim{display:none}
       @media(max-width:1099px){
        nav .links{display:none}nav .wrap{flex-wrap:nowrap}
@@ -1266,6 +1277,8 @@
       </section>
       <section class="band mod" id="peta">
         <div class="wrap">
+          <div class="pmhead">
+          <p class="bkkick" data-i="pmKick">Direktori Halal JAKIM · Johor</p>
           <h2 data-i="m1h">Peta Halal</h2>
           <p class="lead no-trv" data-i="m1p">
             Zum masuk untuk melihat setiap syarikat. Bulatan merah menandakan daerah yang mempunyai jurang logistik
@@ -1278,6 +1291,8 @@
             >
             <a href="#peta" id="trvExit" data-i="trvX">Lihat peta penuh</a>
           </p>
+          </div>
+          <div class="stats pstrip no-trv" id="mapStats"></div>
           <p class="maphint">
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -1779,6 +1794,7 @@
             m7: "Research Team",
             nEco: "Halal Ecosystem",
             bkKick: "PS3 · Talent for JS-SEZ Industries",
+            pmKick: "JAKIM Halal Directory · Johor",
             fTag: "Connecting JS-SEZ halal companies with Johor halal talent.",
             fGo: "Quick links",
             fCopy: "© 2026 UTM CFiRST · Johor Innovation Challenge 2026 prototype",
@@ -1928,6 +1944,7 @@
             m7: "研究团队",
             nEco: "清真生态",
             bkKick: "PS3 · JS-SEZ 产业人才",
+            pmKick: "JAKIM 清真名录 · 柔佛",
             fTag: "连接 JS-SEZ 清真企业与柔佛清真人才。",
             fGo: "快速链接",
             fCopy: "© 2026 UTM CFiRST · 2026 柔佛创新挑战赛原型",
@@ -2645,6 +2662,20 @@
             ? G.map(gapCard).join("") +
               `<p class="s" style="margin:6px 0 0">${L === "en" ? `Based on ${B.length} JAKIM entries.` : L === "zh" ? `基于 ${B.length} 条 JAKIM 记录。` : `Berdasarkan ${B.length} entri JAKIM.`}</p>`
             : '<p class="s">—</p>';
+          const ms = document.getElementById("mapStats");
+          if (ms) {
+            const mn = new Map();
+            B.forEach((b) => mn.set(b.mc || b.id, b.np || 0));
+            const np = [...mn.values()].reduce((a, n) => a + n, 0);
+            ms.innerHTML = [
+              [B.length.toLocaleString("en"), T3("entiti bersijil JAKIM dipetakan", "JAKIM-certified entities mapped", "已标注的 JAKIM 认证实体")],
+              [np ? np.toLocaleString("en") : "…", T3("produk halal", "halal products", "清真产品")],
+              [used.length, T3("skim halal", "halal schemes", "清真类别")],
+              [G.length, T3("daerah dengan jurang logistik", "districts with logistics gaps", "物流缺口县区")],
+            ]
+              .map(([n, l]) => `<div class="stat card"><b>${B.length ? n : "…"}</b><span>${l}</span></div>`)
+              .join("");
+          }
         }
         const fZone = document.getElementById("fZone"),
           fSch = document.getElementById("fSch");
