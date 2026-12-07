@@ -5210,7 +5210,7 @@
             const [px, py] = P([cx, cy]);
             pins += `<g class="dpin" transform="translate(${px} ${py})">${nm === SEL ? '<circle class="dtap" r="12"/>' : ""}<circle r="10" fill="${n ? "#d0102e" : "#9aa6bf"}"/><text y="4">${n}</text></g>`;
           });
-          const list = BAKAT.filter((b) => b.d === SEL && !/norlila/i.test(b.n)).slice(0, 3); /* project lead asked not to appear in the demo */
+          const list = BAKAT.filter((b) => b.d === SEL).slice(0, 3);
           const cert = T3("Eksekutif Halal", "Halal Executive", "清真主管");
           const cards = list
             .map((b, i) => `<div class="dcard dc${i + 1}"><b>${esc(b.n)}</b>${b.c && b.c.includes("hec") ? `<span class="dok">✓ ${cert}</span>` : ""}<small>📍 ${esc(b.town || b.d)}</small>${i === 0 ? `<span class="dbtn">✉ ${T3("Minta hubungan", "Request contact", "申请联系方式")}</span>` : ""}</div>`)
