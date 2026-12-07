@@ -457,6 +457,18 @@
       @media(max-width:760px){.ctcgrid{grid-template-columns:minmax(0,1fr)}}
       /* Keep the footer below the first screen on short pages (e.g. Contact Us) */
       body:not(.home) main{min-height:100dvh}body:not(.home) main .mod.on{padding-bottom:clamp(48px,6vw,80px)}
+      .fx{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);align-items:start}
+      .fxbrand{display:grid;gap:12px;justify-items:start}.fxbrand .flogo{height:48px;width:auto}.fxtag{margin:0;font-size:16px;line-height:1.5;color:#fff;max-width:380px}
+      .fxbrand .fpart{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:12px;background:#fff}.fxbrand .fpart img{height:36px;width:auto}
+      footer h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#9fb3e6}
+      .fxlinks{display:grid;gap:2px;align-content:start}.fxlinks a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 0;width:fit-content}.fxlinks a:hover{color:#ff8a98}
+      .fxsdg .fsdg{display:flex;gap:8px;flex-wrap:wrap}.fxsdg .fsdg img{width:54px;height:54px;border-radius:6px}
+      .fxbot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#b9c6e6}
+      .fxcred a,.fxnote a{color:#dfe6f5}.fxnote{flex-basis:100%;font-size:13px}.fxnote summary{cursor:pointer;width:fit-content;color:#dfe6f5;font-weight:600;min-height:32px;display:flex;align-items:center}
+      .fxsdgn{margin:8px 0 0;font-size:12px;color:#9fb3e6}
+      .fxnote p{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:#b9c6e6;max-width:900px}
+      @media(max-width:860px){.fx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fxbrand{grid-column:1/-1}}
+      @media(max-width:520px){.fx{grid-template-columns:minmax(0,1fr)}.fxbot{flex-direction:column;align-items:flex-start}}
       .hbg,.mnav,.mscrim{display:none}
       @media(max-width:1099px){
        nav .links{display:none}nav .wrap{flex-wrap:nowrap}
@@ -1587,34 +1599,20 @@
     </main>
 
     <footer>
-      <div class="wrap fgrid">
-        <div class="fcol fbrand">
-          <div class="fhead">
-            <img class="flogo" src="assets/logo-h-rev.png" alt="Halal GeoTracker JS-SEZ" width="900" height="233" /><span
-              class="fpart"
-              ><img src="assets/utm.png" alt="Universiti Teknologi Malaysia" width="600" height="203" loading="lazy" /><img
-                src="assets/cfirst.png"
-                alt="CFiRST UTM"
-                width="200"
-                height="200"
-                loading="lazy"
-            /></span>
-          </div>
-          <h3>UTM CFiRST</h3>
-          <p data-i="foot1">
-            Pasukan: Norlila binti Amin Chng (ketua), Tyler Chok Ke Qing, Chua Kai Loon.
-          </p>
-          <p data-i="foot1m">Mentor: PM Dr Aminudin bin Hehsan, PM Dr Mohammad Naqib bin Hamdan, Dr Muhamad Zulhilmi bin Zailani.</p>
+      <div class="wrap fx">
+        <div class="fxbrand">
+          <img class="flogo" src="assets/logo-h-rev.png" alt="Halal GeoTracker JS-SEZ" width="900" height="233" />
+          <p class="fxtag" data-i="fTag">Menghubungkan syarikat halal JS-SEZ dengan bakat halal Johor.</p>
+          <span class="fpart"
+            ><img src="assets/utm.png" alt="Universiti Teknologi Malaysia" width="600" height="203" loading="lazy" /><img
+              src="assets/cfirst.png" alt="CFiRST UTM" width="200" height="200" loading="lazy"
+          /></span>
         </div>
-        <div class="fcol">
-          <h4 data-i="fData">Sumber Data</h4>
-          <p data-i="foot2">
-            Sumber data: Direktori Halal JAKIM (halal.gov.my), dikemas kini 3 Dis 2026; sampel demo kira-kira 15 entiti
-            setiap skim, bukan semua syarikat di Johor. Lokasi ialah anggaran ikut poskod. Sempadan daerah:
-            geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap. Semak status sijil terkini di laman rasmi JAKIM.
-          </p>
+        <div class="fxlinks" role="navigation" aria-label="Pautan">
+          <h4 data-i="fGo">Pautan pantas</h4>
+          <a href="#bakat" data-i="m4">Bakat Halal</a><a href="#peta" data-i="m1">Peta Halal</a><a href="#about" data-i="m0">Tentang</a><a href="#team" data-i="m7">Pasukan Penyelidik</a><a href="#hubungi" data-i="m8">Hubungi Kami</a>
         </div>
-        <div class="fcol">
+        <div class="fxsdg">
           <h4 data-i="fSdg">Matlamat Pembangunan Mampan</h4>
           <div class="fsdg">
             <img src="assets/sdg/goal-4.png" alt="SDG 4: Quality Education" width="88" height="88" loading="lazy" /><img
@@ -1637,6 +1635,19 @@
               loading="lazy"
             />
           </div>
+          <p class="fxsdgn" data-i="fSdgS">Ikon SDG tidak bermakna sokongan PBB.</p>
+        </div>
+      </div>
+      <div class="wrap fxbot">
+        <span><span data-i="fCopy">© 2026 UTM CFiRST · Prototaip Johor Innovation Challenge 2026</span></span>
+        <span class="fxcred"><span data-i="fDat">Data</span>: <a href="https://www.halal.gov.my" target="_blank" rel="noopener">JAKIM</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> CC BY 4.0</span>
+        <details class="fxnote">
+          <summary data-i="fNote">Nota data &amp; penafian SDG</summary>
+          <p data-i="foot2">
+            Sumber data: Direktori Halal JAKIM (halal.gov.my), dikemas kini 3 Dis 2026; sampel demo kira-kira 15 entiti
+            setiap skim, bukan semua syarikat di Johor. Lokasi ialah anggaran ikut poskod. Sempadan daerah:
+            geoBoundaries (CC BY 4.0). Peta: © OpenStreetMap. Semak status sijil terkini di laman rasmi JAKIM.
+          </p>
           <p>
             <span data-i="sdgD"
               >Penggunaan ikon SDG tidak bermakna Pertubuhan Bangsa-Bangsa Bersatu menyokong projek ini atau
@@ -1655,10 +1666,7 @@
               >Garis panduan penggunaan logo dan ikon SDG PBB (PDF)</a
             >
           </p>
-        </div>
-      </div>
-      <div class="wrap fbot">
-        <span data-i="r0">Prototaip Johor Innovation Challenge 2026 · UTM CFiRST · Data Direktori Halal JAKIM</span>
+        </details>
       </div>
     </footer>
 
@@ -1717,6 +1725,12 @@
             home: "Home",
             m7: "Research Team",
             nEco: "Halal Ecosystem",
+            fTag: "Connecting JS-SEZ halal companies with Johor halal talent.",
+            fGo: "Quick links",
+            fCopy: "© 2026 UTM CFiRST · Johor Innovation Challenge 2026 prototype",
+            fNote: "Data notes & SDG disclaimer",
+            fSdgS: "SDG icons do not imply UN endorsement.",
+            fDat: "Data",
             m8: "Contact Us",
             pjH: "No suitable candidate?",
             pjP: "Post your halal vacancy. Johor halal graduates will see it under Find Jobs.",
@@ -1859,6 +1873,12 @@
             home: "主页",
             m7: "研究团队",
             nEco: "清真生态",
+            fTag: "连接 JS-SEZ 清真企业与柔佛清真人才。",
+            fGo: "快速链接",
+            fCopy: "© 2026 UTM CFiRST · 2026 柔佛创新挑战赛原型",
+            fNote: "数据说明与 SDG 免责声明",
+            fSdgS: "使用 SDG 图标不代表联合国认可。",
+            fDat: "数据",
             m8: "联系我们",
             pjH: "没有合适的候选人？",
             pjP: "发布您的清真职位，柔佛清真毕业生会在“找工作”中看到。",
