@@ -426,6 +426,29 @@
       .ndiv{display:none}
       @media(min-width:1100px){body:not(.home) .links .ndiv{display:flex;align-items:center;gap:8px;margin:10px 4px 4px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--fr)}body:not(.home) .links .ndiv::after{content:"";flex:1;border-top:2px solid var(--fr)}body:not(.home) .links .ndiv:empty{margin:8px 4px}body:not(.home) .links .ndiv:empty::after{flex:1}}
       .mnav .mdiv{display:flex;align-items:center;gap:8px;margin:10px 12px 4px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--fr)}.mnav .mdiv::after{content:"";flex:1;border-top:2px solid var(--fr)}
+      .hubdlg{width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 30px 60px -20px rgba(7,26,71,.6)}
+      .hubdlg::backdrop{background:rgba(7,26,71,.55);backdrop-filter:blur(2px)}
+      .hfh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 20px;background:linear-gradient(135deg,#0b2a6f,#071a47);color:#fff;position:sticky;top:0;z-index:1}
+      .hfh b{font-size:19px}.hfh p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#d7e0f7}
+      .hfx{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+      .hfb{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:18px 20px 20px}
+      .hff{display:grid;gap:5px;font-size:13.5px;font-weight:700;min-width:0}.hff.w,.hfc,.hfsec,.hferr,.hfa,.hfcand,.hfok{grid-column:1/-1}.hff b{color:var(--fr)}
+      .hff input,.hff select,.hff textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;font-size:15px}
+      .hff textarea{resize:vertical}.hff :focus{outline:2px solid var(--g2);outline-offset:1px}
+      .hfc{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;cursor:pointer}.hfc input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--g2)}
+      .hfsec{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+      .hfcand{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:light-dark(#e8eefc,#1a2a55)}.hfcand small{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.hfcand b{font-size:17px;color:var(--g2)}
+      .hferr{margin:0;padding:10px 12px;border-radius:10px;background:light-dark(#fff1f3,#2a1220);color:var(--fr);font-weight:700;font-size:14px}
+      .hfa{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+      .hfa button,.hfa a{min-height:46px;padding:0 20px;border-radius:24px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+      .hfcancel{border:1.5px solid var(--line);background:transparent;color:var(--ink)}.hfgo{border:0;background:var(--r);color:#fff!important}.hfgo:disabled{opacity:.7;cursor:wait}
+      .hfhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+      .hfok{text-align:center;display:grid;gap:6px;justify-items:center;padding:8px 0}.hfok p{margin:0;color:var(--mute)}.hfok>b{font-size:20px}.hfok .hfa{justify-content:center}
+      .hfokic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1f9d55;color:#fff;font-size:28px;font-weight:800}
+      button.treq{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14px}
+      .jbempty{display:grid;gap:10px;justify-items:start}.jbempty p{margin:0;color:var(--mute)}.jb .jbco{display:block;color:var(--g2)}.jb .treq{margin-top:10px}
+      .postjob{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0;border:1.5px dashed var(--r)}.postjob p{margin:0;flex:1 1 260px}
+      @media(max-width:560px){.hfb{grid-template-columns:minmax(0,1fr)}}
       .hbg,.mnav,.mscrim{display:none}
       @media(max-width:1099px){
        nav .links{display:none}nav .wrap{flex-wrap:nowrap}
@@ -1358,6 +1381,10 @@
               <div id="talent" class="list"></div>
             </div>
           </div>
+          <div class="card postjob" data-bv="peta">
+            <p><b data-i="pjH">Tiada calon yang sesuai?</b> <span data-i="pjP">Iklankan jawatan halal anda. Graduan halal Johor akan melihatnya di bahagian Cari Kerja.</span></p>
+            <button type="button" class="treq" data-postjob data-i="pjB">＋ Iklankan jawatan halal</button>
+          </div>
           <div class="card" style="margin: 16px 0; border-color: var(--g2)" data-bv="peta">
             <b data-i="cohortH">22 graduan Juruaudit Halal Dalaman, UTM CFiRST × JHDC (Ogos 2026)</b>
             <p class="s" style="margin: 4px 0 0" data-i="cohortP">Nama tidak dipaparkan.</p>
@@ -1399,6 +1426,9 @@
               <div id="vac" class="list"></div>
             </div>
           </div>
+          <h3 class="sech" data-bv="kerja"><span class="num">3</span><span data-i="jbH">Jawatan Halal dari Majikan</span></h3>
+          <p class="s" data-i="jbP" data-bv="kerja">Jawatan sebenar yang diiklankan oleh syarikat di Johor dan telah disemak oleh pasukan kami.</p>
+          <div class="card" data-bv="kerja"><div id="jobs" class="list"></div></div>
           <h3 class="sech" id="bkKursusH" data-bv="kursus"><span class="num">1</span><span data-i="bkK">Cari Kursus</span></h3>
           <p class="s" data-i="kurP" data-bv="kursus">
             Kursus yang diperlukan atau disyorkan untuk jawatan halal (MPPHM 2020; MHMS 2020). Semak tarikh dan yuran
@@ -1541,6 +1571,7 @@
           <div class="team adv" id="tmAdv"></div>
         </div>
       </section>
+      <dialog class="hubdlg" id="hubDlg" aria-label="Borang"></dialog>
     </main>
 
     <footer>
@@ -1674,6 +1705,11 @@
             home: "Home",
             m7: "Research Team",
             nEco: "Halal Ecosystem",
+            pjH: "No suitable candidate?",
+            pjP: "Post your halal vacancy. Johor halal graduates will see it under Find Jobs.",
+            pjB: "＋ Post a halal vacancy",
+            jbH: "Halal Jobs from Employers",
+            jbP: "Real vacancies posted by companies in Johor and checked by our team.",
             dev: "Developed by",
             swipe: "Swipe to view",
             tlH: "Building Johor's Halal Talent",
@@ -1810,6 +1846,11 @@
             home: "主页",
             m7: "研究团队",
             nEco: "清真生态",
+            pjH: "没有合适的候选人？",
+            pjP: "发布您的清真职位，柔佛清真毕业生会在“找工作”中看到。",
+            pjB: "＋ 发布清真职位",
+            jbH: "雇主发布的清真职位",
+            jbP: "柔佛企业发布、经团队审核的真实职位。",
             dev: "开发单位",
             swipe: "滑动查看",
             tlH: "培养柔佛清真人才",
@@ -3404,7 +3445,7 @@
             : "";
           const LN = { ms: T3("Bahasa Melayu", "Malay", "马来语"), en: T3("Inggeris", "English", "英语"), zh: T3("Mandarin", "Mandarin", "华语") };
           const lang = `<div class="tlang">${T3("Bahasa", "Languages", "语言")}: ${p.lang ? p.lang.map((k) => (k === "zh" ? `<b>${LN[k]}</b>` : LN[k] || k)).join(" · ") : `<i>${T3("belum direkod", "not recorded yet", "尚未记录")}</i>`}</div>`;
-          return `<div class="item"><h4>${esc(p.n)}</h4>${badge}${lang}${certs.length ? `<div class="tags" style="margin:4px 0">${certs.map((c) => `<span class="tag cert">✓ ${c}</span>`).join("")}</div>` : ""}<small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L === "en" ? "Education" : L === "zh" ? "教育背景" : "Latar pendidikan"}</small><br>${lv ? `<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span>` : ""}<small class="tedu">${esc(p.f)}</small><small class="s">${esc(p.i)}</small><div class="tloc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span>${esc(p.town)}${p.d && p.d !== p.town ? ", " + esc(p.d) : ""}</span></div><a class="treq" href="${mailto(T3("Permintaan hubungan bakat halal: ", "Halal talent contact request: ", "清真人才联系请求：") + p.n, T3("Nama calon: ", "Candidate: ", "候选人：") + p.n + "\n" + T3("Jawatan diperlukan: ", "Role needed: ", "所需岗位：") + (tRole ? TR[tRole]() : "") + "\n" + T3("Nama syarikat:\nLokasi premis:\nNo. telefon:", "Company name:\nSite location:\nPhone:", "公司名称：\n厂址：\n电话：")) }">✉ ${T3("Minta hubungan", "Request contact", "申请联系方式")}</a>${SHOW_CONTACT && (p.ph || p.em) ? `<div class="tc">${p.ph ? `<a href="tel:${esc(p.ph.replace(/[^\d+]/g, ""))}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg> ${esc(p.ph)}</a>` : ""}${p.ph && p.em ? " · " : ""}${p.em ? `<a href="mailto:${esc(p.em)}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${esc(p.em)}</a>` : ""}</div>` : ""}</div>`;
+          return `<div class="item"><h4>${esc(p.n)}</h4>${badge}${lang}${certs.length ? `<div class="tags" style="margin:4px 0">${certs.map((c) => `<span class="tag cert">✓ ${c}</span>`).join("")}</div>` : ""}<small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L === "en" ? "Education" : L === "zh" ? "教育背景" : "Latar pendidikan"}</small><br>${lv ? `<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span>` : ""}<small class="tedu">${esc(p.f)}</small><small class="s">${esc(p.i)}</small><div class="tloc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span>${esc(p.town)}${p.d && p.d !== p.town ? ", " + esc(p.d) : ""}</span></div><button type="button" class="treq" data-req="${esc(p.n)}">✉ ${T3("Minta hubungan", "Request contact", "申请联系方式")}</button>${SHOW_CONTACT && (p.ph || p.em) ? `<div class="tc">${p.ph ? `<a href="tel:${esc(p.ph.replace(/[^\d+]/g, ""))}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg> ${esc(p.ph)}</a>` : ""}${p.ph && p.em ? " · " : ""}${p.em ? `<a href="mailto:${esc(p.em)}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${esc(p.em)}</a>` : ""}</div>` : ""}</div>`;
         }
         function tList() {
           const c = tCount(),
@@ -4880,6 +4921,163 @@
           const a = e.target.closest("[data-bk]");
           if (a) bkNext = a.dataset.bk;
         });
+        /* Employer flow: "Request contact" form + "Post a halal vacancy" form.
+           Saved via a Google Apps Script web app (halal_talent_backend.gs) into a Google Sheet.
+           Until HUB_URL is set, the filled form opens as an e-mail so nothing is lost.
+           No sample jobs: the list only shows vacancies the team has approved. */
+        const HUB_URL = "";
+        const DISTS = ["Johor Bahru", "Kulai", "Pontian", "Kota Tinggi", "Batu Pahat", "Muar", "Tangkak", "Segamat", "Kluang", "Mersing"];
+        const ROLES3 = () => [T3("Eksekutif Halal", "Halal Executive", "清真主管"), T3("Penyelia Halal", "Halal Supervisor", "清真督导"), T3("Juruaudit Halal Dalaman", "Internal Halal Auditor", "内部清真审核员")];
+        const hubRef = (p) => p + "-" + Date.now().toString(36).toUpperCase().slice(-6);
+        function hubForm(kind, pre) {
+          const dlg = document.getElementById("hubDlg");
+          const f = (id, lab, inner, req, wide) => `<label class="hff${wide ? " w" : ""}" for="${id}"><span>${lab}${req ? ' <b aria-hidden="true">*</b>' : ""}</span>${inner}</label>`;
+          const inp = (id, type, req, ph, val) => `<input id="${id}" name="${id}" type="${type}"${req ? " required" : ""}${ph ? ` placeholder="${esc(ph)}"` : ""}${val ? ` value="${esc(val)}"` : ""} />`;
+          const sel = (id, opts, val, req) => `<select id="${id}" name="${id}"${req ? " required" : ""}><option value="">${T3("Pilih…", "Choose…", "请选择…")}</option>${opts.map((o) => `<option${o === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+          const chk = (id, lab, req) => `<label class="hfc"><input type="checkbox" id="${id}" name="${id}"${req ? " required" : ""} /><span>${lab}</span></label>`;
+          const pdpa = chk("pdpa", T3("Saya bersetuju maklumat ini digunakan untuk tujuan platform ini, menurut Akta Perlindungan Data Peribadi (PDPA) 2010.", "I agree this information may be used for this platform, under the Personal Data Protection Act (PDPA) 2010.", "我同意本平台依据 2010 年《个人资料保护法》(PDPA) 使用这些资料。"), 1);
+          let head, sub, body;
+          if (kind === "request") {
+            head = T3("Minta hubungan calon", "Request contact with a candidate", "申请联系候选人");
+            sub = T3("Kami tidak memaparkan nombor telefon atau e-mel bakat. Pasukan kami akan hubungi calon dahulu, kemudian membalas anda.", "We never show talent phone numbers or e-mails. Our team contacts the candidate first, then replies to you.", "我们不公开人才的电话或电邮。团队会先联系候选人，再回复您。");
+            body =
+              `<div class="hfcand"><small>${T3("Calon", "Candidate", "候选人")}</small><b>${esc(pre.candidate)}</b></div>` +
+              f("role", T3("Jawatan diperlukan", "Role needed", "所需岗位"), sel("role", ROLES3(), pre.role, 1), 1) +
+              f("district", T3("Daerah premis", "Site district", "厂址所在县"), sel("district", DISTS, pre.district, 1), 1) +
+              f("company", T3("Nama syarikat", "Company name", "公司名称"), inp("company", "text", 1), 1, 1) +
+              f("name", T3("Nama anda", "Your name", "您的姓名"), inp("name", "text", 1), 1) +
+              f("email", T3("E-mel", "E-mail", "电邮"), inp("email", "email", 1), 1) +
+              f("phone", T3("Telefon (pilihan)", "Phone (optional)", "电话（可选）"), inp("phone", "tel"), 0) +
+              f("message", T3("Mesej (pilihan)", "Message (optional)", "留言（可选）"), `<textarea id="message" name="message" rows="3" maxlength="1000"></textarea>`, 0, 1) +
+              pdpa;
+          } else {
+            head = T3("Iklankan jawatan halal", "Post a halal vacancy", "发布清真职位");
+            sub = T3("Untuk syarikat di Johor. Pasukan kami menyemak setiap jawatan sebelum ia dipaparkan.", "For companies in Johor. Our team checks every vacancy before it is shown.", "适用于柔佛企业。每个职位经团队审核后才会显示。");
+            const t = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+            body =
+              f("company", T3("Nama syarikat (seperti SSM)", "Company name (as in SSM)", "公司名称（与 SSM 一致）"), inp("company", "text", 1), 1, 1) +
+              f("ssm", T3("No. SSM", "SSM number", "SSM 注册号"), inp("ssm", "text", 1), 1) +
+              f("role", T3("Jawatan", "Role", "岗位"), sel("role", ROLES3(), pre.role, 1), 1) +
+              f("district", T3("Daerah", "District", "县"), sel("district", DISTS, pre.district, 1), 1) +
+              f("town", T3("Bandar / kawasan", "Town / area", "城镇／地区"), inp("town", "text"), 0) +
+              f("salary", T3("Gaji (RM, pilihan)", "Salary (RM, optional)", "薪资（令吉，可选）"), inp("salary", "text", 0, T3("cth. 3,000 – 4,000", "e.g. 3,000 – 4,000", "例：3,000 – 4,000")), 0) +
+              f("closing", T3("Tarikh tutup", "Closing date", "截止日期"), inp("closing", "date", 1, "", t), 1) +
+              f("details", T3("Syarat & tugas", "Requirements & duties", "要求与职责"), `<textarea id="details" name="details" rows="3" maxlength="1200" required></textarea>`, 1, 1) +
+              f("apply", T3("Cara memohon (akan dipaparkan)", "How to apply (will be shown)", "申请方式（将公开显示）"), inp("apply", "text", 1, T3("Pautan iklan atau e-mel HR syarikat", "Job ad link or company HR e-mail", "招聘链接或公司 HR 电邮")), 1, 1) +
+              chk("zh", T3("Perlu penutur Mandarin", "Mandarin speaker needed", "需要会说华语")) +
+              `<p class="hfsec">${T3("Pegawai untuk dihubungi (tidak dipaparkan)", "Contact person (not shown publicly)", "联系人（不公开）")}</p>` +
+              f("name", T3("Nama", "Name", "姓名"), inp("name", "text", 1), 1) +
+              f("email", T3("E-mel", "E-mail", "电邮"), inp("email", "email", 1), 1) +
+              f("phone", T3("Telefon (pilihan)", "Phone (optional)", "电话（可选）"), inp("phone", "tel"), 0) +
+              chk("truth", T3("Saya sahkan jawatan ini benar dan sedang dibuka.", "I confirm this vacancy is real and open.", "我确认此职位真实且正在招聘。"), 1) +
+              pdpa;
+          }
+          dlg.innerHTML = `<form class="hf" novalidate>
+            <div class="hfh"><div><b>${head}</b><p>${sub}</p></div><button type="button" class="hfx" aria-label="${T3("Tutup", "Close", "关闭")}">×</button></div>
+            <div class="hfb">${body}<input class="hfhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <p class="hferr" role="alert" hidden></p>
+              <div class="hfa"><button type="button" class="hfcancel">${T3("Batal", "Cancel", "取消")}</button><button type="submit" class="hfgo">${kind === "request" ? T3("Hantar permintaan", "Send request", "发送申请") : T3("Hantar untuk semakan", "Submit for review", "提交审核")}</button></div>
+            </div></form>`;
+          const form = dlg.querySelector("form");
+          const close = () => dlg.close();
+          dlg.querySelector(".hfx").onclick = close;
+          dlg.querySelector(".hfcancel").onclick = close;
+          form.onsubmit = async (e) => {
+            e.preventDefault();
+            const err = form.querySelector(".hferr");
+            if (!form.checkValidity()) {
+              const bad = form.querySelector(":invalid");
+              err.textContent = T3("Sila lengkapkan ruangan bertanda *.", "Please complete the fields marked *.", "请填写带 * 的栏目。");
+              err.hidden = false;
+              bad && bad.focus();
+              return;
+            }
+            const d = Object.fromEntries(new FormData(form));
+            d.type = kind;
+            d.pdpa = !!form.pdpa.checked;
+            if (kind === "job") (d.zh = !!form.zh.checked), (d.truth = !!form.truth.checked);
+            if (kind === "request") d.candidate = pre.candidate;
+            d.lang = L;
+            d.ref = hubRef(kind === "request" ? "HC" : "HJ");
+            const go = form.querySelector(".hfgo");
+            go.disabled = true;
+            go.textContent = T3("Menghantar…", "Sending…", "发送中…");
+            let sent = false;
+            if (HUB_URL) {
+              try {
+                await fetch(HUB_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+                sent = true;
+              } catch (x) {}
+            }
+            const lines = Object.entries(d)
+              .filter(([k]) => !["type", "website", "lang", "pdpa", "truth"].includes(k))
+              .map(([k, v]) => k + ": " + (v === true ? "Ya" : v === false ? "Tidak" : v))
+              .join("\n");
+            const mail = mailto((kind === "request" ? "Permintaan hubungan " : "Jawatan halal baharu ") + d.ref, lines);
+            dlg.querySelector(".hfb").innerHTML = `<div class="hfok"><span class="hfokic" aria-hidden="true">✓</span>
+              <b>${sent ? (kind === "request" ? T3("Permintaan diterima", "Request received", "申请已收到") : T3("Jawatan dihantar untuk semakan", "Vacancy sent for review", "职位已提交审核")) : T3("Hampir siap: hantar e-mel ini", "Almost done: send this e-mail", "差一步：发送这封电邮")}</b>
+              <p>${T3("No. rujukan", "Reference no.", "参考编号")}: <b>${d.ref}</b></p>
+              <p>${sent ? (kind === "request" ? T3("Pasukan UTM CFiRST akan menghubungi calon, kemudian membalas anda melalui e-mel.", "The UTM CFiRST team will contact the candidate, then reply to you by e-mail.", "UTM CFiRST 团队会先联系候选人，再通过电邮回复您。") : T3("Jawatan akan dipaparkan di bahagian Cari Kerja selepas disemak pasukan.", "The vacancy appears under Find Jobs once the team has checked it.", "团队审核后，职位会出现在“找工作”中。")) : T3("Borang dalam talian belum disambung. Tekan butang di bawah untuk menghantar butiran yang sama melalui e-mel.", "The online form is not connected yet. Press the button below to send the same details by e-mail.", "在线表格尚未连接。请点下方按钮，以电邮发送同样的资料。")}</p>
+              <div class="hfa">${sent ? "" : `<a class="hfgo" href="${mail}">${T3("Buka e-mel", "Open e-mail", "打开电邮")}</a>`}<button type="button" class="hfcancel">${T3("Tutup", "Close", "关闭")}</button></div></div>`;
+            dlg.querySelector(".hfb .hfcancel").onclick = close;
+            if (sent && kind === "job") setTimeout(loadJobs, 1500);
+          };
+          dlg.showModal();
+          setTimeout(() => {
+            const x = form.querySelector("select, input:not(.hfhp)");
+            x && x.focus();
+          }, 30);
+        }
+        document.addEventListener("click", (e) => {
+          const r = e.target.closest("[data-req]");
+          if (r) {
+            e.preventDefault();
+            const p = BAKAT.find((x) => x.n === r.dataset.req) || {};
+            const roleTxt = tRole && TR[tRole] ? TR[tRole]() : "";
+            return hubForm("request", { candidate: r.dataset.req, role: ROLES3().includes(roleTxt) ? roleTxt : "", district: tSel || "" });
+          }
+          const j = e.target.closest("[data-postjob]");
+          if (j) {
+            e.preventDefault();
+            hubForm("job", { district: tSel || "" });
+          }
+        });
+        document.getElementById("hubDlg").addEventListener("click", (e) => {
+          if (e.target.id === "hubDlg") e.target.close();
+        });
+        var JOBS = null;
+        async function loadJobs() {
+          if (!HUB_URL) return ((JOBS = []), drawJobs());
+          try {
+            const r = await fetch(HUB_URL, { cache: "no-store" });
+            const j = await r.json();
+            JOBS = (j && j.jobs) || [];
+          } catch (x) {
+            JOBS = JOBS || [];
+          }
+          drawJobs();
+        }
+        function drawJobs() {
+          const el = document.getElementById("jobs");
+          if (!el) return;
+          const post = `<button type="button" class="treq" data-postjob>＋ ${T3("Iklankan jawatan halal", "Post a halal vacancy", "发布清真职位")}</button>`;
+          if (JOBS == null) return (el.innerHTML = `<p class="s">${T3("Memuatkan…", "Loading…", "加载中…")}</p>`);
+          if (!JOBS.length)
+            return (el.innerHTML = `<div class="jbempty"><p>${T3("Belum ada jawatan daripada majikan yang telah disemak. Kami tidak memaparkan contoh atau jawatan rekaan.", "No employer vacancies have been checked yet. We do not show sample or made-up jobs.", "暂无经审核的雇主职位。我们不显示示例或虚构职位。")}</p>${post}</div>`);
+          const fd = (s) => {
+            const d = new Date(s);
+            return isNaN(d) ? esc(s) : d.toLocaleDateString(L === "zh" ? "zh-CN" : L === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short", year: "numeric" });
+          };
+          const link = (a) => (/^https?:\/\//.test(a) ? `<a class="treq" href="${esc(a)}" target="_blank" rel="noopener">${T3("Mohon", "Apply", "申请")} ↗</a>` : /@/.test(a) ? `<a class="treq" href="mailto:${esc(a)}">${T3("Mohon", "Apply", "申请")} ✉</a>` : `<small>${esc(a)}</small>`);
+          el.innerHTML =
+            JOBS.map(
+              (j) => `<div class="item jb"><h4>${esc(j.role)}</h4><b class="jbco">${esc(j.company)}</b>
+              <div class="tloc"><span>${esc(j.town ? j.town + ", " : "")}${esc(j.district)}</span></div>
+              <div class="tags" style="margin:6px 0">${j.salary ? `<span class="tag">RM ${esc(j.salary)}</span>` : ""}${j.zh ? `<span class="tag cert">${T3("Perlu Mandarin", "Mandarin needed", "需华语")}</span>` : ""}<span class="tag">${T3("Tutup", "Closes", "截止")} ${fd(j.closing)}</span></div>
+              <p class="s" style="margin:4px 0 0;white-space:pre-line">${esc(j.details)}</p><div>${link(String(j.apply || ""))}</div></div>`,
+            ).join("") + `<div style="margin-top:10px">${post}</div>`;
+        }
+        loadJobs();
         function drawTL() {
           const lk = L === "ms" ? "ms" : L;
           document.getElementById("hStats").innerHTML = [
@@ -5044,6 +5242,7 @@
           if (drawAbout.l !== L) {
             drawAbout.l = L;
             drawAbout();
+            drawJobs();
             aboutWatch();
           }
           drawTeam();
