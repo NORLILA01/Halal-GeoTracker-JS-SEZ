@@ -455,6 +455,8 @@
       .ctci::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--g2),var(--r))}
       .ctci small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.ctci b{font-size:16.5px;line-height:1.45;overflow-wrap:anywhere}.ctci a{font-weight:800;color:var(--fr);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
       @media(max-width:760px){.ctcgrid{grid-template-columns:minmax(0,1fr)}}
+      /* Keep the footer below the first screen on short pages (e.g. Contact Us) */
+      body:not(.home) main{min-height:100dvh}body:not(.home) main .mod.on{padding-bottom:clamp(48px,6vw,80px)}
       .hbg,.mnav,.mscrim{display:none}
       @media(max-width:1099px){
        nav .links{display:none}nav .wrap{flex-wrap:nowrap}
