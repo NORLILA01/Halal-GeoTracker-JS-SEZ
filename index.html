@@ -423,6 +423,9 @@
        .rc-go{min-width:0;padding-inline-start:10px}.rc-go b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
        .lmenu{flex:none}.lmenu .lbtn{padding-inline:10px;gap:5px}.lmenu .lbtn svg:last-child{display:none}
       }
+      .ndiv{display:none}
+      @media(min-width:1100px){body:not(.home) .links .ndiv{display:flex;align-items:center;gap:8px;margin:10px 4px 4px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}body:not(.home) .links .ndiv::after{content:"";flex:1;border-top:1px solid var(--line)}body:not(.home) .links .ndiv:empty{margin:8px 4px}body:not(.home) .links .ndiv:empty::after{flex:1}}
+      .mnav .mdiv{display:flex;align-items:center;gap:8px;margin:10px 12px 4px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}.mnav .mdiv::after{content:"";flex:1;border-top:1px solid var(--line)}
       .hbg,.mnav,.mscrim{display:none}
       @media(max-width:1099px){
        nav .links{display:none}nav .wrap{flex-wrap:nowrap}
@@ -803,7 +806,6 @@
         /></span>
         <div class="links">
           <span class="ind" aria-hidden="true"></span><a href="#about" data-i="m0">Tentang</a
-          ><a href="#peta" data-i="m1">Peta Halal</a
           ><a href="#bakat" class="hasmenu" id="bkTab" aria-haspopup="true" aria-expanded="false" aria-controls="bkMenu"
             ><span data-i="m4">Bakat Halal</span
             ><svg class="chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
@@ -815,6 +817,8 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               /></svg></a
+          ><a href="#peta" data-i="m1">Peta Halal</a
+          ><span class="ndiv" role="separator"><span data-i="nEco">Ekosistem Halal</span></span
           ><a href="#skim" data-i="m2">Semak Sijil Halal</a><a href="#bahan" data-i="m3">Cari Bahan Mentah</a
           ><a href="#logistik" data-i="m5">Logistik Halal</a><a href="#pelabur" class="hasmenu" id="invTab" aria-haspopup="true" aria-expanded="false" aria-controls="invMenu"
             ><span data-i="m6">Gerbang Pelabur</span
@@ -827,6 +831,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               /></svg></a
+          ><span class="ndiv" role="separator"></span
           ><a href="#team" data-i="m7">Pasukan Penyelidik</a>
         </div>
         <div class="rolewrap" id="roleWrap">
@@ -1668,6 +1673,7 @@
             oTr: "Transport",
             home: "Home",
             m7: "Research Team",
+            nEco: "Halal Ecosystem",
             dev: "Developed by",
             swipe: "Swipe to view",
             tlH: "Building Johor's Halal Talent",
@@ -1803,6 +1809,7 @@
             oTr: "运输",
             home: "主页",
             m7: "研究团队",
+            nEco: "清真生态",
             dev: "开发单位",
             swipe: "滑动查看",
             tlH: "培养柔佛清真人才",
@@ -5345,7 +5352,7 @@
           );
         }
         function mnavDraw() {
-          const links = [...document.querySelectorAll("nav .links a")];
+          const links = [...document.querySelectorAll("nav .links a, nav .links .ndiv")];
           const subOf = (m) =>
             [...document.querySelectorAll(m + " button")]
               .map((b) => `<button type="button" data-sec="${b.dataset.sec}">${b.innerHTML}</button>`)
@@ -5356,6 +5363,7 @@
             '">' +
             links
               .map((a) => {
+                if (a.classList.contains("ndiv")) return `<div class="mdiv" role="separator">${a.textContent.trim()}</div>`;
                 const h = a.getAttribute("href"),
                   txt = (a.querySelector("[data-i]") || a).textContent.trim();
                 return (
