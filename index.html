@@ -499,6 +499,24 @@
       .fxnote p{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:#b9c6e6;max-width:900px}
       @media(max-width:860px){.fx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fxbrand{grid-column:1/-1}}
       @media(max-width:520px){.fx{grid-template-columns:minmax(0,1fr)}.fxbot{flex-direction:column;align-items:flex-start}}
+      /* Halal Talent: premium layout (7 Dec 2026) */
+      #bakat .bkhead{position:relative;margin-bottom:0;padding:clamp(24px,3.4vw,40px) clamp(22px,3.4vw,40px) clamp(64px,7vw,84px);border-radius:22px;color:#fff;background:radial-gradient(circle at 92% 0%,rgba(208,16,46,.5),transparent 40%),radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(135deg,#0b2a6f,#071a47);box-shadow:0 18px 40px -20px rgba(11,42,111,.55)}
+      #bakat .bkhead h2{color:#fff;margin:8px 0 6px;font-size:clamp(32px,4.4vw,50px)}#bakat .bkhead .lead{color:#d7e0f7;margin:0;max-width:560px}
+      .bkkick{display:inline-block;margin:0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+      #bakat .bksw{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}#bakat .bksw button{color:#e6ecfa}#bakat .bksw button.on,#bakat .bksw button[aria-pressed=true]{background:#fff;color:#0b2a6f}
+      #bakat[data-view=kerja] .bkhead,#bakat[data-view=kursus] .bkhead{padding-bottom:clamp(24px,3.4vw,40px);margin-bottom:20px}
+      #bakat #pool{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:calc(-1*clamp(44px,5vw,56px)) clamp(12px,2.4vw,28px) 0;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(11,42,111,.45);overflow:hidden}
+      #bakat #pool .stat{background:transparent;border:0;border-radius:0;padding:18px 20px;display:grid;gap:4px;align-content:start}#bakat #pool .stat+.stat{border-inline-start:1px solid var(--line)}
+      #bakat #pool .stat b{font-size:clamp(28px,3vw,38px);color:var(--g2);letter-spacing:-.01em}#bakat #pool .stat:first-child b{color:var(--fr)}
+      #bakat #pool .stat span{font-size:13px;line-height:1.4;color:var(--mute);opacity:1}
+      .poolnote{margin:10px clamp(12px,2.4vw,28px) 0;font-size:12.5px;color:var(--mute)}
+      #bakat #bkPeta{margin-top:clamp(30px,4vw,44px);font-size:clamp(22px,2.2vw,27px);padding-inline-start:14px;border-inline-start:5px solid var(--r)}
+      #bakat [data-i=talCons]{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:10px;background:light-dark(#eef2fa,#111c38);font-size:12.5px!important;opacity:1!important}#bakat [data-i=talCons]::before{content:"🔒";font-size:12px}
+      #bakat .trole{padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:14px 0}
+      #bakat .tmap>div:first-child .tbox,#bakat .tpanel{border-radius:18px;box-shadow:0 14px 34px -24px rgba(11,42,111,.5)}
+      #talent .item{background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid var(--g2);border-radius:14px}#talent .item h4{font-size:16.5px}
+      @media(max-width:860px){#bakat #pool{grid-template-columns:repeat(2,minmax(0,1fr))}#bakat #pool .stat:nth-child(3){border-inline-start:0}#bakat #pool .stat:nth-child(n+3){border-top:1px solid var(--line)}}
+      @media(max-width:600px){#bakat .bksw{margin-top:8px}#bakat #pool{margin-inline:8px}#bakat #pool .stat{padding:14px}}
       .hbg,.mnav,.mscrim{display:none}
       @media(max-width:1099px){
        nav .links{display:none}nav .wrap{flex-wrap:nowrap}
@@ -1411,6 +1429,7 @@
         <div class="wrap">
           <div class="bkhead">
             <div>
+              <p class="bkkick" data-i="bkKick">PS3 · Bakat untuk Industri JS-SEZ</p>
               <h2 data-i="m4h">Bakat Halal</h2>
               <p class="lead" data-i="m4p">Semak kelayakan anda, lihat syarikat halal berdekatan yang mungkin mengambil pekerja.</p>
             </div>
@@ -1421,6 +1440,7 @@
             </div>
           </div>
           <div class="stats" id="pool" style="color: var(--ink)" data-bv="peta"></div>
+          <p class="poolnote" id="poolNote" data-bv="peta"></p>
           <h3 class="sech" id="bkPeta" data-i="talH" data-bv="peta">Peta Bakat Halal Johor</h3>
           <p class="s" data-i="talP" data-bv="peta">Pilih jawatan yang anda perlukan, kemudian tekan daerah premis anda.</p>
           <p class="s" data-i="talCons" data-bv="peta" style="font-size:12px;opacity:.85">Projek rintis: hanya nama, kelayakan dan bandar dipaparkan; tiada nombor telefon atau e-mel. Kelak, bakat akan mendaftar sendiri dan memberi persetujuan sebelum profil mereka dipaparkan.</p>
@@ -1758,6 +1778,7 @@
             home: "Home",
             m7: "Research Team",
             nEco: "Halal Ecosystem",
+            bkKick: "PS3 · Talent for JS-SEZ Industries",
             fTag: "Connecting JS-SEZ halal companies with Johor halal talent.",
             fGo: "Quick links",
             fCopy: "© 2026 UTM CFiRST · Johor Innovation Challenge 2026 prototype",
@@ -1906,6 +1927,7 @@
             home: "主页",
             m7: "研究团队",
             nEco: "清真生态",
+            bkKick: "PS3 · JS-SEZ 产业人才",
             fTag: "连接 JS-SEZ 清真企业与柔佛清真人才。",
             fGo: "快速链接",
             fCopy: "© 2026 UTM CFiRST · 2026 柔佛创新挑战赛原型",
@@ -3399,14 +3421,19 @@
             [
               nOk,
               L === "en"
-                ? "certified halal entries in Johor; most must appoint halal staff, by company size (MPPHM 2020, Procedure 18)"
+                ? "certified halal entries in Johor"
                 : L === "zh"
-                  ? "柔佛清真认证条目；多数须按公司规模任命清真人员（MPPHM 2020 第18程序）"
-                  : "entri halal bersijil di Johor; kebanyakannya wajib melantik staf halal, ikut saiz syarikat (MPPHM 2020, Prosedur 18)",
+                  ? "柔佛清真认证条目"
+                  : "entri halal bersijil di Johor",
             ],
           ]
             .map(([n, l]) => `<div class="stat card"><b>${n}</b><span>${l}</span></div>`)
             .join("");
+          document.getElementById("poolNote").textContent = T3(
+            "Kebanyakan syarikat bersijil wajib melantik staf halal, ikut saiz syarikat (MPPHM 2020, Prosedur 18).",
+            "Most certified companies must appoint halal staff, by company size (MPPHM 2020, Procedure 18).",
+            "多数认证企业须按公司规模任命清真人员（MPPHM 2020 第18程序）。",
+          );
           drawTMap();
         }
         /* One fixed figure everywhere: public Johor entries in site_entries (JAKIM Halal Directory crawl, 4 Dec 2026). */
