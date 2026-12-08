@@ -856,7 +856,9 @@
       @media(max-width:600px){.heroB .hb1{min-height:58px;font-size:19px}}
       /* Home hero: light red (left) to light blue (right), fading to white below (8 Dec 2026) */
       #home.landing{background:linear-gradient(180deg,transparent 0%,transparent 55%,var(--bg) 92%),linear-gradient(90deg,light-dark(#fbe3e7,#2a1426) 0%,light-dark(#f4eaf1,#1a1a3a) 50%,light-dark(#dde7f8,#0f1f48) 100%)}
-      .landing h2[data-i=who]{border-top:0}/* no hard line: gradient flows into "Siapa Anda?" (8 Dec 2026) */
+      /* Clear red-to-navy divider above "Siapa Anda?" (Lila, 8 Dec 2026) */
+      .landing h2[data-i=who]{border-top:0;position:relative}
+      .landing h2[data-i=who]::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,1120px);height:4px;border-radius:4px;background:linear-gradient(90deg,var(--fr),var(--g2))}
 </style>
     <script>
       new MutationObserver(() => {
