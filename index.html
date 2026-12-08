@@ -842,7 +842,15 @@
        .leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
        .leaflet-marker-icon.port::after{content:"";position:absolute;inset:-14px}
       }
-    </style>
+          /* Language button: bigger, more visible (8 Dec 2026) */
+      #lbtn{min-height:50px;padding:8px 18px;gap:8px;border:2px solid var(--g2);border-radius:999px;background:var(--g2);color:#fff;font-size:17px;font-weight:800;letter-spacing:.02em;box-shadow:0 6px 18px -6px rgba(11,42,111,.55);transition:transform .2s,box-shadow .2s,background-color .2s}
+      #lbtn svg:first-child{width:24px;height:24px}#lbtn svg:last-child{display:inline;width:14px;height:14px}
+      #lbtn:hover,#lbtn[aria-expanded=true]{background:var(--fr);border-color:var(--fr);box-shadow:0 8px 22px -6px rgba(208,16,46,.55)}
+      #lbtn:focus-visible{outline:3px solid var(--fr);outline-offset:3px}
+      .lpop button{font-size:16px}
+      @media(max-width:1099px){#lbtn{min-height:44px;padding:6px 14px;font-size:16px}#lbtn svg:first-child{width:21px;height:21px}}
+      @media(max-width:380px){#lbtn{width:auto;padding-inline:10px}#lcur{display:inline}#lbtn svg:last-child{display:none}}
+</style>
     <script>
       new MutationObserver(() => {
         for (const c of document.querySelectorAll(".stack td:not([data-l])")) {
