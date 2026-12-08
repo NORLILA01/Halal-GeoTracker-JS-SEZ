@@ -1457,7 +1457,7 @@
           <p class="poolnote" id="poolNote" data-bv="peta"></p>
           <h3 class="sech" id="bkPeta" data-i="talH" data-bv="peta">Peta Bakat Halal Johor</h3>
           <p class="s" data-i="talP" data-bv="peta">Pilih jawatan yang anda perlukan, kemudian tekan daerah premis anda.</p>
-          <p class="s" data-i="talCons" data-bv="peta" style="font-size:12px;opacity:.85">Projek rintis: hanya nama, kelayakan dan bandar dipaparkan; tiada nombor telefon atau e-mel. Kelak, bakat akan mendaftar sendiri dan memberi persetujuan sebelum profil mereka dipaparkan.</p>
+          <p class="s" data-i="talCons" data-bv="peta" style="font-size:12px;opacity:.85">Projek rintis: hanya nama, kelayakan, bandar dan e-mel dipaparkan; tiada nombor telefon. Kelak, bakat akan mendaftar sendiri dan memberi persetujuan sebelum profil mereka dipaparkan.</p>
           <div class="trole" data-bv="peta" role="group" aria-labelledby="tRoleL"><b id="tRoleL" data-i="tRoleL">Saya perlukan:</b><span id="tRoles"></span><button type="button" id="tZh" class="tzh" aria-pressed="false"></button></div>
           <div class="grid2 tmap" data-bv="peta">
             <div>
@@ -1785,7 +1785,7 @@
             nearP: "Tap “Find halal food near me”. Your location is only used in this browser and is not saved.",
             talH: "Johor Halal Talent Map",
             talP: "Pick the role you need, then tap your site's district.",
-            talCons: "Pilot: only names, qualifications and towns are shown; no phone numbers or emails. Later, talent will register themselves and give consent before their profile is shown.",
+            talCons: "Pilot: only names, qualifications, towns and emails are shown; no phone numbers. Later, talent will register themselves and give consent before their profile is shown.",
             oAll: "All",
             oWh: "Warehousing",
             oTr: "Transport",
@@ -1935,7 +1935,7 @@
             nearP: "点击“查找附近的清真餐厅”。您的位置仅在本浏览器中使用，不会被保存。",
             talH: "柔佛清真人才地图",
             talP: "选择所需岗位，然后点击您厂址所在的县区。",
-            talCons: "试点阶段：仅显示姓名、资历和所在城镇，不显示电话或电邮。日后人才将自行注册，并在同意后才显示其档案。",
+            talCons: "试点阶段：仅显示姓名、资历、所在城镇和电邮，不显示电话。日后人才将自行注册，并在同意后才显示其档案。",
             oAll: "全部",
             oWh: "仓储",
             oTr: "运输",
@@ -3468,7 +3468,7 @@
         }
         /* One fixed figure everywhere: public Johor entries in site_entries (JAKIM Halal Directory crawl, 4 Dec 2026). */
         const N_JOHOR = 3574;
-        const SHOW_CONTACT = false; /* phone/email removed from public data on the project lead's request (5 Dec 2026); contact goes through the team */
+        const SHOW_CONTACT = true; /* email only, on the project lead's request (8 Dec 2026); phone numbers stay hidden */
         let tmap,
           tHi,
           tLayer,
@@ -3569,7 +3569,7 @@
             : "";
           const LN = { ms: T3("Bahasa Melayu", "Malay", "马来语"), en: T3("Inggeris", "English", "英语"), zh: T3("Mandarin", "Mandarin", "华语") };
           const lang = `<div class="tlang">${T3("Bahasa", "Languages", "语言")}: ${p.lang ? p.lang.map((k) => (k === "zh" ? `<b>${LN[k]}</b>` : LN[k] || k)).join(" · ") : `<i>${T3("belum direkodkan", "not recorded yet", "尚未记录")}</i>`}</div>`;
-          return `<div class="item"><h4>${esc(p.n)}</h4>${badge}${lang}${certs.length ? `<div class="tags" style="margin:4px 0">${certs.map((c) => `<span class="tag cert">✓ ${c}</span>`).join("")}</div>` : ""}<small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L === "en" ? "Education" : L === "zh" ? "教育背景" : "Latar pendidikan"}</small><br>${lv ? `<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span>` : ""}<small class="tedu">${esc(p.f)}</small><small class="s">${esc(p.i)}</small><div class="tloc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span>${esc(p.town)}${p.d && p.d !== p.town ? ", " + esc(p.d) : ""}</span></div><button type="button" class="treq" data-req="${esc(p.n)}">✉ ${T3("Minta hubungan", "Request contact", "申请联系方式")}</button>${SHOW_CONTACT && (p.ph || p.em) ? `<div class="tc">${p.ph ? `<a href="tel:${esc(p.ph.replace(/[^\d+]/g, ""))}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg> ${esc(p.ph)}</a>` : ""}${p.ph && p.em ? " · " : ""}${p.em ? `<a href="mailto:${esc(p.em)}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${esc(p.em)}</a>` : ""}</div>` : ""}</div>`;
+          return `<div class="item"><h4>${esc(p.n)}</h4>${badge}${lang}${certs.length ? `<div class="tags" style="margin:4px 0">${certs.map((c) => `<span class="tag cert">✓ ${c}</span>`).join("")}</div>` : ""}<small class="s" style="text-transform:uppercase;letter-spacing:.04em;font-weight:700">${L === "en" ? "Education" : L === "zh" ? "教育背景" : "Latar pendidikan"}</small><br>${lv ? `<span class="tag" style="background:var(--g);color:#fff;border-color:var(--g)">${lv}</span>` : ""}<small class="tedu">${esc(p.f)}</small><small class="s">${esc(p.i)}</small><div class="tloc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4 0-7 3-7 6.9 0 5.2 7 12.1 7 12.1s7-6.9 7-12.1c0-3.9-3-6.9-7-6.9zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg><span>${esc(p.town)}${p.d && p.d !== p.town ? ", " + esc(p.d) : ""}</span></div><button type="button" class="treq" data-req="${esc(p.n)}">✉ ${T3("Minta hubungan", "Request contact", "申请联系方式")}</button>${SHOW_CONTACT && p.em ? `<div class="tc">${p.em ? `<a href="mailto:${esc(p.em)}"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${esc(p.em)}</a>` : ""}</div>` : ""}</div>`;
         }
         function tList() {
           const c = tCount(),
