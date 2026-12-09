@@ -1474,7 +1474,7 @@
           <p class="poolnote" id="poolNote" data-bv="peta"></p>
           <h3 class="sech" id="bkPeta" data-i="talH" data-bv="peta">Peta Bakat Halal Johor</h3>
           <p class="s" data-i="talP" data-bv="peta">Pilih jawatan yang anda perlukan, kemudian tekan daerah premis anda.</p>
-          <p class="s" data-i="talCons" data-bv="peta" style="font-size:12px;opacity:.85">Projek rintis: hanya nama, kelayakan, bandar dan e-mel dipaparkan; tiada nombor telefon. Kelak, bakat akan mendaftar sendiri dan memberi persetujuan sebelum profil mereka dipaparkan.</p>
+          <p class="s" data-i="talCons" data-bv="peta" style="font-size:12px;opacity:.85">Projek rintis: hanya nama, kelayakan, bandar dan e-mel dipaparkan. E-mel ialah saluran rasmi untuk syarikat menghubungi bakat; nombor telefon dan alamat tidak dipaparkan. Kelak, bakat akan mendaftar sendiri dan memberi persetujuan sebelum profil mereka dipaparkan.</p>
           <div class="trole" data-bv="peta" role="group" aria-labelledby="tRoleL"><b id="tRoleL" data-i="tRoleL">Saya perlukan:</b><span id="tRoles"></span><button type="button" id="tZh" class="tzh" aria-pressed="false"></button></div>
           <div class="grid2 tmap" data-bv="peta">
             <div>
@@ -1802,7 +1802,7 @@
             nearP: "Tap “Find halal food near me”. Your location is only used in this browser and is not saved.",
             talH: "Johor Halal Talent Map",
             talP: "Pick the role you need, then tap your site's district.",
-            talCons: "Pilot: only names, qualifications, towns and emails are shown; no phone numbers. Later, talent will register themselves and give consent before their profile is shown.",
+            talCons: "Pilot: only names, qualifications, towns and e-mails are shown. E-mail is the official channel for companies to contact talent; phone numbers and addresses are not shown. Later, talent will register themselves and give consent before their profile is shown.",
             oAll: "All",
             oWh: "Warehousing",
             oTr: "Transport",
@@ -1952,7 +1952,7 @@
             nearP: "点击“查找附近的清真餐厅”。您的位置仅在本浏览器中使用，不会被保存。",
             talH: "柔佛清真人才地图",
             talP: "选择所需岗位，然后点击您厂址所在的县区。",
-            talCons: "试点阶段：仅显示姓名、资历、所在城镇和电邮，不显示电话。日后人才将自行注册，并在同意后才显示其档案。",
+            talCons: "试点阶段：仅显示姓名、资历、所在城镇和电邮。电邮是企业联系人才的官方渠道；不显示电话号码和地址。日后人才将自行注册，并在同意后才显示其档案。",
             oAll: "全部",
             oWh: "仓储",
             oTr: "运输",
@@ -5121,7 +5121,7 @@
           let head, sub, body;
           if (kind === "request") {
             head = T3("Minta hubungan calon", "Request contact with a candidate", "申请联系候选人");
-            sub = T3("Kami tidak memaparkan nombor telefon atau e-mel bakat. Pasukan kami akan menghubungi calon dahulu, kemudian membalas anda.", "We never show talent phone numbers or e-mails. Our team contacts the candidate first, then replies to you.", "我们不公开人才的电话或电邮。团队会先联系候选人，再回复您。");
+            sub = T3("E-mel bakat ialah saluran rasmi untuk dihubungi; nombor telefon tidak dipaparkan. Anda boleh menghantar e-mel terus, atau isi borang ini dan pasukan kami akan menghubungi calon dahulu, kemudian membalas anda.", "Each talent's e-mail is the official contact channel; phone numbers are not shown. You can e-mail them directly, or fill in this form and our team will contact the candidate first, then reply to you.", "人才的电邮是官方联系渠道；电话号码不公开。您可以直接发电邮，或填写此表格，团队会先联系候选人，再回复您。");
             body =
               `<div class="hfcand"><small>${T3("Calon", "Candidate", "候选人")}</small><b>${esc(pre.candidate)}</b></div>` +
               f("role", T3("Jawatan diperlukan", "Role needed", "所需岗位"), sel("role", ROLES3(), pre.role, 1), 1) +
