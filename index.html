@@ -852,11 +852,10 @@
       @media(max-width:380px){#lbtn{width:auto;padding-inline:10px}#lcur{display:inline}#lbtn svg:last-child{display:none}}
       /* Hero "Rekrut Bakat Halal" button: bigger (8 Dec 2026) */
       .heroB{align-items:center}
-      .heroB button{min-height:64px;padding:0 38px;font-size:clamp(18px,1.6vw,21px);font-weight:800;border-radius:999px;box-sizing:border-box}
-      .heroB .hb1{border:2px solid var(--r);box-shadow:0 10px 26px -8px rgba(208,16,46,.55)}
-      .heroB .hb2{border-width:2px}
-      @media(min-width:601px){.heroB button{min-width:300px}}
-      @media(max-width:600px){.heroB button{min-height:58px;font-size:19px}}
+      /* Hero: "Rekrut Bakat Halal" (employers, main user) clearly bigger than "Cari Kerja Halal" (Lila, 11 Dec 2026) */
+      .heroB .hb1{min-height:72px;padding:0 46px;font-size:clamp(20px,1.8vw,24px);font-weight:800;border-radius:999px;box-shadow:0 12px 30px -8px rgba(208,16,46,.6)}
+      .heroB .hb2{min-height:48px;padding:0 24px;font-size:16px;font-weight:700}
+      @media(max-width:600px){.heroB .hb1{min-height:64px;font-size:21px}.heroB .hb2{min-height:46px;font-size:15px}}
       /* Home hero: light red (left) to light blue (right), fading to white below (8 Dec 2026) */
       #home.landing{background:linear-gradient(180deg,transparent 0%,transparent 55%,var(--bg) 92%),linear-gradient(90deg,light-dark(#fbe3e7,#2a1426) 0%,light-dark(#f4eaf1,#1a1a3a) 50%,light-dark(#dde7f8,#0f1f48) 100%)}
       /* Clear red-to-navy divider above "Siapa Anda?" (Lila, 8 Dec 2026) */
