@@ -2,10 +2,8 @@
 <html lang="ms">
   <head>
     <script>
-      /* Splash screen: once per visit (session) */
-      try {
-        if (!sessionStorage.getItem("hgSplash")) document.documentElement.classList.add("splash");
-      } catch (e) {}
+      /* Splash screen: on every page load (Lila, 11 Dec 2026) */
+      document.documentElement.classList.add("splash");
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -6520,9 +6518,6 @@
             if (!document.documentElement.classList.contains("splash")) return;
             document.documentElement.classList.remove("splash");
             sp && sp.remove();
-            try {
-              sessionStorage.setItem("hgSplash", "1");
-            } catch (e) {}
           };
           sp && sp.addEventListener("animationend", (e) => e.target === sp && done());
           setTimeout(done, 4000); /* failsafe */
