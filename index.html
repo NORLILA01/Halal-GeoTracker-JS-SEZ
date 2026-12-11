@@ -861,9 +861,20 @@
       /* Clear red-to-navy divider above "Siapa Anda?" (Lila, 8 Dec 2026) */
       .landing h2[data-i=who]{border-top:0;position:relative}
       .landing h2[data-i=who]::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,1120px);height:4px;border-radius:4px;background:linear-gradient(90deg,var(--fr),var(--g2))}
-      /* Role cards: equal size, no lift on hover so one never looks bigger (Lila, 11 Dec 2026) */
+      /* Role cards: "Syarikat / Pelabur" (main user) bigger than "Pencari Kerja" (Lila, 11 Dec 2026) */
       .roles:not(.small) .role:hover{transform:none;box-shadow:0 10px 26px -12px rgba(11,42,111,.35)}
-      @media(max-width:600px){.roles:not(.small) .role{grid-row:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}.roles:not(.small) .role>*{align-self:center}.roles:not(.small) .role .go{margin-top:12px}}
+      .roles:not(.small){align-items:center}
+      .roles:not(.small) .role[data-role=job]{grid-row:auto;display:flex;flex-direction:column;align-items:center;padding-block:20px}
+      .roles:not(.small) .role[data-role=job]>*{align-self:center}.roles:not(.small) .role[data-role=job] .go{margin-top:10px}
+      .roles:not(.small) .role[data-role=job] svg{width:60px;height:60px}
+      .roles:not(.small) .role[data-role=inv]{grid-row:auto;display:flex;flex-direction:column;align-items:center;padding-block:34px;border-top-width:12px;box-shadow:0 16px 36px -16px rgba(11,42,111,.45)}
+      .roles:not(.small) .role[data-role=inv]>*{align-self:center}.roles:not(.small) .role[data-role=inv] .go{margin-top:14px}
+      .roles:not(.small) .role[data-role=inv] svg{width:96px;height:96px}
+      .roles:not(.small) .role[data-role=inv] h3{font-size:clamp(26px,2.8vw,34px)}
+      .roles:not(.small) .role[data-role=inv] p{font-size:18px}
+      .roles:not(.small) .role[data-role=inv] .go{font-size:18px}
+      @media(min-width:601px){.roles:not(.small){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+      @media(max-width:600px){.roles:not(.small) .role[data-role=inv]{grid-row:auto;display:flex;flex-direction:column;align-items:center}.roles:not(.small) .role[data-role=inv]>*{align-self:center}.roles:not(.small) .role[data-role=inv] .go{margin-top:12px}.roles:not(.small) .role[data-role=inv] svg{width:80px;height:80px}.roles:not(.small) .role[data-role=inv] h3{font-size:26px}}
 </style>
     <script>
       new MutationObserver(() => {
@@ -5289,15 +5300,6 @@
               <div class="ctci"><span class="axic">${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</span><small>${T3("Telefon", "Phone", "电话")}</small><b>${CONTACT.telShow}</b><a href="tel:${CONTACT.tel}">${T3("Telefon kami", "Call us", "致电我们")} →</a></div>
             </div>`;
         }
-        function eqRoles() {
-          const rs = [...document.querySelectorAll(".roles:not(.small) > .role")];
-          rs.forEach((r) => (r.style.minHeight = ""));
-          const h = Math.max(0, ...rs.map((r) => r.getBoundingClientRect().height));
-          if (h) rs.forEach((r) => (r.style.minHeight = h + "px"));
-        }
-        addEventListener("resize", eqRoles);
-        addEventListener("load", eqRoles);
-        document.fonts && document.fonts.ready.then(eqRoles);
         function drawTL() {
           const lk = L === "ms" ? "ms" : L;
           document.getElementById("hStats").innerHTML = [
@@ -5414,7 +5416,6 @@
           document.getElementById("tmAdv").innerHTML = TEAM.adv.map(card).join("");
         }
         function setLang(l) {
-          setTimeout(eqRoles, 0);
           L = l;
           document.documentElement.lang = l;
           document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = t(e.dataset.i)));
