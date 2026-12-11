@@ -898,13 +898,13 @@
       @keyframes splFade{to{opacity:0;visibility:hidden}}
       @media(prefers-reduced-motion:reduce){html.splash #splash{animation:splFade .4s ease 2.2s forwards}#splash img,#splash .spT{animation:none;opacity:1;transform:none;filter:none}#splash::after{display:none}html.splash #home .wrap{animation:none}}
       /* Research Team: project lead card larger than members (Lila, 11 Dec 2026) */
-      @media(min-width:840px){#tmCore{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch}#tmCore>.mem:not(:first-child){margin-block:22px}}
-      #tmCore>.mem:first-child{padding:30px 24px;border-top-width:10px;box-shadow:0 18px 40px -18px rgba(208,16,46,.45)}
-      #tmCore>.mem:first-child img,#tmCore>.mem:first-child .ini{width:180px;height:180px;margin-bottom:16px}
-      #tmCore>.mem:first-child h4{font-size:24px}
-      @media(min-width:553px) and (max-width:839px){#tmCore>.mem:first-child{width:min(100%,460px)}}
-      #tmCore>.mem:first-child .mrole{font-size:15.5px}
-      #tmCore>.mem:first-child .aff{font-size:15px}
+      @media(min-width:840px){#tmCore{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch}#tmCore>.mem:not(:first-child){margin-block:8px}}
+      #tmCore>.mem:first-child{padding:24px 20px;border-top-width:8px;box-shadow:0 14px 30px -18px rgba(208,16,46,.4)}
+      #tmCore>.mem:first-child img,#tmCore>.mem:first-child .ini{width:150px;height:150px;margin-bottom:12px}
+      #tmCore>.mem:first-child h4{font-size:20px}
+      @media(min-width:553px) and (max-width:839px){#tmCore>.mem:first-child{width:min(100%,380px)}}
+      #tmCore>.mem:first-child .mrole{font-size:14.5px}
+      #tmCore>.mem:first-child .aff{font-size:14px}
 </style>
     <script>
       new MutationObserver(() => {
