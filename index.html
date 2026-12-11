@@ -912,6 +912,12 @@
       .mnav-in{background:linear-gradient(180deg,light-dark(#e2eafa,#101c3e) 0%,light-dark(#f1eef7,#171a3a) 50%,light-dark(#fbe2e7,#2a1426) 100%)}
       .mnav a:hover,.mnav a:focus-visible,.mnav button:hover,.mnav button:focus-visible{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08))}
       .mnav a[aria-current=page]{background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12))}
+      /* Halal Talent tabs: much bigger and clearer (Lila, 11 Dec 2026) */
+      #bakat .bksw{padding:5px;gap:4px;border-width:1.5px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+      #bakat .bksw button{min-height:54px;padding:10px 26px;font-size:clamp(17px,1.5vw,20px);font-weight:800;color:#fff;letter-spacing:.01em}
+      #bakat .bksw button:hover{background:rgba(255,255,255,.16)}
+      #bakat .bksw button.on,#bakat .bksw button[aria-pressed=true]{background:#fff;color:#0b2a6f;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+      @media(max-width:600px){#bakat .bksw{width:100%}#bakat .bksw button{flex:1;min-height:52px;padding:8px 4px;font-size:16px}}
 </style>
     <script>
       new MutationObserver(() => {
