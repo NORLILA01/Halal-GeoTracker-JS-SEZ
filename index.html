@@ -918,6 +918,15 @@
       #bakat .bksw button:hover{background:rgba(255,255,255,.16)}
       #bakat .bksw button.on,#bakat .bksw button[aria-pressed=true]{background:#fff;color:#0b2a6f;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
       @media(max-width:600px){#bakat .bksw{width:100%}#bakat .bksw button{flex:1;min-height:52px;padding:8px 4px;font-size:16px}}
+      /* Halal Talent pathway: tabs grouped by audience + 3 steps (Lila, 11 Dec 2026) */
+      #bakat .bksw{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding:0;border:0;background:none;margin-top:6px}
+      #bakat .bkg{display:flex;flex-direction:column;gap:6px}
+      #bakat .bkg small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#cdd8f3;padding-inline-start:10px}
+      #bakat .bkp{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3)}
+      #bakat .bksteps{list-style:none;counter-reset:bks;display:flex;flex-wrap:wrap;gap:8px 10px;margin:16px 0 0;padding:0}
+      #bakat .bksteps li{counter-increment:bks;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px}
+      #bakat .bksteps li::before{content:counter(bks);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#d0102e;color:#fff;font-size:13px;font-weight:800}
+      @media(max-width:600px){#bakat .bksw{width:100%;gap:10px}#bakat .bkg{flex:1 1 100%}#bakat .bkp{width:100%}#bakat .bkp button{flex:1}#bakat .bksteps li{font-size:13px}}
 </style>
     <script>
       new MutationObserver(() => {
@@ -1532,12 +1541,13 @@
             <div>
               <p class="bkkick" data-i="bkKick">PS3 · Bakat untuk Industri JS-SEZ</p>
               <h2 data-i="m4h">Bakat Halal</h2>
-              <p class="lead" data-i="m4p">Semak kelayakan anda dan lihat syarikat halal berdekatan yang mungkin sedang mengambil pekerja.</p>
+              <p class="lead" id="bkLead">Untuk majikan: cari Eksekutif Halal, Penyelia Halal dan Juruaudit Halal Dalaman yang layak berhampiran premis anda.</p>
+              <ol class="bksteps" id="bkSteps"></ol>
             </div>
             <div class="bksw" role="group" aria-label="Bakat Halal">
-              <button type="button" data-bview="peta" data-i="bkV1">Peta Bakat</button
-              ><button type="button" data-bview="kerja" data-i="bkJ">Cari Kerja</button
-              ><button type="button" data-bview="kursus" data-i="bkK">Cari Kursus</button>
+              <div class="bkg"><small data-i="bkAud1">Untuk Majikan</small><div class="bkp"><button type="button" data-bview="peta" data-i="bkV1">Peta Bakat</button></div></div
+              ><div class="bkg"><small data-i="bkAud2">Untuk Pencari Kerja</small><div class="bkp"><button type="button" data-bview="kerja" data-i="bkJ">Cari Kerja</button
+              ><button type="button" data-bview="kursus" data-i="bkK">Cari Kursus</button></div></div>
             </div>
           </div>
           <div class="stats" id="pool" style="color: var(--ink)" data-bv="peta"></div>
@@ -1880,6 +1890,8 @@
             m7: "Research Team",
             nEco: "Halal Ecosystem",
             bkKick: "PS3 · Talent for JS-SEZ Industries",
+            bkAud1: "For Employers",
+            bkAud2: "For Job Seekers",
             pmKick: "JAKIM Halal Directory · Johor",
             fTag: "Connecting JS-SEZ halal companies with Johor halal talent.",
             fGo: "Quick links",
@@ -2030,6 +2042,8 @@
             m7: "研究团队",
             nEco: "清真生态",
             bkKick: "PS3 · JS-SEZ 产业人才",
+            bkAud1: "企业",
+            bkAud2: "求职者",
             pmKick: "JAKIM 清真名录 · 柔佛",
             fTag: "连接 JS-SEZ 清真企业与柔佛清真人才。",
             fGo: "快速链接",
@@ -5470,6 +5484,10 @@
           document.getElementById("tmAdv").innerHTML = TEAM.adv.map(card).join("");
         }
         function setLang(l) {
+          setTimeout(() => {
+            const bk = document.getElementById("bakat");
+            if (bk && typeof bkPath === "function") bkPath(bk.dataset.view || "peta");
+          }, 0);
           L = l;
           document.documentElement.lang = l;
           document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = t(e.dataset.i)));
@@ -6105,9 +6123,29 @@
         }
         const invOpen = navDrop(invTab, invMenu, invGo);
         let bkNext = null;
+        const BK_PATH = {
+          peta: [
+            ["Untuk majikan: cari Eksekutif Halal, Penyelia Halal dan Juruaudit Halal Dalaman yang layak berhampiran premis anda.", "For employers: find qualified Halal Executives, Halal Supervisors and Internal Halal Auditors near your premises.", "企业专用：在厂址附近寻找合格的清真主管、清真督导和内部清真审核员。"],
+            [["Pilih jawatan yang diperlukan", "Choose the role you need", "选择所需岗位"], ["Tekan daerah premis anda", "Tap your site's district", "点击厂址所在县区"], ["E-mel bakat atau minta hubungan", "E-mail the talent or request contact", "发电邮给人才或申请联系"]],
+          ],
+          kerja: [
+            ["Untuk pencari kerja: semak kelayakan anda dan lihat syarikat halal berdekatan yang mungkin sedang mengambil pekerja.", "For job seekers: check your qualifications and see nearby halal companies that may be hiring.", "求职者专用：检查您的资格，查看附近可能招聘的清真企业。"],
+            [["Isi profil anda", "Fill in your profile", "填写个人资料"], ["Lihat syarikat halal berdekatan", "See nearby halal companies", "查看附近清真企业"], ["Lihat jawatan daripada majikan", "See jobs from employers", "查看雇主发布的职位"]],
+          ],
+          kursus: [
+            ["Untuk pencari kerja: cari kursus yang diperlukan untuk jawatan halal.", "For job seekers: find the courses required for halal roles.", "求职者专用：查找清真岗位所需的课程。"],
+            [["Pilih jawatan sasaran", "Choose your target role", "选择目标岗位"], ["Lihat kursus yang diperlukan", "See the required courses", "查看所需课程"], ["Hubungi penyedia kursus", "Contact the course provider", "联系课程提供方"]],
+          ],
+        };
+        function bkPath(v) {
+          const P = BK_PATH[v] || BK_PATH.peta;
+          document.getElementById("bkLead").textContent = T3(...P[0]);
+          document.getElementById("bkSteps").innerHTML = P[1].map((x) => `<li>${esc(T3(...x))}</li>`).join("");
+        }
         function bkView(v) {
           const s = document.getElementById("bakat");
           s.dataset.view = v;
+          bkPath(v);
           s.querySelectorAll(".bksw [data-bview]").forEach((b) => {
             b.classList.toggle("on", b.dataset.bview === v);
             b.setAttribute("aria-pressed", b.dataset.bview === v);
@@ -6573,7 +6611,11 @@
             } else setTimeout(() => lmap.invalidateSize(), 30);
           }
           if (id === "bakat") {
-            bkView(bkNext || "peta");
+            let rNow = ROLE_NOW;
+            try {
+              rNow = rNow || localStorage.getItem("hgt-role") || "";
+            } catch (e) {}
+            bkView(bkNext || (rNow === "job" ? "kerja" : "peta"));
             bkNext = null;
           }
           window.scrollTo(0, 0);
