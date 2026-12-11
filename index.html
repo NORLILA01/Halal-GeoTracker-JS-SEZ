@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="ms">
   <head>
+    <script>
+      /* Splash screen: once per visit (session) */
+      try {
+        if (!sessionStorage.getItem("hgSplash")) document.documentElement.classList.add("splash");
+      } catch (e) {}
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Halal GeoTracker JS-SEZ</title>
@@ -875,6 +881,16 @@
       .roles:not(.small) .role[data-role=inv] .go{font-size:18px}
       @media(min-width:601px){.roles:not(.small){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
       @media(max-width:600px){.roles:not(.small) .role[data-role=inv]{grid-row:auto;display:flex;flex-direction:column;align-items:center}.roles:not(.small) .role[data-role=inv]>*{align-self:center}.roles:not(.small) .role[data-role=inv] .go{margin-top:12px}.roles:not(.small) .role[data-role=inv] svg{width:80px;height:80px}.roles:not(.small) .role[data-role=inv] h3{font-size:26px}}
+      /* Splash screen (Lila, 11 Dec 2026): logo fades in, holds 1.5s, slides up to reveal the hero */
+      #splash{display:none}
+      html.splash #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,24px);position:fixed;inset:0;z-index:10000;background:linear-gradient(90deg,#fbe3e7 0%,#f4eaf1 50%,#dde7f8 100%);box-shadow:0 24px 60px rgba(11,42,111,.25);animation:splUp .85s cubic-bezier(.76,0,.24,1) 2.2s forwards;will-change:transform}
+      html.splash body{overflow:hidden}
+      #splash img{width:min(72vw,440px,60vh);height:auto;opacity:0;transform:scale(.96);animation:splIn .7s cubic-bezier(.2,.8,.2,1) .05s forwards}
+      #splash .spT{margin:0;padding:0 20px;text-align:center;color:#0b2a6f;font-weight:700;font-size:clamp(14px,1.5vw,18px);letter-spacing:.02em;opacity:0;transform:translateY(6px);animation:splIn .7s cubic-bezier(.2,.8,.2,1) .35s forwards}
+      @keyframes splIn{to{opacity:1;transform:none}}
+      @keyframes splUp{to{transform:translateY(-100%)}}
+      @keyframes splFade{to{opacity:0;visibility:hidden}}
+      @media(prefers-reduced-motion:reduce){html.splash #splash{animation:splFade .4s ease 2.2s forwards}#splash img,#splash .spT{animation:none;opacity:1;transform:none}}
 </style>
     <script>
       new MutationObserver(() => {
@@ -888,6 +904,17 @@
     </script>
   </head>
   <body class="home">
+    <div id="splash" aria-hidden="true">
+      <img src="assets/logo-v.png" alt="" width="900" height="748" />
+      <p class="spT" id="spT">Menyokong Pelan Kemajuan Halal Negeri Johor</p>
+      <script>
+        try {
+          var spl = localStorage.getItem("hgt-lang");
+          if (spl === "en") document.getElementById("spT").textContent = "Supporting the Johor State Halal Development Plan";
+          else if (spl === "zh") document.getElementById("spT").textContent = "支持柔佛州清真发展计划";
+        } catch (e) {}
+      </script>
+    </div>
     <a class="skip" id="skip" href="#home" data-i="skip">Langkau ke kandungan utama</a>
     <script>
       /* Skip link: move keyboard focus to the heading of the page that is showing, without changing the URL */
@@ -6472,7 +6499,21 @@
           );
         }
         document.querySelector("#heroLogo .lglobe").addEventListener("click", () => lgPlay());
-        if (document.body.classList.contains("home")) lgPlay();
+        const SPLASH = document.documentElement.classList.contains("splash");
+        if (SPLASH) {
+          const sp = document.getElementById("splash");
+          const done = () => {
+            if (!document.documentElement.classList.contains("splash")) return;
+            document.documentElement.classList.remove("splash");
+            sp && sp.remove();
+            try {
+              sessionStorage.setItem("hgSplash", "1");
+            } catch (e) {}
+          };
+          sp && sp.addEventListener("animationend", (e) => e.target === sp && done());
+          setTimeout(done, 3600); /* failsafe */
+        }
+        if (document.body.classList.contains("home")) lgPlay(undefined, SPLASH ? 2500 : 0);
         addEventListener("hashchange", () => {
           if (document.body.classList.contains("home")) lgPlay();
         });
