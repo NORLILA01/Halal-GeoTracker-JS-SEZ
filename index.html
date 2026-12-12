@@ -635,6 +635,9 @@
       /* Assistant: same compact look on Halal Map and Investor Gateway; the "virtual halal officer" line sits under the title */
       .botfig,.mapbot .botfig{width:clamp(84px,18%,112px)}.botfig figcaption{display:none}
       .botrole{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--fr)}
+      /* Halal Map shows its own assistant wording (certification focus); Investor Gateway keeps the general one. Phones get the short version. */
+      #botCard .botmap,#botCard.onmap .botinv,#botCard.onmap .botshort{display:none}#botCard.onmap span.botmap{display:inline}#botCard.onmap .botlong{display:block}
+      @media(max-width:700px){#botCard.onmap .botlong{display:none}#botCard.onmap .botshort{display:block}}
       @media(max-width:420px){.botfig{width:min(112px,40%)}}
       /* Investor Gateway: outlined "Talk to us" button */
       .invtalk .tbtn{background:transparent!important;color:var(--fr)!important;border:2px solid var(--fr)!important;box-shadow:none!important;padding:0 18px!important}.invtalk .tbtn:hover{background:color-mix(in srgb,var(--fr) 10%,transparent)!important}
@@ -927,6 +930,29 @@
       #bakat .bksteps li{counter-increment:bks;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px}
       #bakat .bksteps li::before{content:counter(bks);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#d0102e;color:#fff;font-size:13px;font-weight:800}
       @media(max-width:600px){#bakat .bksw{width:100%;gap:10px}#bakat .bkg{flex:1 1 100%}#bakat .bkp{width:100%}#bakat .bkp button{flex:1}#bakat .bksteps li{font-size:13px}}
+      /* One style for "selected" and main-action pills (talent tabs, role filter, Post a vacancy, Request contact, role-card Enter):
+         solid fill, pill shape, same weight. Navy in light mode, light blue with dark text in dark mode; white on the navy talent band in light mode. */
+      :root{--selbg:light-dark(#0b2a6f,#8faaf0);--selink:light-dark(#fff,#0a1228)}
+      #bakat .bkp button{transition:background-color .2s,color .2s,transform .2s,box-shadow .2s}
+      #bakat .bksw button.on,#bakat .bksw button[aria-pressed=true]{background:light-dark(#fff,#8faaf0);color:light-dark(#0b2a6f,#0a1228)}
+      .trole button,.tzh{min-height:44px;border-radius:999px;font-weight:800}
+      .trole button.on{background:var(--selbg);border-color:var(--selbg);color:var(--selink)}
+      .treq,button.treq{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--selbg);color:var(--selink)!important;font-weight:800;font-size:15px}
+      .role .go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 24px;border-radius:999px;background:var(--c);color:#fff;font-weight:800}
+      .role[data-role=inv] .go{color:var(--selink)}
+      /* Hover: every role card lifts (not only the small ones), and its Enter pill breathes */
+      @media(hover:hover) and (prefers-reduced-motion:no-preference){
+       .roles:not(.small) .role{transition:transform .2s,box-shadow .2s}
+       .roles:not(.small) .role:hover{transform:translateY(-4px);box-shadow:0 18px 36px -14px rgba(11,42,111,.5)}
+       #bakat .bkp button:not(.on):hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+       #bakat .bkp button.on:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
+       .trole button.on:hover,.tzh.on:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+       /* Any other button or button-like link in the page lifts slightly; :where() keeps this weaker than every specific rule above */
+       :where(main button:not(:disabled),main .lbtn,main .pri,main .btnj):where(:not(.leaflet-container *,#edge-chat *,.leaflet-control *)):hover{transform:translateY(-2px)}
+       :where(main button,main .lbtn,main .pri,main .btnj){transition:transform .2s,box-shadow .2s,background-color .2s,color .2s,border-color .2s}
+      }
+      /* Narrow screens: main-action pills fill their row */
+      @media(max-width:600px){.role .go{width:100%}.postjob .treq,.item .treq,.jb .treq{width:100%}.postjob p{flex-basis:100%}}
 </style>
     <script>
       new MutationObserver(() => {
@@ -1694,11 +1720,13 @@
             <div class="card" id="botCard">
               <div class="bothead">
                 <div class="bottxt">
-                  <h3 data-i="botH">Tanya Pembantu Halal</h3>
+                  <h3><span class="botinv" data-i="botH">Tanya Pembantu Halal</span><span class="botmap" data-i="botHM">Tanya Pembantu Halal AI</span></h3>
                   <p class="botrole" data-i="botRole">Pegawai halal maya anda</p>
-                  <p class="s botsub" data-i="botSub">
+                  <p class="s botsub botinv" data-i="botSub">
                     Tanya tentang pensijilan halal (SPHM), JS-SEZ atau eksport makanan ke China.
                   </p>
+                  <p class="s botsub botmap botlong" data-i="botSubM">Saya Pembantu AI Pensijilan Halal Malaysia (SPHM) anda. Saya boleh membantu anda memahami prosedur permohonan, kriteria audit dan peraturan berdasarkan MPPHM (Manual Prosedur Pensijilan Halal Malaysia), serta membimbing anda membina dan mengekalkan HAS (Sistem Jaminan Halal) atau IHCS (Sistem Kawalan Halal Dalaman) di bawah MHMS (Sistem Pengurusan Halal Malaysia). Tanyalah apa sahaja tentang persediaan pensijilan, dokumentasi atau pematuhan halal harian.</p>
+                  <p class="s botsub botmap botshort" data-i="botSubMS">Tanya saya tentang pensijilan halal Malaysia (SPHM): prosedur permohonan dan kriteria audit MPPHM, serta membina HAS atau IHCS di bawah MHMS.</p>
                 </div>
                 <figure class="botfig">
                   <img
@@ -1852,6 +1880,10 @@
             heroT: "Connecting JS-SEZ halal companies with Johor's halal talent.",
             heroH: "Hire Johor's Halal Talent.",
             botSub: "Ask about halal certification (SPHM), the JS-SEZ or exporting food to China.",
+            botHM: "Ask the AI Halal Assistant",
+            botSubM:
+              "I am your Malaysian Halal Certification (SPHM) AI Assistant. I can help you navigate application procedures, audit criteria and regulatory rules based on MPPHM (Manual Prosedur Pensijilan Halal Malaysia), while guiding you on building and maintaining your internal HAS (Halal Assurance System) or IHCS (Internal Halal Control System) under MHMS (Malaysian Halal Management System). Feel free to ask me anything about certification preparation, documentation or daily halal compliance.",
+            botSubMS: "Ask me about Malaysian halal certification (SPHM): MPPHM application steps and audit criteria, and building your HAS or IHCS under MHMS.",
             botLoad: "Loading the Halal Assistant…",
             bkJs: "Fill in your profile, then see nearby certified companies that may be hiring halal staff.",
             trvX: "See full map",
@@ -2005,6 +2037,10 @@
             heroT: "连接 JS-SEZ 清真企业与柔佛清真人才。",
             heroH: "招聘柔佛清真人才。",
             botSub: "可咨询清真认证（SPHM）、JS-SEZ 或向中国出口食品等问题。",
+            botHM: "咨询 AI 清真助手",
+            botSubM:
+              "我是您的马来西亚清真认证（SPHM）AI 助手。我可以根据 MPPHM（马来西亚清真认证程序手册）帮助您了解申请程序、审核标准和法规要求，并指导您按照 MHMS（马来西亚清真管理体系）建立和维护内部 HAS（清真保证体系）或 IHCS（内部清真控制体系）。欢迎随时向我咨询认证准备、文件记录或日常清真合规方面的问题。",
+            botSubMS: "可向我咨询马来西亚清真认证（SPHM）：MPPHM 申请程序与审核标准，以及按 MHMS 建立 HAS 或 IHCS。",
             botLoad: "正在加载清真助手…",
             bkJs: "填写您的档案，然后查看附近可能招聘清真人员的认证公司。",
             trvX: "查看完整地图",
@@ -2627,17 +2663,25 @@
             wheelPxPerZoomLevel: 120,
             wheelDebounceTime: 20,
             maxBoundsViscosity: 1,
-          }).fitBounds(JOHOR, { animate: false });
-          /* Locked to Johor: you can zoom in, but not pan or zoom out beyond the state */
+          });
+          /* Locked to Johor: you can zoom in, but not pan or zoom out beyond the state.
+             Narrow screens (phones): start a step further out with a margin, so the whole state, Muar to Mersing, is in view. */
+          const jNarrow = () => map.clientWidth <= 640;
+          const jFit = () => lmap.fitBounds(JOHOR, { animate: false, padding: jNarrow() ? [14, 14] : [0, 0] });
           const jLock = () => {
             const jb = LF.latLngBounds(JOHOR);
-            lmap.setMaxBounds(jb.pad(0.08));
-            lmap.setMinZoom(Math.floor(lmap.getBoundsZoom(jb, false) * 2) / 2);
+            lmap.setMaxBounds(jb.pad(jNarrow() ? 0.2 : 0.08));
+            lmap.setMinZoom(Math.floor(lmap.getBoundsZoom(jb, false) * 2) / 2 - (jNarrow() ? 0.5 : 0));
           };
           jLock();
+          jFit();
+          let jW = map.clientWidth;
           new ResizeObserver(() => {
             lmap.invalidateSize();
             jLock();
+            /* Layout changed (rotation, breakpoint, map shown after being hidden): show the whole state again */
+            if (Math.abs(map.clientWidth - jW) > 40) jFit();
+            jW = map.clientWidth;
           }).observe(map);
           const tl = LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
@@ -6052,6 +6096,7 @@
         function botPlace(id) {
           const to = id === "peta" ? document.getElementById("mapBot") : botInv;
           botHome = to;
+          botCard.classList.toggle("onmap", id === "peta");
           if (!botCard.classList.contains("insheet") && botCard.parentNode !== to) to.prepend(botCard);
         }
         try {
