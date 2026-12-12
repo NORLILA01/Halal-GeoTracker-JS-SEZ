@@ -2,8 +2,16 @@
 <html lang="ms">
   <head>
     <script>
-      /* Splash screen: on every page load (Lila, 11 Dec 2026) */
-      document.documentElement.classList.add("splash");
+      /* Splash screen (Lila, 11 Dec 2026): once per browser session (12 Dec 2026). A visitor who comes back to the site,
+         reloads or returns from another site in the same session goes straight in; a new tab or browser visit plays it again. */
+      try {
+        if (!sessionStorage.getItem("hgt-spl")) {
+          document.documentElement.classList.add("splash");
+          sessionStorage.setItem("hgt-spl", "1");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("splash");
+      }
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -329,7 +337,13 @@
       @media(max-width:600px){.invjump{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}.invjump::-webkit-scrollbar{display:none}.invjump button{flex:none;padding:6px 10px;font-size:12.5px;white-space:nowrap}#invList b{flex:none}#invList a{flex:none;width:auto;min-width:0;padding:0 18px}}
       #steps{gap:0}#steps .step{position:relative;padding:8px 10px 20px;margin:0 -10px;--c:var(--g)}#steps .step:nth-child(even){--c:#d0102e}#steps .step:before{position:relative;z-index:1;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent);box-sizing:border-box}#steps .step:not(:last-child):after{content:"";position:absolute;left:30px;top:30px;height:100%;width:4px;border-radius:2px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 35%,var(--line)))}#steps .step:hover{transform:none}
       .botfab,.botsheet,.botscrim{display:none}
-      @media(max-width:700px){body:has(#pelabur.on) .botfab,body:has(#peta.on) .botfab{display:flex}#botCard:not(.insheet){display:none}.invside{gap:0}.botfab{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 10px));display:flex;align-items:center;gap:8px;min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}.botfab img{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#dfe6f7}.botsay{position:relative;max-width:180px;padding:8px 12px;border-radius:14px;background:#fff;color:#0b1a3a;font-size:13px;font-weight:600;line-height:1.3;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.3)}.botsay b{display:block;color:#d0102e}.botsay:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#fff}.botfab.seen0 .botsay{display:none}.botfab.seen .botsay{animation:botSayOut .3s ease-in both;pointer-events:none}@keyframes botSayOut{to{opacity:0;transform:translateX(12px) scale(.7);visibility:hidden}}@media(prefers-reduced-motion:no-preference){.botsay{animation:botSay .5s .6s cubic-bezier(.34,1.56,.64,1) both;transform-origin:right center}@keyframes botSay{from{opacity:0;transform:scale(.6)}}}.botfab:active img{transform:scale(.94)}.botfab{transition:opacity .3s ease,transform .3s ease}.botfab[aria-expanded=true]{opacity:0;transform:translateY(10px);pointer-events:none}.botsheet:not([hidden]){display:block;position:fixed;z-index:42;left:0;right:0;bottom:0;height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.4);padding:10px 10px max(10px,env(safe-area-inset-bottom))}.botsheet #botCard{margin:0;border:0;padding-top:6px}.botscrim:not([hidden]){display:block;position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.5)}.botx{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}@media(prefers-reduced-motion:no-preference){.botsheet:not([hidden]){animation:botUp .32s cubic-bezier(.2,.8,.2,1) both}.botscrim:not([hidden]){animation:fadeIn .25s both}@keyframes botUp{from{transform:translateY(100%)}}.botsheet.out{animation:botDown .26s ease-in both}.botscrim.out{animation:fadeOut .26s both}@keyframes botDown{to{transform:translateY(100%)}}@keyframes fadeOut{to{opacity:0}}@keyframes fadeIn{from{opacity:0}}}}
+      /* Halal Assistant bubble and chat panel (12 Dec 2026): phones on every page; computers on every page except Halal Map and
+         Investor Gateway, which keep the chat card on the page. On phones the card is never shown in the page itself. */
+      @media(max-width:700px){body:not(.home) .botfab{display:flex}#botCard:not(.insheet){display:none}.invside{gap:0}}
+      @media(min-width:701px){body:not(.home):not(:has(#peta.on)):not(:has(#pelabur.on)) .botfab{display:flex}}
+      .botfab:not(#x){position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 10px));align-items:center;gap:8px;min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}.botfab img{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#dfe6f7}.botsay{position:relative;max-width:180px;padding:8px 12px;border-radius:14px;background:#fff;color:#0b1a3a;font-size:13px;font-weight:600;line-height:1.3;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.3)}.botsay b{display:block;color:#d0102e}.botsay:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#fff}.botfab.seen0 .botsay{display:none}.botfab.seen .botsay{animation:botSayOut .3s ease-in both;pointer-events:none}@keyframes botSayOut{to{opacity:0;transform:translateX(12px) scale(.7);visibility:hidden}}@media(prefers-reduced-motion:no-preference){.botsay{animation:botSay .5s 2.4s cubic-bezier(.34,1.56,.64,1) both;transform-origin:right center}@keyframes botSay{from{opacity:0;transform:scale(.6)}}}.botfab:active img{transform:scale(.94)}.botfab{transition:opacity .3s ease,transform .3s ease}.botfab[aria-expanded=true]{opacity:0;transform:translateY(10px);pointer-events:none}.botsheet:not([hidden]){display:block;position:fixed;z-index:42;left:0;right:0;bottom:0;height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.4);padding:10px 10px max(10px,env(safe-area-inset-bottom))}.botsheet #botCard{margin:0;border:0;padding-top:6px}.botscrim:not([hidden]){display:block;position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.5)}.botx{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}@media(prefers-reduced-motion:no-preference){.botsheet:not([hidden]){animation:botUp .32s cubic-bezier(.2,.8,.2,1) both}.botscrim:not([hidden]){animation:fadeIn .25s both}@keyframes botUp{from{transform:translateY(100%)}}.botsheet.out{animation:botDown .26s ease-in both}.botscrim.out{animation:fadeOut .26s both}@keyframes botDown{to{transform:translateY(100%)}}@keyframes fadeOut{to{opacity:0}}@keyframes fadeIn{from{opacity:0}}}
+      @media(min-width:701px){.botsheet:not([hidden]){left:auto;right:max(24px,env(safe-area-inset-right));bottom:24px;width:min(460px,calc(100vw - 48px));height:min(760px,calc(100dvh - 48px));border-radius:22px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45),0 0 0 1px var(--line)}.botfab:not(#x){right:28px;bottom:28px}}
+      @media(min-width:701px) and (prefers-reduced-motion:no-preference){.botsheet:not([hidden]){animation:botPop .3s cubic-bezier(.2,.8,.2,1) both;transform-origin:100% 100%}.botsheet.out{animation:botPopOut .22s ease-in both}@keyframes botPop{from{opacity:0;transform:translateY(16px) scale(.96)}}@keyframes botPopOut{to{opacity:0;transform:translateY(16px) scale(.96)}}}
       .invside{display:grid;gap:20px;min-width:0}.invside .invtalk{margin-top:0}#pelabur .invlist{margin-top:28px}
       .invlist{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 16px}.invlist b{flex:1 1 220px;min-width:0}
       @media(max-width:600px){.invlist{flex-direction:column;align-items:flex-start;padding:14px 0}}
@@ -396,7 +410,10 @@
       .spm a,.sp .spm a{white-space:nowrap}
       .icard.isgap .gapmsg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;margin:12px 0 4px;min-height:90px}.gapmsg svg{color:var(--r);opacity:.8}.icard .gapmsg{max-width:none;width:100%;box-sizing:border-box;padding:18px 16px;margin:8px 0 0;min-height:110px}.gapmsg p{margin:0}
       @media(prefers-reduced-motion:no-preference){
-       .icard.enter{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*110ms)}
+       .icard.enter{animation:cardIn .55s cubic-bezier(.34,1.32,.64,1) both;animation-delay:calc(var(--k,0)*110ms)}
+       /* TRIAL (12 Dec 2026, from the lead's reference reel): a "Supply gap" tag stamps onto its card just after the card lands */
+       .icard.enter .icn.gap{animation:gapSlap .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--d,0ms) + 340ms)}
+       @keyframes gapSlap{0%{opacity:0;transform:scale(1.9) rotate(-14deg)}60%{opacity:1;transform:scale(.92) rotate(-5deg)}100%{opacity:1;transform:rotate(-5deg)}}
        @keyframes cardIn{0%{opacity:0;transform:translateY(14px) scale(.96);box-shadow:0 0 0 0 rgba(143,170,240,0)}60%{opacity:1;box-shadow:0 0 0 4px rgba(143,170,240,.18)}100%{opacity:1;transform:none;box-shadow:0 0 0 0 rgba(143,170,240,0)}}
       }
       .tl{--tls:.45s}@media(max-width:900px){.tl{--tls:.6s}}
@@ -758,8 +775,11 @@
       .hstats b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
       .hstats span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
       @media(max-width:600px){.hstats{gap:8px}.hstats div{padding:14px 6px 12px}.hstats span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}}
-      /* Phone: the Halal Assistant button belongs to Investor Gateway only (a later .botfab rule had made it show everywhere) */
-      @media(max-width:700px){body:not(:has(#pelabur.on)):not(:has(#peta.on)) .botfab{display:none}}
+      /* Halal Assistant on every page (lead, 12 Dec 2026). Phones: the officer button stays under the open menu, so it never covers menu items */
+      @media(max-width:700px){body:has(#hbg[aria-expanded=true]) .botfab{opacity:0;transform:translateY(10px);pointer-events:none}}
+      .botqs{margin:0 0 14px}.botqs[hidden]{display:none}.botqs p{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--mute)}
+      .botqs .chips{margin:0}.botqs .chips button{text-align:start;line-height:1.3;white-space:normal}
+      #botCard.insheet .botqs{margin-top:4px}
       /* Consistent type scale across pages */
       main h2:not(.tlband h2){font-size:clamp(26px,2.4vw,34px);font-weight:800;line-height:1.15}
       main .lead{font-size:clamp(16px,1.3vw,19px)}#pelabur .lead{font-size:clamp(16px,1.3vw,19px)}
@@ -788,6 +808,13 @@
        body:not(.home) .rolewrap,body:not(.home) .rolechip.show{width:100%}
        body:not(.home) .rolechip .rc-go{flex:1 1 auto;min-width:0}
        body:not(.home) .rolechip.empty .rc-go{justify-content:space-between;padding-inline:14px}
+       /* sidebar is narrow: "Role" sits as a small label above the role name, so neither is cut off (12 Dec 2026) */
+       body:not(.home) .rolechip.show:not(.empty){height:52px}
+       body:not(.home) .rolechip:not(.empty) .rc-go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-content:center;text-align:start;padding-inline:14px 6px}
+       body:not(.home) .rolechip:not(.empty) .rc-dot{grid-row:1/3}
+       body:not(.home) .rolechip:not(.empty) .rc-l{grid-column:2;grid-row:1;font-size:10.5px;font-weight:700;line-height:1.1;letter-spacing:.08em;text-transform:uppercase}
+       body:not(.home) .rolechip:not(.empty) .rc-go b{grid-column:2;grid-row:2;line-height:1.2}
+       body:not(.home) .rolechip:not(.empty) .rc-chev{grid-column:3;grid-row:1/3}
       }
       /* ---- Round 2 (6 Dec 2026) ---- */
       body.home nav{transition:top .2s ease}
@@ -842,7 +869,9 @@
       @media(max-width:440px){#peta .ctl{grid-template-columns:minmax(0,1fr)!important}}
       /* Touch screens: tap targets of at least 44px */
       @media(pointer:coarse){
-       a.jkl,.tl li a,.sdgn a,.fcol p a,.invmain p.s a,#invMore p.s a,#invChina p.s a,a.steplnk,a.tmail{display:inline-block;padding:14px 6px;margin:-14px -6px}
+       a.jkl,.tl li a,.sdgn a,.fcol p a,.invmain p.s a,#invMore p.s a,#invChina p.s a,a.tmail{display:inline-block;padding:14px 6px;margin:-14px -6px}
+       /* the timeline's "Open …" pills are buttons, not inline links: a 44px pill on its own line, so it no longer sits on the text above (12 Dec 2026) */
+       a.steplnk{display:flex;width:fit-content;align-items:center;min-height:44px;margin-top:10px;padding:0 16px}
        nav .lbtn{min-height:44px}
        .bksw button,.invjump button,a.treq,a.btnl,a.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
        a.btnj{min-height:44px}
@@ -884,28 +913,24 @@
       @media(max-width:600px){.roles:not(.small) .role[data-role=inv]{grid-row:auto;display:flex;flex-direction:column;align-items:center}.roles:not(.small) .role[data-role=inv]>*{align-self:center}.roles:not(.small) .role[data-role=inv] .go{margin-top:12px}.roles:not(.small) .role[data-role=inv] svg{width:80px;height:80px}.roles:not(.small) .role[data-role=inv] h3{font-size:26px}}
       /* Splash screen (Lila, 11 Dec 2026): logo fades in, holds 1.5s, slides up to reveal the hero */
       #splash{display:none}
-      html.splash #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,24px);position:fixed;inset:0;z-index:10000;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.85),transparent 55%),linear-gradient(90deg,#fbe3e7 0%,#f4eaf1 50%,#dde7f8 100%);animation:splOut .6s cubic-bezier(.7,0,.84,0) 4.8s forwards;will-change:transform,opacity}
+      html.splash #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,24px);position:fixed;inset:0;z-index:10000;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.85),transparent 55%),linear-gradient(90deg,#fbe3e7 0%,#f4eaf1 50%,#dde7f8 100%);animation:splOut .7s ease 2.8s forwards;will-change:opacity}
       html.splash body{overflow:hidden}
       /* zoom out: start deep inside the red halal pin, pull back to the whole logo */
-      #splash img{width:min(72vw,440px,60vh);height:auto;transform-origin:59% 33%;opacity:0;animation:splZoom 1.5s cubic-bezier(.16,1,.3,1) .05s forwards;will-change:transform,opacity,filter}
+      #splash .splogo{display:block;width:min(72vw,440px,60vh);height:auto;transform-origin:59% 33%;opacity:0;animation:splZoom 1.5s cubic-bezier(.16,1,.3,1) .05s forwards;will-change:transform,opacity,filter}
+      /* after the zoom: drop the animation layer so the browser redraws the logo at full sharpness */
+      #splash .splogo.done{animation:none;opacity:1;transform:none;filter:none;will-change:auto}
       #splash .spT{margin:0;padding:0 20px;text-align:center;color:#0b2a6f;font-weight:700;font-size:clamp(14px,1.5vw,18px);letter-spacing:.02em;opacity:0;transform:translateY(8px);animation:splIn .6s cubic-bezier(.2,.8,.2,1) 1.25s forwards}
       #splash::after{content:"";position:absolute;left:50%;top:42%;width:min(60vw,420px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(208,16,46,.35);transform:translate(-50%,-50%) scale(.2);opacity:0;animation:splRing 1.4s cubic-bezier(.16,1,.3,1) .9s forwards;pointer-events:none}
-      html.splash #home .wrap{animation:heroIn .6s cubic-bezier(.16,1,.3,1) 4.8s both}
+      html.splash #home .wrap{animation:heroIn .7s ease 2.8s both}
       @keyframes splZoom{0%{opacity:0;transform:scale(9);filter:blur(8px)}18%{opacity:1}100%{opacity:1;transform:scale(1);filter:blur(0)}}
       @keyframes splIn{to{opacity:1;transform:none}}
       @keyframes splRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(2.4)}}
-      @keyframes splOut{to{opacity:0;transform:scale(.85);visibility:hidden}}
-      @keyframes heroIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+      @keyframes splOut{to{opacity:0;visibility:hidden}}
+      @keyframes heroIn{from{opacity:0}to{opacity:1}}
       @keyframes splFade{to{opacity:0;visibility:hidden}}
-      @media(prefers-reduced-motion:reduce){html.splash #splash{animation:splFade .4s ease 4.4s forwards}#splash img,#splash .spT{animation:none;opacity:1;transform:none;filter:none}#splash::after{display:none}html.splash #home .wrap{animation:none}}
-      /* Research Team: project lead card larger than members (Lila, 11 Dec 2026) */
-      @media(min-width:840px){#tmCore{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch}#tmCore>.mem:not(:first-child){margin-block:8px}}
-      #tmCore>.mem:first-child{padding:24px 20px;border-top-width:8px;box-shadow:0 14px 30px -18px rgba(208,16,46,.4)}
-      #tmCore>.mem:first-child img,#tmCore>.mem:first-child .ini{width:150px;height:150px;margin-bottom:12px}
-      #tmCore>.mem:first-child h4{font-size:20px}
-      @media(min-width:553px) and (max-width:839px){#tmCore>.mem:first-child{width:min(100%,380px)}}
-      #tmCore>.mem:first-child .mrole{font-size:14.5px}
-      #tmCore>.mem:first-child .aff{font-size:14px}
+      @media(prefers-reduced-motion:reduce){html.splash #splash{animation:splFade .4s ease 2.6s forwards}#splash .splogo,#splash .spT{animation:none;opacity:1;transform:none;filter:none}#splash::after{display:none}html.splash #home .wrap{animation:none}}
+      /* Research Team: all three cards the same width and style, no larger lead card or glow (lead, 12 Dec 2026) */
+      @media(min-width:840px){#tmCore{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
       /* Sidebar + mobile menu: light blue (top) to light red (bottom) (Lila, 11 Dec 2026) */
       @media(min-width:1100px){
        body:not(.home) nav{background:linear-gradient(180deg,light-dark(#e2eafa,#101c3e) 0%,light-dark(#f1eef7,#171a3a) 50%,light-dark(#fbe2e7,#2a1426) 100%)}
@@ -944,8 +969,9 @@
       @media(hover:hover) and (prefers-reduced-motion:no-preference){
        .roles:not(.small) .role{transition:transform .2s,box-shadow .2s}
        .roles:not(.small) .role:hover{transform:translateY(-4px);box-shadow:0 18px 36px -14px rgba(11,42,111,.5)}
-       #bakat .bkp button:not(.on):hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
-       #bakat .bkp button.on:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
+       /* Halal Talent tabs: no lift (it pushed the button out of its pill, lead 12 Dec 2026); the pill glows from inside instead */
+       #bakat .bkp button:not(.on):hover{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+       #bakat .bkp button.on:hover{box-shadow:inset 0 0 0 2px light-dark(rgba(11,42,111,.25),rgba(10,18,40,.3)),0 6px 16px -6px rgba(0,0,0,.4)}
        .trole button.on:hover,.tzh.on:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
        /* Any other button or button-like link in the page lifts slightly; :where() keeps this weaker than every specific rule above */
        :where(main button:not(:disabled),main .lbtn,main .pri,main .btnj):where(:not(.leaflet-container *,#edge-chat *,.leaflet-control *)):hover{transform:translateY(-2px)}
@@ -953,6 +979,110 @@
       }
       /* Narrow screens: main-action pills fill their row */
       @media(max-width:600px){.role .go{width:100%}.postjob .treq,.item .treq,.jb .treq{width:100%}.postjob p{flex-basis:100%}}
+      /* ---- Round 3 (lead, 12 Dec 2026) ---- */
+      #bakat .bkp button:hover{transform:none!important}
+      /* One line design: every card's accent is the same flat 5px bar across the top, clipped by the card's corners
+         (role cards and team cards used thick curved borders; contact, filter and About cards used this bar) */
+      .role,.roles.small .role{border-top:0!important;position:relative;overflow:hidden}
+      .role::before,.mem::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c);pointer-events:none}
+      .mem{position:relative;overflow:hidden;border-top:1px solid var(--line)!important}.mem::before{background:var(--g)}.mem:first-child::before{background:var(--r)}
+      .role{padding-top:30px}.roles.small .role{padding-top:18px}@media(max-width:600px){.role,.roles.small .role{padding-top:18px}}
+      /* Floating cards (the lead liked the floating look of the reference reel): soft layered shadow, and on hover the card
+         rises 5px with a slightly springy ease; arrows in a card's link slide forward */
+      :root{--fl:0 1px 2px light-dark(rgba(11,42,111,.06),rgba(0,0,0,.3)),0 14px 34px -16px light-dark(rgba(11,42,111,.32),rgba(0,0,0,.7));--flh:0 2px 4px light-dark(rgba(11,42,111,.06),rgba(0,0,0,.3)),0 26px 46px -18px light-dark(rgba(11,42,111,.42),rgba(0,0,0,.8))}
+      .ctci,.mem,.axprob>div,.axcrit>div,#abt a.axi,.roles .role{box-shadow:var(--fl)}
+      @media(hover:hover) and (prefers-reduced-motion:no-preference){
+       .ctci,.mem,.axprob>div,.axcrit>div,#abt a.axi,.roles .role,.stat{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease,border-color .25s ease}
+       .ctci:hover,.mem:hover,.axprob>div:hover,.axcrit>div:hover,#abt a.axi:hover,.roles:not(.small) .role:hover,.roles.small .role:hover{transform:translateY(-5px);box-shadow:var(--flh)}
+       .ctci:hover{border-color:color-mix(in srgb,var(--g2) 45%,var(--line))}
+       .ctci a .ar,#abt .axgo svg{display:inline-block;transition:transform .25s ease}
+       .ctci:hover a .ar,.ctci a:focus-visible .ar{transform:translate(4px,0)}.ctci a.ext:hover .ar,.ctci:hover a.ext .ar{transform:translate(3px,-3px)}
+       .ctci a{text-underline-offset:4px}.ctci a:hover{text-decoration:underline}
+      }
+      /* Cards rise into place as a page opens (staggered, once per visit to the page) */
+      /* Motion from the lead's reference reels (12 Dec 2026):
+         - the page builds itself: cards float up one after another with a small spring overshoot (dashboard reel)
+         - a highlighter stroke wipes in under each page's title (motion-design reel)
+         - numbered steps pop in one by one (motion-design reel) */
+      @media(prefers-reduced-motion:no-preference){
+       .rise{animation:riseIn .6s cubic-bezier(.34,1.32,.64,1) both;animation-delay:calc(var(--ri,0) * 70ms)}
+       @keyframes riseIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+       .hlw::after{transform:scaleX(0);animation:hlWipe .75s .2s cubic-bezier(.65,0,.35,1) forwards}
+       @keyframes hlWipe{to{transform:scaleX(1)}}
+       #bkSteps li{animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both}#bkSteps li:nth-child(2){animation-delay:.12s}#bkSteps li:nth-child(3){animation-delay:.24s}
+       @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.85)}}
+      }
+      /* Find a Job: requirement checklist in the match card (TRIAL, 12 Dec 2026). With .mplay (Match Me pressed) the rows start
+         faded and each ticks in (.on); the skill-gap line shows once the bar has filled (.done). */
+      .mchk{display:grid;gap:6px;margin:8px 0 4px}
+      .mq{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+      .mqi{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:-1px}
+      .mq.ok .mqi{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}.mq.no .mqi{background:color-mix(in srgb,var(--lowc) 16%,transparent);color:var(--lowc)}
+      .icn.unk{color:var(--midc);border-color:currentColor}
+      /* "Did you mean …?" as a pill: on hover the tint deepens and the arrow slides; no underline, no lift */
+      .icard .ingsplit{margin:12px auto 2px;width:fit-content}.icard button.ingsplit{display:flex}
+      .isunk .gapmsg .lnk,.icard .ingsplit{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:700;background:color-mix(in srgb,var(--g2) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g2) 30%,transparent);transition:background-color .2s ease,box-shadow .2s ease;transform:none!important}
+      .isunk .gapmsg .lnk:hover,.isunk .gapmsg .lnk:focus-visible,.icard .ingsplit:hover,.icard .ingsplit:focus-visible{text-decoration:none;background:color-mix(in srgb,var(--g2) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g2) 55%,transparent)}
+      .isunk .gapmsg .lnk .ar,.icard .ingsplit .ar{display:inline-block;transition:transform .25s ease}.isunk .gapmsg .lnk:hover .ar,.icard .ingsplit:hover .ar{transform:translateX(4px)}
+      @media(prefers-reduced-motion:reduce){.isunk .gapmsg .lnk .ar{transition:none}}
+      .ingnote{margin:14px 0 0;font-size:12.5px;line-height:1.55;max-width:none!important}.ingnote[hidden]{display:none}
+      .mq.opt .mqi{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}.mq.opt{color:var(--mute)}
+      .mrec{display:inline-block;margin-inline-start:4px;padding:1px 8px;border-radius:999px;font-style:normal;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--g2) 14%,transparent);color:var(--g2);vertical-align:1px}
+      @media(prefers-reduced-motion:no-preference){
+       .mplay .mq{opacity:.35;transition:opacity .3s ease}.mplay .mq.on{opacity:1}
+       .mplay .mq .mqi{transform:scale(0)}.mplay .mq.on .mqi{animation:mqPop .45s cubic-bezier(.34,1.56,.64,1) forwards}
+       @keyframes mqPop{to{transform:scale(1)}}
+       .mplay:not(.done)>small,.mplay:not(.done)>br+small{opacity:0;transform:translateY(6px)}
+       .mplay>small{transition:opacity .4s ease,transform .4s ease}
+      }
+      /* Investor Gateway timeline (like the reel's 1-2-3 progress): as each step scrolls into view its number pops in,
+         its text slides in, and the line to the next step draws downwards */
+      @media(prefers-reduced-motion:no-preference){
+       #steps.tlw .step::before{transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+       #steps.tlw .step::after{transform-origin:50% 0;transition:transform .7s .3s cubic-bezier(.65,0,.35,1)}
+       #steps.tlw .step>div{transition:opacity .45s .12s ease,transform .45s .12s cubic-bezier(.2,.8,.2,1)}
+       #steps.tlw .step:not(.in)::before{transform:scale(.3);opacity:0}
+       #steps.tlw .step:not(.in)::after{transform:scaleY(0)}
+       #steps.tlw .step:not(.in)>div{opacity:0;transform:translateX(-10px)}
+      }
+      .hlw{position:relative;isolation:isolate;width:fit-content;max-width:100%}
+      .hlw::after{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;bottom:.04em;height:.3em;border-radius:.12em;background:color-mix(in srgb,var(--r) 42%,transparent);transform-origin:0 50%}
+      .axhero h2.hlw::after,#peta .pmhead h2.hlw::after,#bakat .bkhead h2.hlw::after{background:rgba(208,16,46,.55)}
+      /* Use the room on large monitors */
+      .abt{max-width:none}
+      @media(min-width:1500px){.wrap{max-width:min(1800px,100%)}.band{padding-inline:max(3.2vw,16px)}}
+      @media(min-width:2400px){.wrap{max-width:2100px}}
+      /* Assistant disclaimer: full width of its card, so it is two lines on computers instead of four */
+      .botnote{max-width:none!important}
+      .ctci a{gap:6px}
+      .cb.cbs{font-size:12px;border-width:2px}.cb.cb4{font-size:10.5px;letter-spacing:-.02em}
+      @media(max-width:600px){#map .leaflet-control-attribution{font-size:9.5px;line-height:1.3;max-width:100%;white-space:normal;padding:1px 5px}}
+      /* Assistant panel: the chat fills the room left under the heading and questions, so the message box is always in view */
+      .botsheet:not([hidden]){display:flex!important;flex-direction:column;overflow:hidden}
+      .botsheet #botCard{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+      .botsheet #botCard .edgechat{flex:1 0 340px;height:auto}
+      .botsheet .botx{position:absolute;top:10px;right:10px;float:none}
+      .botsheet .bothead{padding-inline-end:44px}
+      @media(max-width:700px){.botsheet .botfig{display:none}.botsheet .bothead{margin-bottom:10px}}
+      @media(max-width:700px) and (max-height:740px){.botsheet .botsub,.botsheet .botrole{display:none}.botsheet .botqs p{margin-bottom:6px}.botsheet .botqs .chips{gap:6px}.botsheet .botqs .chips button{min-height:32px;font-size:13px}}
+      /* Who Are You? (lead, 12 Dec 2026): both cards the same height, so Job Seeker no longer floats in the middle.
+         Company / Investor stays the main one through its wider column, bigger type and a tinted, outlined surface
+         rather than through height. Job Seeker centres its content and keeps its button on the same line as Company's. */
+      @media(min-width:601px){
+       .roles:not(.small){align-items:stretch}
+       .roles:not(.small) .role[data-role=job],.roles:not(.small) .role[data-role=inv]{justify-content:center;padding-block:34px 30px}
+       .roles:not(.small) .role[data-role=job] .go,.roles:not(.small) .role[data-role=inv] .go{margin-top:auto}
+       .roles:not(.small) .role[data-role=job] .rchips,.roles:not(.small) .role[data-role=inv] .rchips{margin-bottom:18px!important}
+       .roles:not(.small) .role[data-role=inv]{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),var(--bg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent),var(--fl)}
+       .roles:not(.small) .role[data-role=inv]:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 75%,transparent),var(--flh)}
+       .roles:not(.small) .role[data-role=job] svg{width:72px;height:72px}
+      }
+      /* Investor Gateway on phones: "Talk to us" fills its row, like "List here" above it (12 Dec 2026) */
+      @media(max-width:600px){#invTalk{flex-direction:column;align-items:stretch}#invTalk .tbtn{width:100%;box-sizing:border-box;justify-content:center;text-align:center}}
+      /* Home hero: the two buttons on two lines on computers too (main action on top) */
+      @media(min-width:601px){.heroB{flex-direction:column;align-items:center;gap:14px}}
+      /* Halal Map hint lines up with the figures strip above it */
+      @media(min-width:701px){#peta .maphint{margin-inline:clamp(12px,2.4vw,28px)}}
 </style>
     <script>
       new MutationObserver(() => {
@@ -967,7 +1097,29 @@
   </head>
   <body class="home">
     <div id="splash" aria-hidden="true">
-      <img src="assets/logo-v.png" alt="" width="900" height="748" />
+      <!-- Vector copy of assets/logo-v.png (12 Dec 2026): stays sharp through the 9x zoom and on high-density screens -->
+      <svg class="splogo" id="splLogo" viewBox="0 0 900 748" width="900" height="748" aria-hidden="true">
+        <g transform="translate(239.3 -10.2) scale(1.833)">
+          <g fill="none" stroke="#0b2a6f" stroke-opacity=".4" stroke-width="2.7">
+            <ellipse cx="112.5" cy="112.5" rx="46.4" ry="101" />
+            <path d="M10 112.5H215" />
+          </g>
+          <circle cx="112.5" cy="112.5" r="102.85" fill="none" stroke="#0b2a6f" stroke-width="8.7" />
+          <circle cx="58.5" cy="63" r="11" fill="#0b2a6f" />
+          <path d="M66 67 Q101 76 126 104" fill="none" stroke="#d0102e" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="9 7" />
+          <path d="M159 187C150 173 122.5 151 122.5 126.5a36.5 36.5 0 1 1 73 0C195.5 151 168 173 159 187z" fill="#d0102e" />
+          <g fill="#fff">
+            <path d="M150.6 113.5a16.5 16.5 0 1 0 17.4 23.6 13.2 13.2 0 1 1-17.4-23.6z" />
+            <path d="m171 120.5 1.9 4.2 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4 2.4 1-4.5-3.4-3 4.6-.4z" />
+          </g>
+        </g>
+        <g font-family="Figtree,system-ui,sans-serif">
+          <text x="-7" y="578" font-weight="800" font-size="120" letter-spacing="-4.36" fill="#0b2a6f">Halal</text>
+          <text x="276" y="578" font-weight="800" font-size="120" letter-spacing="-2.89" fill="#d0102e">GeoTracker</text>
+          <rect x="162" y="660" width="569" height="88" rx="14" fill="#0b2a6f" />
+          <text x="211" y="719" font-weight="600" font-size="44" letter-spacing="9.19" fill="#fff">JS–SEZ · JOHOR</text>
+        </g>
+      </svg>
       <p class="spT" id="spT">Menyokong Pelan Kemajuan Halal Negeri Johor 2030</p>
       <script>
         try {
@@ -975,6 +1127,9 @@
           if (spl === "en") document.getElementById("spT").textContent = "Supporting the Johor State Halal Development Plan 2030";
           else if (spl === "zh") document.getElementById("spT").textContent = "支持柔佛州清真发展计划 2030";
         } catch (e) {}
+        document.getElementById("splLogo").addEventListener("animationend", function (e) {
+          if (e.animationName === "splZoom") this.classList.add("done");
+        });
       </script>
     </div>
     <a class="skip" id="skip" href="#home" data-i="skip">Langkau ke kandungan utama</a>
@@ -1552,8 +1707,8 @@
               <div class="ingb"><button class="pri" id="ingGo" type="button" data-i="go">Cari Pembekal</button></div>
             </div>
             <p class="s ingn" data-i="ingN">
-              Pisahkan ramuan dengan koma: setiap satu dicari sebaik sahaja anda menaip koma. Untuk ramuan terakhir,
-              tekan Enter atau Cari Pembekal. Anda boleh menaip dalam BM, bahasa Inggeris atau 中文.
+              Pisahkan ramuan dengan koma: setiap satu dicari sebaik sahaja anda menaip koma. Ramuan terakhir dicari
+              apabila anda berhenti menaip, atau tekan Enter. Anda boleh menaip dalam BM, bahasa Inggeris atau 中文.
             </p>
           </div>
           <p class="s ingstat" id="ingStat" aria-live="polite"></p>
@@ -1741,6 +1896,7 @@
                   </figcaption>
                 </figure>
               </div>
+              <div class="botqs" id="botQs" hidden></div>
               <div id="edge-chat" class="edgechat" aria-label="Pembantu Halal" aria-busy="true">
                 <div class="edgesk">
                   <i class="sk-av"></i><i class="sk-t"></i><i class="sk-h"></i><i class="sk-h sk-h2"></i
@@ -1889,7 +2045,7 @@
             trvX: "See full map",
             roleT: "Role",
             roleX: "Clear role",
-            ingN: "Separate ingredients with commas: each one is searched as soon as you type a comma. For the last one, press Enter or Find Suppliers. Type in BM, English or 中文.",
+            ingN: "Separate ingredients with commas: each one is searched as soon as you type a comma. The last one is searched when you stop typing, or press Enter. Type in BM, English or 中文.",
             fData: "Data sources",
             fSdg: "Sustainable Development Goals",
             bkJ: "Find a Job",
@@ -2046,7 +2202,7 @@
             trvX: "查看完整地图",
             roleT: "身份",
             roleX: "清除身份",
-            ingN: "成分之间用逗号分隔，输入逗号即开始搜索；最后一项请按回车键或点击「查找供应商」。可用马来文、英文或中文输入。",
+            ingN: "成分之间用逗号分隔，输入逗号即开始搜索；停止输入后会自动搜索最后一项，也可按回车键。可用马来文、英文或中文输入。",
             fData: "数据来源",
             fSdg: "可持续发展目标",
             bkJ: "找工作",
@@ -2675,9 +2831,11 @@
           };
           jLock();
           jFit();
+          lmap._fresh = true;
+          setTimeout(() => (lmap._fresh = false), 1500);
           let jW = map.clientWidth;
           new ResizeObserver(() => {
-            lmap.invalidateSize();
+            lmap.invalidateSize({ animate: false });
             jLock();
             /* Layout changed (rotation, breakpoint, map shown after being hidden): show the whole state again */
             if (Math.abs(map.clientWidth - jW) > 40) jFit();
@@ -2692,12 +2850,14 @@
           tl.on("tileerror", () => {
             if (++errs === 3) fallback();
           });
+          /* Small phones (map under ~420px wide): smaller cluster bubbles that group over a wider area, so they do not pile up around Johor Bahru */
+          const cSmall = map.clientWidth < 420;
           cl = LF.markerClusterGroup({
-            maxClusterRadius: 55,
+            maxClusterRadius: cSmall ? 70 : 55,
             showCoverageOnHover: false,
             spiderfyOnMaxZoom: true,
             iconCreateFunction: (c) =>
-              LF.divIcon({ html: "<span>" + c.getChildCount() + "</span>", className: "cb", iconSize: [42, 42] }),
+              LF.divIcon({ html: "<span>" + c.getChildCount() + "</span>", className: cSmall ? (c.getChildCount() > 999 ? "cb cbs cb4" : "cb cbs") : "cb", iconSize: cSmall ? [34, 34] : [42, 42] }),
           }).addTo(lmap);
           lmap.createPane("gapPane").style.zIndex = 450;
           gapLayer = LF.layerGroup().addTo(lmap);
@@ -2794,8 +2954,12 @@
                 .bindTooltip(g.a.n + " · " + (L === "en" ? "gap" : L === "zh" ? "缺口" : "jurang"))
                 .addTo(gapLayer),
             );
-            if (fit === true && vis.length && map.offsetWidth)
-              lmap.flyToBounds(LF.latLngBounds(vis.map((b) => [b.la, b.lo])).pad(0.12), { maxZoom: 14, duration: 0.8 });
+            if (fit === true && vis.length && map.offsetWidth) {
+              const vb = LF.latLngBounds(vis.map((b) => [b.la, b.lo])).pad(0.12);
+              /* just after the map is created (first visit to the page), jump straight there: flying in looked like the map sliding in from the side */
+              if (lmap._fresh) lmap.fitBounds(vb, { maxZoom: 14, animate: false });
+              else lmap.flyToBounds(vb, { maxZoom: 14, duration: 0.8 });
+            }
           }
           const used = SCH.filter((x) => B.some((b) => b.s.includes(x.k)));
           document.getElementById("legend").innerHTML =
@@ -2959,6 +3123,110 @@
           "and",
         ];
         const exp = (w) => (w + " " + (SYN[w] || "")).split(" ").filter((x) => x.length > 1 || /[一-鿿]/.test(x));
+        /* TRIAL (12 Dec 2026): is a typed word an ingredient? Known = in this list of common ingredient and food words (BM / English),
+           in the synonym list, or in any product name in the JAKIM data. Unknown words get "Not recognised" (with a spelling
+           suggestion from the same words) instead of being reported as a supply gap. Chinese words are not checked. */
+        const ING_KNOWN = new Set(
+          (
+            "gula sugar garam salt tepung flour gandum wheat beras rice pulut jagung corn maize kanji starch ubi kayu tapioca ubi keledek kentang potato " +
+            "minyak oil sawit palm kelapa coconut santan susu milk krim cream mentega butter majerin margarine keju cheese dadih yogurt yoghurt telur egg " +
+            "ayam chicken daging meat lembu beef kerbau kambing mutton biri lamb itik duck ikan fish udang prawn shrimp sotong squid ketam crab kerang " +
+            "cockle bilis anchovy belacan kicap soy soya sos sauce cuka vinegar madu honey coklat chocolate koko cocoa kopi coffee teh tea vanila vanilla " +
+            "perisa flavour flavor flavouring pewarna colour color colouring gelatin gelatine kolagen collagen enzim enzyme yis yeast ragi rennet " +
+            "pengemulsi emulsifier lesitin lecithin pektin pectin agar karagenan carrageenan pengawet preservative serbuk powder halia ginger kunyit " +
+            "turmeric bawang onion garlic shallot cili chili chilli lada pepper kayu manis cinnamon cengkih clove pala nutmeg serai lemongrass lengkuas " +
+            "galangal daun leaf leaves pandan kari curry rempah spice spices ketumbar coriander jintan cumin bijan sesame kacang peanut nut nuts badam " +
+            "almond gajus cashew tauhu tofu tempe tempeh mi mee noodle noodles bihun vermicelli kuey teow roti bread biskut biscuit kek cake buah fruit " +
+            "sayur vegetable epal apple oren orange mangga mango pisang banana nanas pineapple betik papaya durian naga dragon tembikai watermelon limau " +
+            "lime lemon strawberi strawberry anggur grape kismis raisin kurma date dates tomato timun cucumber kubis cabbage bayam spinach lobak carrot " +
+            "cendawan mushroom jus juice air water ais ice sirap syrup glukosa glucose fruktosa fructose sukrosa sucrose dekstrosa dextrose " +
+            "maltodekstrin maltodextrin laktosa lactose whey kasein casein protein ekstrak extract konsentrat concentrate esen essence asid acid sitrik " +
+            "citric askorbik ascorbic natrium sodium kalsium calcium kalium potassium vitamin msg glutamat glutamate soda bikarbonat bicarbonate " +
+            "pengembang leavening kering dried dry segar fresh beku frozen mentah raw masak cooked goreng fried bakar grilled panggang roasted rebus " +
+            "boiled kisar ground hancur crushed hiris sliced cincang minced putih white merah red hijau green kuning yellow hitam black ungu purple " +
+            "perang brown manis sweet masin salty pedas spicy masam sour kasar coarse halus fine organik organic asli natural tulen pure"
+          )
+            .split(/\s+/)
+            .concat(Object.entries(SYN).flatMap(([k, v]) => [k, ...v.split(" ")]))
+            .filter(Boolean),
+        );
+        let ingVoc = null,
+          ingVocFor = null;
+        /* Common single-word ingredients. Two or more of them typed without commas ("gula garam tepung") get a one-tap
+           "Search separately" that splits them into their own items (each staple starts a new item: "tepung gandum gula" ->
+           "tepung gandum, gula"). */
+        const ING_STAPLE = new Set(
+          "gula sugar garam salt tepung flour minyak oil susu milk telur egg eggs mentega butter majerin margarine keju cheese madu honey kicap cuka vinegar coklat chocolate koko cocoa yis yeast gelatin santan beras rice ayam chicken daging lembu beef kambing ikan fish udang prawn bawang onion halia ginger kunyit turmeric cili chili lada pepper kopi coffee teh tea jagung corn kentang potato kelapa coconut tomato cendawan mushroom sos sauce".split(" "),
+        );
+        function ingSplit(it) {
+          const g = [];
+          let cur = [],
+            has = false;
+          it.trim().split(/\s+/).forEach((w) => {
+            const s = ING_STAPLE.has(w.toLowerCase());
+            if (s && has) {
+              g.push(cur.join(" "));
+              cur = [];
+              has = false;
+            }
+            cur.push(w);
+            if (s) has = true;
+          });
+          if (cur.length) g.push(cur.join(" "));
+          return g.length > 1 ? g : null;
+        }
+        const ingSplitBtn = (it) => {
+          const g = ingSplit(it);
+          return g
+            ? `<button type="button" class="lnk ingsplit" data-ingsug="${esc(g.map(tcase).join(", "))}" data-ingfrom="${esc(it)}"><span>${T3("Cari berasingan", "Search separately", "分开搜索")}: <b>${g.map((x) => esc(tcase(x))).join(" · ")}</b></span><span class="ar" aria-hidden="true">→</span></button>`
+            : "";
+        };
+        /* every word in the product names (how often it appears), plus the list above */
+        function ingVocab() {
+          if (!PROD) return null;
+          if (ingVoc && ingVocFor === PROD) return ingVoc;
+          const m = new Map();
+          for (const id in PROD)
+            for (const p of PROD[id] || [])
+              for (const w of String(p).toLowerCase().split(/[^a-zÀ-ɏ]+/)) if (w.length >= 3) m.set(w, (m.get(w) || 0) + 1);
+          ING_KNOWN.forEach((w) => m.set(w, (m.get(w) || 0) + 50));
+          ingVocFor = PROD;
+          return (ingVoc = m);
+        }
+        const ingKnown = (w) => /[一-鿿]/.test(w) || ING_KNOWN.has(w) || !!(ingVocab() && ingVocab().has(w));
+        function ingLev(a, b, max) {
+          let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+          for (let i = 1; i <= a.length; i++) {
+            const cur = [i];
+            let low = i;
+            for (let j = 1; j <= b.length; j++) {
+              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+              if (cur[j] < low) low = cur[j];
+            }
+            if (low > max) return max + 1;
+            prev = cur;
+          }
+          return prev[b.length];
+        }
+        /* closest known word: 1 letter off for short words, 2 for longer ones; ties go to the more common word */
+        function ingSuggest(w) {
+          const v = ingVocab();
+          if (!v || w.length < 3 || /[一-鿿]/.test(w)) return null;
+          const max = w.length <= 5 ? 1 : 2;
+          let best = null,
+            bd = max + 1,
+            bc = 0;
+          for (const [c, n] of v) {
+            if (Math.abs(c.length - w.length) > max || (max === 1 && c[0] !== w[0])) continue;
+            const d = ingLev(w, c, max);
+            if (d < bd || (d === bd && d <= max && n > bc)) {
+              best = c;
+              bd = d;
+              bc = n;
+            }
+          }
+          return bd <= max ? best : null;
+        }
         function hayOf(b) {
           return (
             b._h ||
@@ -3013,6 +3281,33 @@
           });
         }
         let phMiss = false;
+        /* Pre-load a suggested search ("Did you mean …?", "Search separately") in the background, so tapping it shows the
+           suppliers at once. Uses the same result cache as a normal search, but its own request (the normal queue only
+           sends the newest batch, which a pre-load must not push out). */
+        function ingPrefetch(term) {
+          if (SRC !== "supa" || !term) return;
+          const gs = wordGroups(
+            term
+              .toLowerCase()
+              .split(/\s+/)
+              .filter((w) => w && !STOP.includes(w))
+              .map(exp),
+          );
+          if (!gs.length) return;
+          const k = JSON.stringify(gs);
+          if (PHIT.has(k)) return;
+          PHIT.set(k, null);
+          sb("rpc/site_search_products", { groups: gs })
+            .then((r) => {
+              for (const m in r) r[m] = nice(r[m]);
+              PHIT.set(k, r);
+            })
+            .catch(() => PHIT.delete(k))
+            .finally(() => {
+              /* if the suggestion was tapped while this was still loading, its card is waiting: draw it now */
+              if (ingItems().some((x) => x.toLowerCase() === term.toLowerCase())) drawIng("keep");
+            });
+        }
         const phLoad = () =>
           T3("Mencari dalam senarai produk JAKIM…", "Searching JAKIM product lists…", "正在搜索 JAKIM 产品清单…");
         const wordGroups = (ws) =>
@@ -3179,7 +3474,8 @@
             .map((x) => x.replace(/\(.*?\)/g, "").trim())
             .filter(Boolean)
             .slice(0, 8);
-        let ingShown = "";
+        let ingShown = "",
+          ingSwapKey = "";
         const ingT = new Map();
         let ingLast = 0;
         function drawIng(mode) {
@@ -3236,9 +3532,9 @@
                 const d = Math.max(nNew++ * 110, Math.round(ingLast - now) + 110, 0);
                 ingT.set(key, now + d);
                 ingLast = Math.max(ingLast, now + d);
-                cls = ` enter" style="animation-delay:${d}ms`;
+                cls = ` enter" style="animation-delay:${d}ms;--d:${d}ms`;
               } else if (ingT.has(key) && now - ingT.get(key) < 520) {
-                cls = ` enter" style="animation-delay:${Math.round(ingT.get(key) - now)}ms`;
+                cls = ` enter" style="animation-delay:${Math.round(ingT.get(key) - now)}ms;--d:${Math.round(ingT.get(key) - now)}ms`;
               }
               const gs = it
                 .toLowerCase()
@@ -3280,15 +3576,49 @@
               if (!n && busy) return `<article class="icard" data-key="${esc(key)}">${head}</article>`;
               if (!n && failed)
                 return `<article class="icard isgap${cls}" data-key="${esc(key)}"><div class="ich"><h4>${esc(tcase(it))}</h4></div><div class="gapmsg"><p class="s">${T3("Carian tidak dapat disiapkan sekarang.", "The search couldn't finish right now.", "暂时无法完成搜索。")}</p><button type="button" class="lnk" data-ingretry>${T3("Cuba lagi", "Try again", "重试")}</button></div></article>`;
+              const unk = !n ? gs.filter((g) => !g.some(ingKnown)).map((g) => g[0]) : [];
+              if (!n && unk.length) {
+                const fix = {};
+                unk.forEach((w) => {
+                  const s = ingSuggest(w);
+                  if (s) fix[w] = s;
+                });
+                const sugg = Object.keys(fix).length
+                  ? it
+                      .toLowerCase()
+                      .split(/\s+/)
+                      .map((w) => fix[w] || w)
+                      .join(" ")
+                  : "";
+                const uw = unk.map((w) => `“${esc(w)}”`).join(", ");
+                return `<article class="icard isgap isunk${cls}" data-key="${esc(key)}"><div class="ich"><h4>${esc(tcase(it))}</h4><span class="icn unk">${T3("Tidak dikenali", "Not recognised", "无法识别")}</span></div><div class="gapmsg"><p class="s">${T3(`Kami tidak mengenali ${uw} sebagai ramuan. Semak ejaan atau cuba nama lain.`, `We don't recognise ${uw} as an ingredient. Check the spelling or try another name.`, `无法将 ${uw} 识别为原料。请检查拼写或换个名称。`)}</p>${sugg ? `<button type="button" class="lnk" data-ingsug="${esc(sugg)}" data-ingfrom="${esc(it)}"><span>${T3("Maksud anda", "Did you mean", "您是不是要找")}: <b>${esc(tcase(sugg))}</b>?</span><span class="ar" aria-hidden="true">→</span></button>` : ""}</div></article>`;
+              }
               if (!n)
-                return `<article class="icard isgap${cls}" data-key="${esc(key)}">${head}<p class="s gapmsg"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5M8.5 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${T3("Belum ada pembekal bersijil dalam data. Laporkan sebagai jurang bekalan.", "No certified supplier in the data yet. Report it as a supply gap.", "数据内尚无认证供应商，可报告为供应缺口。")}</p></article>`;
-              return `<article class="icard${cls}" data-key="${esc(key)}">${head}${r.map(({ b, p }) => `<div class="sp"><div class="spt"><b>${esc(b.name)}</b>${from ? `<span class="km">${dk(km(b, from))}</span>` : ""}</div><p class="spp">${mark(p, ws)}</p><p class="spm">${st(b)} <span>${T3("hingga", "until", "至")} ${fmt(b.exp)}</span> · <span>${esc(b.a)}</span> · ${jk(b)}</p></div>`).join("")}${n > 3 ? `<button type="button" class="more" data-dirq="${esc(it)}">${T3(`Lihat Semua ${n} dalam Semak Sijil Halal`, `See All ${n} in Check Halal Certificate`, `在「查询清真证书」中查看全部 ${n} 家`)} →</button>` : ""}</article>`;
+                return `<article class="icard isgap${cls}" data-key="${esc(key)}">${head}<p class="s gapmsg"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5M8.5 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${T3("Belum ada pembekal bersijil dalam data. Laporkan sebagai jurang bekalan.", "No certified supplier in the data yet. Report it as a supply gap.", "数据内尚无认证供应商，可报告为供应缺口。")}</p>${ingSplitBtn(it)}</article>`;
+              return `<article class="icard${cls}" data-key="${esc(key)}">${head}${r.map(({ b, p }) => `<div class="sp"><div class="spt"><b>${esc(b.name)}</b>${from ? `<span class="km">${dk(km(b, from))}</span>` : ""}</div><p class="spp">${mark(p, ws)}</p><p class="spm">${st(b)} <span>${T3("hingga", "until", "至")} ${fmt(b.exp)}</span> · <span>${esc(b.a)}</span> · ${jk(b)}</p></div>`).join("")}${n > 3 ? `<button type="button" class="more" data-dirq="${esc(it)}">${T3(`Lihat Semua ${n} dalam Semak Sijil Halal`, `See All ${n} in Check Halal Certificate`, `在「查询清真证书」中查看全部 ${n} 家`)} →</button>` : ""}${ingSplitBtn(it)}</article>`;
             })
             .join("");
           setStat();
           out.append(...gone);
           ingLeave(out, oldEls, before);
           ingFlip(out, before);
+          out.querySelectorAll("[data-ingsug]").forEach((b) => b.dataset.ingsug.split(/,\s*/).forEach(ingPrefetch));
+          /* TRIAL disclaimer under the results whenever a card has no supplier */
+          let note = document.getElementById("ingNote");
+          if (!note) {
+            note = document.createElement("p");
+            note.id = "ingNote";
+            note.className = "s ingnote";
+            out.after(note);
+          }
+          const anyGap = !!out.querySelector(".icard.isgap:not(.leaving)");
+          note.hidden = !anyGap;
+          if (anyGap)
+            note.innerHTML = T3(
+              "<b>Percubaan:</b> “Tidak dikenali” bermaksud perkataan itu tiada dalam senarai ramuan biasa kami atau dalam nama produk Direktori Halal JAKIM (4 Dis 2026), jadi ramuan sebenar yang jarang digunakan mungkin tidak dikenali. “Jurang bekalan” hanya bermaksud tiada pembekal bersijil dalam data ini, bukan tiada pembekal langsung.",
+              "<b>Trial:</b> “Not recognised” means the word is not in our list of common ingredients or in any product name in the JAKIM Halal Directory (4 Dec 2026), so a rare but real ingredient may not be recognised. “Supply gap” only means no certified supplier is in this data, not that none exists.",
+              "<b>试行：</b>“无法识别”表示该词不在我们的常见原料清单中，也不在 JAKIM 清真名录（2026年12月4日）的产品名称里，因此少见的真实原料可能无法识别。“供应缺口”仅表示此数据中没有认证供应商，并非完全没有供应商。",
+            );
         }
         function ingLeave(out, oldEls, before) {
           if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -3322,23 +3652,47 @@
           if (matchMedia("(prefers-reduced-motion: reduce)").matches || !before.size) return;
           out.querySelectorAll(".icard[data-key]:not(.leaving):not(.enter)").forEach((c) => {
             const b = before.get(c.dataset.key);
-            if (!b) return;
+            if (!b || c.dataset.key === ingSwapKey) return;
             const a = c.getBoundingClientRect(),
               dx = b.left - a.left,
-              dy = b.top - a.top,
-              sx = b.width / a.width,
-              sy = b.height / a.height;
-            if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return;
+              dy = b.top - a.top;
+            /* slide only: scaling for a size change stretched the text inside the card */
+            if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
             c.animate(
-              [
-                { transformOrigin: "top left", transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
-                { transformOrigin: "top left", transform: "none" },
-              ],
+              [{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }],
               { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" },
             );
           });
         }
         document.getElementById("ingOut").addEventListener("click", (e) => {
+          /* "Did you mean …?": swap that item in the box for the suggestion and search again */
+          const sg = e.target.closest("[data-ingsug]");
+          if (sg) {
+            const from = sg.dataset.ingfrom.trim().toLowerCase(),
+              card = sg.closest(".icard");
+            /* a spelling fix replaces the card in place (same spot, quick fade) instead of one card leaving and another popping in */
+            if (card && !/,/.test(sg.dataset.ingsug)) {
+              ingSwapKey = sg.dataset.ingsug.trim().toLowerCase() + "#1";
+              card.dataset.key = ingSwapKey;
+            }
+            let done = false;
+            ing.value = ing.value
+              .split(/([,，、\n])/)
+              .map((p) => {
+                if (done || p.trim().toLowerCase() !== from) return p;
+                done = true;
+                return p.replace(p.trim(), sg.dataset.ingsug);
+              })
+              .join("");
+            ing.dispatchEvent(new Event("input", { bubbles: true }));
+            clearTimeout(ingIdle);
+            drawIng();
+            const nc = ingSwapKey && document.querySelector(`#ingOut .icard[data-key="${CSS.escape(ingSwapKey)}"]`);
+            if (nc && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+              nc.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+            ingSwapKey = "";
+            return;
+          }
           if (e.target.closest("[data-ingretry]")) {
             PHIT.forEach((v, k) => {
               if (v === PH_ERR) {
@@ -3401,7 +3755,8 @@
           /* no inner scrollbar until the box reaches its 160px cap (Android showed one on a single line) */
           ing.style.overflowY = ing.scrollHeight > 163 ? "auto" : "hidden";
         };
-        let ingIME = false;
+        let ingIME = false,
+          ingIdle;
         ing.addEventListener("compositionstart", () => {
           ingIME = true;
         });
@@ -3425,7 +3780,14 @@
             ing.setSelectionRange(pos, pos);
           }
           ingFit();
+          clearTimeout(ingIdle);
           if (/[,，、;]/.test(e.data || "") || e.inputType === "insertFromPaste") drawIng();
+          /* the last ingredient (no comma after it) is searched once typing pauses, so nobody waits for nothing */
+          else
+            ingIdle = setTimeout(() => {
+              const last = (ingItems().slice(-1)[0] || "").trim();
+              if (last.length >= 3 && ingItems().join("\n") !== ingShown) drawIng();
+            }, 1200);
         });
         ing.addEventListener("blur", () => {
           if (ingItems().length && ingItems().join("\n") !== ingShown) drawIng();
@@ -3479,6 +3841,8 @@
           "Penyelia Halal": ["mus"],
           "Juruaudit Halal Dalaman": ["aud"],
         };
+        /* Recommended (not required by MPPHM 2020) qualifications, shown in the Match Me checklist but not counted in the score */
+        const REC = { "Penyelia Halal": ["hsv"] };
         const COURSE = {
           hec: "Sijil Eksekutif Halal, UTM CFiRST",
           iha: "Sijil Profesional Juruaudit Halal Dalaman, UTM CFiRST × JHDC",
@@ -3525,7 +3889,11 @@
           };
           requestAnimationFrame(step);
         }
-        function drawVac() {
+        function drawVac(e) {
+          /* TRIAL (12 Dec 2026): pressing Match Me plays the checklist (each requirement ticks in, then the bar fills);
+             live edits to the profile update straight away without replaying it */
+          const play = !!(e && (e === true || e.type === "click")) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (play) vacSc = 0;
           const has = [...document.querySelectorAll("#quals input:checked")].map((x) => x.value);
           const me = AREAS[pArea.value],
             ex = +pExp.value || 0,
@@ -3536,11 +3904,37 @@
             k === "dip" ? !dipOK : k === "aud" ? !(has.includes("iha") || has.includes("hec")) : !has.includes(k),
           );
           const sc = Math.round((100 * (req.length - miss.length)) / req.length);
-          const fit = `<div class="item" style="border-color:var(--g2)"><h4>${role}</h4><div style="display:flex;gap:10px;align-items:center;margin:8px 0"><div class="bar" style="flex:1"><i id="vacBar" style="width:${vacSc}%;background:${vacSc >= 100 ? "var(--okc)" : vacSc >= 50 ? "var(--midc)" : "var(--lowc)"}"></i></div><b style="white-space:nowrap" id="vacPct">${vacSc}%</b></div>
+          const qlbl = (k) =>
+            k === "dip"
+              ? qn(Q[1]) + T3(" atau 5 tahun pengalaman", " or 5 years of experience", "或 5 年经验")
+              : k === "aud"
+                ? qn(Q[3])
+                : qn(Q.find((x) => x.k === k));
+          const chk = `<div class="mchk">${req
+            .map(
+              (k) =>
+                `<div class="mq ${miss.includes(k) ? "no" : "ok"}"><span class="mqi" aria-hidden="true">${miss.includes(k) ? "×" : "✓"}</span><span>${qlbl(k)}<span class="vh"> ${miss.includes(k) ? T3("(belum dipenuhi)", "(not yet met)", "（未满足）") : T3("(dipenuhi)", "(met)", "（已满足）")}</span></span></div>`,
+            )
+            .join("")}${(REC[role] || [])
+            .map(
+              (k) =>
+                `<div class="mq rec ${has.includes(k) ? "ok" : "opt"}"><span class="mqi" aria-hidden="true">${has.includes(k) ? "✓" : "+"}</span><span>${qn(Q.find((x) => x.k === k))} <em class="mrec">${T3("Disyorkan", "Recommended", "建议")}</em><span class="vh"> ${T3("(bukan syarat MPPHM)", "(not an MPPHM requirement)", "（非 MPPHM 规定）")}</span></span></div>`,
+            )
+            .join("")}</div>`;
+          const fit = `<div class="item${play ? " mplay" : ""}" style="border-color:var(--g2)"><h4>${role}</h4>${chk}<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><div class="bar" style="flex:1"><i id="vacBar" style="width:${vacSc}%;background:${vacSc >= 100 ? "var(--okc)" : vacSc >= 50 ? "var(--midc)" : "var(--lowc)"}"></i></div><b style="white-space:nowrap" id="vacPct">${vacSc}%</b></div>
  ${role === "Penyelia Halal" && !has.includes("hsv") ? `<small class="s">${L === "en" ? "Recommended (not an MPPHM requirement)" : L === "zh" ? "建议（非 MPPHM 规定）" : "Disyorkan (bukan syarat MPPHM)"}: ${COURSE.hsv}</small><br>` : ""}${miss.length ? `<small><span class="warn">${L === "en" ? "Skill gap" : L === "zh" ? "技能缺口" : "Jurang kemahiran"}:</span> ${miss.map((k) => (k === "mus" ? qn(Q[0]) + (L === "en" ? " (legal requirement)" : L === "zh" ? "（法定要求）" : " (syarat MPPHM)") : `${L === "en" ? "take" : L === "zh" ? "建议修读" : "ambil"} <b>${COURSE[k]}</b>`)).join("; ")}</small>` : `<small class="ok">${L === "en" ? "All halal requirements met" : L === "zh" ? "符合所有清真要求" : "Semua syarat halal dipenuhi"}</small>`}</div>`;
+          const vacGo = () => {
+            if (!play) return vacAnim(sc);
+            const box = document.querySelector("#vac .mplay"),
+              rows = box ? [...box.querySelectorAll(".mq")] : [];
+            rows.forEach((q, i) => setTimeout(() => q.classList.add("on"), 250 + i * 380));
+            const t = 250 + rows.length * 380 + 80;
+            setTimeout(() => vacAnim(sc), t);
+            setTimeout(() => box && box.classList.add("done"), t + 650);
+          };
           if (!me) {
             document.getElementById("vac").innerHTML = fit;
-            vacAnim(sc);
+            vacGo();
             return;
           }
           const r = B.filter((b) => !bad(b))
@@ -3563,7 +3957,7 @@
                     )}</div><small class="s">${L === "en" ? "Halal personnel listed with JAKIM" : L === "zh" ? "JAKIM 登记的清真人员" : "Personel halal tersenarai di JAKIM"}: ${b.o} · ${jk(b)}</small></div>`,
               )
               .join("");
-          vacAnim(sc);
+          vacGo();
         }
         function drawPool() {
           const nOff = B.reduce((a, b) => a + b.o, 0),
@@ -3965,7 +4359,7 @@
           const b = e.target.closest("[data-role2]");
           if (!b) return;
           pRole.value = b.dataset.role2;
-          drawVac();
+          drawVac(true);
           bkGo("bkKerja");
         });
         document.getElementById("matchGo").onclick = drawVac;
@@ -4697,6 +5091,7 @@
             )
             .join("");
           document.getElementById("qs").innerHTML = SUG[lk].map((s) => `<button type="button">${s}</button>`).join("");
+          if (typeof botQsDraw === "function") botQsDraw();
           ingPh();
           document.getElementById("q").placeholder =
             L === "en"
@@ -4935,10 +5330,10 @@
             <p class="axpunch">${T3("Mereka saling memerlukan, tetapi tidak dapat mencari satu sama lain. <b>Halal GeoTracker JS-SEZ menghubungkan mereka.</b>", "The company needs the graduate, but neither can find the other. <b>Halal GeoTracker JS-SEZ connects them.</b>", "企业需要这名毕业生，但双方都找不到对方。<b>Halal GeoTracker JS-SEZ 把他们连接起来。</b>")}</p>
           </div>
 
-          <p class="axsec"><span>01</span>${T3("Masalah", "The problem", "问题")}</p>
+          <p class="axsec"><span>01</span>${T3("Masalah", "The Problem", "问题")}</p>
           <div class="axprob">${prob.map(([i, h, t]) => `<div><span class="axic r">${ico(I[i], 22)}</span><b>${h}</b><p>${t}</p></div>`).join("")}</div>
 
-          <p class="axsec"><span>02</span>${T3("Ini keperluan undang-undang", "This is a legal requirement", "这是法定要求")}</p>
+          <p class="axsec"><span>02</span>${T3("Ini Keperluan Undang-Undang", "This Is a Legal Requirement", "这是法定要求")}</p>
           <div class="axlaw">
             <div class="axrule">
               <div><small>${T3("Syarikat Sederhana & Besar", "Medium & Large Companies", "中大型企业")}</small><b>${T3("Eksekutif Halal + Audit Halal Dalaman", "Halal Executive + Internal Halal Audits", "清真主管 + 内部清真审核")}</b></div>
@@ -4948,10 +5343,10 @@
             <div class="axwarn"><span class="axwi">${ico(I.warn, 24)}</span><div><b>${T3("Tanpa staf halal yang diwajibkan, syarikat tidak dapat memenuhi syarat pensijilan JAKIM.", "Without the required halal staff, a company cannot meet JAKIM's certification requirements.", "没有规定的清真人员，企业就无法满足 JAKIM 的认证要求。")}</b><small>MPPHM 2020, ${T3("Prosedur", "Procedure", "第")} 18(1)(f)${L === "zh" ? "程序" : ""}; MHMS 2020, 5(3)–5(5)</small></div></div>
           </div>
 
-          <p class="axsec"><span>03</span>${T3("Idea: satu peta untuk ekosistem halal Johor", "The idea: one map for Johor's halal ecosystem", "方案：一张柔佛清真生态地图")}</p>
+          <p class="axsec"><span>03</span>${T3("Idea: Satu Peta untuk Ekosistem Halal Johor", "The Idea: One Map for Johor's Halal Ecosystem", "方案：一张柔佛清真生态地图")}</p>
           <div class="axidea">${idea.map(([h, bk, i, t, d]) => `<a class="axi" href="${h}"${bk ? ` data-bk="${bk}"` : ""}><span class="axic">${ico(I[i], 24)}</span><b>${t}</b><span class="axd">${d}</span><span class="axgo">${open} ${ico(I.arr, 16)}</span></a>`).join("")}</div>
 
-          <p class="axsec"><span>04</span>${T3("Mengapa ia menonjol", "Why it stands out", "亮点")}</p>
+          <p class="axsec"><span>04</span>${T3("Mengapa Ia Menonjol", "Why It Stands Out", "亮点")}</p>
           <div class="axcrit">${crit.map(([i, h, t], k) => `<div><span class="axn">0${k + 1}</span><span class="axic r">${ico(I[i], 22)}</span><b>${h}</b><p>${t}</p></div>`).join("")}</div>
 
           <div class="axcta">
@@ -4964,7 +5359,48 @@
            After that the bubble appears only with a question about the section on screen: after ~3 s without scrolling it
            shows for 8 s, then fades; a scroll lets it stay ~2.5 s before fading. Still idle: the next question for that
            section, in random order, once each. Tapping the bubble or the officer opens the assistant with that question typed in. */
+        /* Section-specific questions (revised 12 Dec 2026, lead): one list per part of each page. Every question is one the
+           assistant's knowledge base can answer (website guide, Halal Map guide and figures, MPPHM/MHMS 2020, MIDA, SFA).
+           Used twice: the phone "Try asking" bubble (the part on screen) and the "Questions about this page" buttons in the
+           assistant card (the page's first questions). */
         const ASKQ = [
+          ["#abt", [
+            () => T3("Mengapakah syarikat halal wajib melantik staf halal?", "Why must halal companies appoint halal staff?", "为什么清真企业必须委任清真人员？"),
+            () => T3("Apakah yang boleh saya buat di laman web ini?", "What can I do on this website?", "我可以在这个网站上做什么？"),
+            () => T3("Apakah JS-SEZ?", "What is the JS-SEZ?", "JS-SEZ 是什么？")]],
+          ["#map", [
+            () => T3("Apakah maksud warna pada peta?", "What do the colours on the map mean?", "地图上的颜色代表什么？"),
+            () => T3("Apakah maksud bulatan merah?", "What do the red circles mean?", "红色圆圈代表什么？"),
+            () => T3("Berapakah entri bersijil halal di Johor Bahru?", "How many halal-certified entries are in Johor Bahru?", "新山有多少清真认证条目？"),
+            () => T3("Bagaimanakah cara menyemak sijil halal syarikat?", "How do I check a company's halal certificate?", "如何查询企业的清真证书？")]],
+          ["#gaps", [
+            () => T3("Daerah manakah yang mempunyai jurang logistik halal?", "Which districts have a halal logistics gap?", "哪些县有清真物流缺口？"),
+            () => T3("Apakah maksud jurang logistik halal?", "What does a halal logistics gap mean?", "清真物流缺口是什么意思？")]],
+          ["#skim h2", [
+            () => T3("Di manakah saya boleh menyemak status rasmi sijil halal?", "Where can I check a halal certificate's official status?", "在哪里查询清真证书的官方状态？"),
+            () => T3("Apakah maksud Tindakan pembetulan?", "What does Corrective action mean?", "“纠正期内”是什么意思？"),
+            () => T3("Berapa lamakah tempoh sah sijil halal?", "How long is a halal certificate valid?", "清真证书有效期多久？"),
+            () => T3("Apakah skim pensijilan halal yang ada?", "What halal certification schemes are there?", "清真认证有哪些类别？")]],
+          ["#bahan h2", [
+            () => T3("Bagaimanakah cara mencari pembekal untuk bahan saya?", "How do I find suppliers for my ingredients?", "如何为我的原料寻找供应商？"),
+            () => T3("Apakah maksud Jurang bekalan?", "What does Supply gap mean?", "“供应缺口”是什么意思？"),
+            () => T3("Apakah syarat bahan mentah dalam pensijilan halal?", "What are the rules for raw materials in halal certification?", "清真认证对原料有什么要求？")]],
+          ["#bkPeta", [
+            () => T3("Berapa ramai staf halal perlu dilantik oleh syarikat saya?", "How many halal staff must my company appoint?", "我的公司须委任多少清真人员？"),
+            () => T3("Apakah beza Eksekutif Halal dan Penyelia Halal?", "What is the difference between a Halal Executive and a Halal Supervisor?", "清真主管和清真督导有什么区别？"),
+            () => T3("Bagaimanakah cara meminta hubungan bakat?", "How do I request a talent's contact?", "如何申请联系人才？")]],
+          ["#bkKerjaH", [
+            () => T3("Apakah syarat Eksekutif Halal?", "What does a Halal Executive need?", "清真主管需要什么条件？"),
+            () => T3("Apakah maksud label Mengambil Pekerja?", "What does the Hiring label mean?", "“招聘中”标签是什么意思？"),
+            () => T3("Siapakah yang perlu dilantik oleh syarikat kecil?", "Who must a small company appoint?", "小型企业须委任谁？")]],
+          ["#bkKursusH", [
+            () => T3("Kursus apakah yang diperlukan untuk Eksekutif Halal?", "Which courses does a Halal Executive need?", "清真主管需要哪些课程？"),
+            () => T3("Apakah tugas Juruaudit Halal Dalaman?", "What does an Internal Halal Auditor do?", "内部清真审核员负责什么？"),
+            () => T3("Berapa kerap audit halal dalaman dibuat?", "How often is the internal halal audit done?", "内部清真审核多久进行一次？")]],
+          ["#logistik h2", [
+            () => T3("Bagaimanakah cara mencari penyedia logistik halal?", "How do I find a halal logistics provider?", "如何寻找清真物流服务商？"),
+            () => T3("Apakah skim Perkhidmatan Logistik?", "What is the Logistics services scheme?", "物流服务类别是什么？"),
+            () => T3("Daerah manakah tiada penyedia logistik halal bersijil?", "Which districts have no certified halal logistics provider?", "哪些县没有认证清真物流服务商？")]],
           ["#invJobs", [
             () => T3("Apakah syarat Eksekutif Halal?", "What does a Halal Executive need?", "清真主管需要什么条件？"),
             () => T3("Siapakah yang perlu dilantik oleh syarikat kecil?", "Who must a small company appoint?", "小型企业须委任谁？")]],
@@ -4972,22 +5408,52 @@
             () => T3("Apakah insentif cukai JS-SEZ?", "What are the JS-SEZ tax incentives?", "JS-SEZ 有哪些税务优惠？"),
             () => T3("Apakah IMFC-J?", "What is IMFC-J?", "IMFC-J 是什么？")]],
           ["#invSeekH", [
-            () => T3("Bagaimanakah syarikat disenaraikan di sini?", "How are companies listed here?", "企业如何在这里上榜？"),
-            () => T3("Bagaimanakah cara menyatakan minat terhadap syarikat?", "How do I express interest in a company?", "如何表达对企业的兴趣？")]],
+            () => T3("Bagaimanakah cara menyatakan minat terhadap syarikat?", "How do I express interest in a company?", "如何表达对企业的兴趣？"),
+            () => T3("Bagaimanakah syarikat saya boleh disenaraikan untuk pelabur?", "How can my company be listed for investors?", "我的公司如何列入投资者名单？")]],
           ["#invBuyH", [
             () => T3("Bagaimanakah cara mendaftar untuk mengeksport makanan ke China?", "How do I register to export food to China?", "如何注册向中国出口食品？"),
             () => T3("Apakah CIFER?", "What is CIFER?", "CIFER 是什么？")]],
           ["#invStepsH", [
             () => T3("Bagaimanakah cara memohon sijil halal (SPHM)?", "How do I apply for halal certification (SPHM)?", "如何申请清真认证（SPHM）？"),
             () => T3("Berapa lamakah tempoh sah sijil halal?", "How long is a halal certificate valid?", "清真证书有效期多久？")]],
-          ["#gaps", [
-            () => T3("Daerah manakah yang mempunyai jurang logistik halal?", "Which districts have a halal logistics gap?", "哪些县有清真物流缺口？"),
-            () => T3("Apakah maksud jurang logistik halal?", "What does a halal logistics gap mean?", "清真物流缺口是什么意思？")]],
-          ["#map", [
-            () => T3("Apakah maksud warna pada peta?", "What do the colours on the map mean?", "地图上的颜色代表什么？"),
-            () => T3("Apakah maksud bulatan merah?", "What do the red circles mean?", "红色圆圈代表什么？"),
-            () => T3("Bagaimanakah cara menyemak sijil halal syarikat?", "How do I check a company's halal certificate?", "如何查询企业的清真证书？")]],
+          ["#team h2", [
+            () => T3("Dari manakah data laman ini?", "Where does this website's data come from?", "本网站的数据来自哪里？"),
+            () => T3("Apakah yang boleh saya buat di laman web ini?", "What can I do on this website?", "我可以在这个网站上做什么？")]],
+          ["#ctc", [
+            () => T3("Bagaimanakah syarikat saya boleh disenaraikan untuk pelabur?", "How can my company be listed for investors?", "我的公司如何列入投资者名单？"),
+            () => T3("Bagaimanakah cara meminta hubungan bakat?", "How do I request a talent's contact?", "如何申请联系人才？"),
+            () => T3("Dari manakah data laman ini?", "Where does this website's data come from?", "本网站的数据来自哪里？")]],
         ];
+        /* "Questions about this page" buttons in the assistant card: up to 4, taken in turn from each visible part of the page */
+        function botQsDraw() {
+          const box = document.getElementById("botQs"),
+            pg = document.querySelector("main .mod.on");
+          if (!box) return;
+          const lists = pg
+            ? ASKQ.filter((q) => {
+                const el = pg.querySelector(q[0]);
+                return el && (el.offsetParent || !pg.offsetParent);
+              }).map((q) => q[1])
+            : [];
+          const out = [];
+          for (let i = 0; out.length < 4 && lists.some((l) => l[i]); i++)
+            lists.forEach((l) => {
+              if (l[i] && out.length < 4) {
+                const s = l[i]();
+                if (!out.includes(s)) out.push(s);
+              }
+            });
+          box.hidden = !out.length;
+          box.innerHTML = out.length
+            ? `<p>${T3("Soalan tentang halaman ini", "Questions about this page", "关于本页的问题")}</p><div class="chips">${out
+                .map((s) => `<button type="button">${esc(s)}</button>`)
+                .join("")}</div>`
+            : "";
+        }
+        document.getElementById("botQs").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) botFill(b.textContent);
+        });
         /* per-section queue: questions in random order, each shown once while the visitor stays in that section;
            it refills when they move to another section and come back, or leave the page and return */
         let askSec = "",
@@ -5003,7 +5469,8 @@
           askHide,
           askFade = false,
           askQ = "";
-        const askPhone = matchMedia("(max-width:700px)");
+        /* the bubble shows wherever the officer button is visible (all pages on phones; pages without the chat card on computers) */
+        const askPhone = { get matches() { return getComputedStyle(botFab).display !== "none"; } };
         function askOff(delay) {
           clearTimeout(askHide);
           askHide = setTimeout(() => {
@@ -5022,7 +5489,8 @@
           let hit = null,
             best = -Infinity;
           ASKQ.forEach((q) => {
-            const el = document.querySelector("main .mod.on " + q[0]);
+            const pg = document.querySelector("main .mod.on"),
+              el = pg && pg.querySelector(q[0]);
             if (!el || !el.offsetParent) return;
             const t = el.getBoundingClientRect().top;
             if (t <= mid && t > best) {
@@ -5034,7 +5502,7 @@
         }
         function askTry() {
           clearTimeout(askIdle);
-          if (!askPhone.matches || !botSheet.hidden || !document.querySelector("#pelabur.on, #peta.on")) return;
+          if (!askPhone.matches || !botSheet.hidden || document.body.classList.contains("home") || !document.querySelector("main .mod.on")) return;
           if (!botFab.classList.contains("seen")) {
             /* the "Any questions?" intro is still up: try again shortly */
             clearTimeout(askIdle);
@@ -5407,9 +5875,9 @@
               <div><h2>${T3("Hubungi Kami", "Contact Us", "联系我们")}</h2><p class="lead">${T3("Ada soalan tentang bakat halal, jawatan atau kerjasama? Hubungi pasukan Halal GeoTracker JS-SEZ.", "Questions about halal talent, vacancies or working with us? Get in touch with the Halal GeoTracker JS-SEZ team.", "关于清真人才、职位或合作有疑问？欢迎联系 Halal GeoTracker JS-SEZ 团队。")}</p></div>
             </div>
             <div class="ctcgrid">
-              <div class="ctci"><span class="axic">${ic('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</span><small>${T3("Alamat", "Address", "地址")}</small><b>${CONTACT.addr}</b><a href="${maps}" target="_blank" rel="noopener">${T3("Buka di Google Maps", "Open in Google Maps", "在 Google 地图中打开")} ↗</a></div>
-              <div class="ctci"><span class="axic">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}</span><small>${T3("E-mel", "E-mail", "电邮")}</small><b>${CONTACT.mail}</b><a href="mailto:${CONTACT.mail}">${T3("Hantar e-mel", "Send an e-mail", "发送电邮")} →</a></div>
-              <div class="ctci"><span class="axic">${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</span><small>${T3("Telefon", "Phone", "电话")}</small><b>${CONTACT.telShow}</b><a href="tel:${CONTACT.tel}">${T3("Telefon kami", "Call us", "致电我们")} →</a></div>
+              <div class="ctci"><span class="axic">${ic('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</span><small>${T3("Alamat", "Address", "地址")}</small><b>${CONTACT.addr}</b><a class="ext" href="${maps}" target="_blank" rel="noopener">${T3("Buka di Google Maps", "Open in Google Maps", "在 Google 地图中打开")} <span class="ar">↗</span></a></div>
+              <div class="ctci"><span class="axic">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}</span><small>${T3("E-mel", "E-mail", "电邮")}</small><b>${CONTACT.mail}</b><a href="mailto:${CONTACT.mail}">${T3("Hantar e-mel", "Send an e-mail", "发送电邮")} <span class="ar">→</span></a></div>
+              <div class="ctci"><span class="axic">${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</span><small>${T3("Telefon", "Phone", "电话")}</small><b>${CONTACT.telShow}</b><a href="tel:${CONTACT.tel}">${T3("Telefon kami", "Call us", "致电我们")} <span class="ar">→</span></a></div>
             </div>`;
         }
         function drawTL() {
@@ -6091,13 +6559,14 @@
           botCard = document.getElementById("botCard"),
           botInv = botCard.parentNode;
         let botHome = botInv;
-        /* One Botpress chat, shown on two pages: under the Halal Map legend and in Investor Gateway.
-           Moving the card keeps the chat (the phone sheet already moves it the same way). */
+        /* One Botpress chat. On computers it is a card under the Halal Map legend and beside Investor Gateway; everywhere
+           else (and on phones) the bubble opens it in a panel. Moving the card keeps the chat. */
         function botPlace(id) {
           const to = id === "peta" ? document.getElementById("mapBot") : botInv;
           botHome = to;
           botCard.classList.toggle("onmap", id === "peta");
           if (!botCard.classList.contains("insheet") && botCard.parentNode !== to) to.prepend(botCard);
+          setTimeout(botQsDraw);
         }
         try {
           if (sessionStorage.getItem("botSeen")) botFab.classList.add("seen", "seen0");
@@ -6135,6 +6604,7 @@
           (o ? document.getElementById("botX") : botFab).focus({ preventScroll: true });
         }
         botFab.addEventListener("click", () => {
+          bpLoad(); /* About waits before loading the chat: opening the panel loads it at once */
           const q = askQ;
           askOff();
           botOpen(true);
@@ -6145,9 +6615,7 @@
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape" && !botSheet.hidden) botOpen(false);
         });
-        matchMedia("(max-width:700px)").addEventListener("change", (q) => {
-          if (!q.matches) botOpen(false);
-        });
+        matchMedia("(max-width:700px)").addEventListener("change", () => botOpen(false));
         addEventListener("hashchange", () => botOpen(false));
         const invTab = document.getElementById("invTab"),
           invMenu = document.getElementById("invMenu");
@@ -6191,6 +6659,7 @@
           const s = document.getElementById("bakat");
           s.dataset.view = v;
           bkPath(v);
+          setTimeout(botQsDraw);
           s.querySelectorAll(".bksw [data-bview]").forEach((b) => {
             b.classList.toggle("on", b.dataset.bview === v);
             b.setAttribute("aria-pressed", b.dataset.bview === v);
@@ -6622,14 +7091,16 @@
           /* tap, click or any key skips the splash */
           const skip = () => {
             if (!document.documentElement.classList.contains("splash") || !sp) return;
-            sp.style.animation = "splOut .45s cubic-bezier(.7,0,.84,0) forwards";
+            sp.style.animation = "splOut .4s ease forwards";
             const hw = document.querySelector("#home .wrap");
-            if (hw) hw.style.animation = "none";
+            if (hw) hw.style.animation = "heroIn .4s ease both";
+            /* skipped: the home logo's dot-to-pin animation starts now instead of after the full splash */
+            if (document.body.classList.contains("home")) lgPlay(undefined, 150);
           };
           sp && sp.addEventListener("click", skip);
           addEventListener("keydown", skip, { once: true });
         }
-        if (document.body.classList.contains("home")) lgPlay(undefined, SPLASH ? 5100 : 0);
+        if (document.body.classList.contains("home")) lgPlay(undefined, SPLASH ? 3100 : 0);
         addEventListener("hashchange", () => {
           if (document.body.classList.contains("home")) lgPlay();
         });
@@ -6638,10 +7109,110 @@
           const go = () => (/^#about$/.test(location.hash) ? setTimeout(bpLoad, 9000) : bpLoad());
           "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1500);
         });
+        /* Cards rise into place, one after another, when a page opens (reduced motion: no animation, see .rise CSS).
+           Only cards in the first screenful animate; the class comes off afterwards so hover lifts still work. */
+        /* Investor Gateway timeline: each step draws in as it scrolls into view (CSS #steps.tlw). Replays on each visit;
+           steps re-drawn for a language change are watched too. */
+        const stepsBox = document.getElementById("steps");
+        const stepsIO =
+          "IntersectionObserver" in window
+            ? new IntersectionObserver(
+                (es) =>
+                  es.forEach((e) => {
+                    /* in view, or already scrolled past (a jump from the sub-menu): show it */
+                    if (!e.isIntersecting && (e.boundingClientRect.top > 0 || !e.boundingClientRect.height)) return;
+                    e.target.classList.add("in");
+                    stepsIO.unobserve(e.target);
+                  }),
+                { rootMargin: "0px 0px -12% 0px" },
+              )
+            : null;
+        function stepsWatch(replay) {
+          if (!stepsIO || !stepsBox || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          stepsBox.classList.add("tlw");
+          stepsBox.querySelectorAll(".step").forEach((s) => {
+            if (replay) s.classList.remove("in");
+            if (!s.classList.contains("in")) stepsIO.observe(s);
+          });
+        }
+        if (stepsBox) new MutationObserver(() => stepsWatch(false)).observe(stepsBox, { childList: true });
+        /* Home figures count up from 0 when they come into view (after the splash), each time Home is opened */
+        const hStatsBox = document.getElementById("hStats");
+        function countUp() {
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          hStatsBox.querySelectorAll("b").forEach((b) => {
+            const end = parseInt(b.textContent.replace(/,/g, ""), 10);
+            if (!(end > 0)) return;
+            const t0 = performance.now(),
+              dur = 1300;
+            const tick = (now) => {
+              const k = Math.min(1, (now - t0) / dur),
+                e = 1 - Math.pow(1 - k, 3);
+              b.textContent = Math.round(end * e).toLocaleString("en");
+              if (k < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        }
+        const hStatsIO =
+          "IntersectionObserver" in window && hStatsBox
+            ? new IntersectionObserver(
+                (es) => {
+                  if (!es.some((e) => e.isIntersecting)) return;
+                  if (document.documentElement.classList.contains("splash") || !document.body.classList.contains("home")) return;
+                  hStatsIO.unobserve(hStatsBox);
+                  countUp();
+                },
+                { threshold: 0.4 },
+              )
+            : null;
+        const hStatsArm = () => {
+          if (!hStatsIO) return;
+          hStatsIO.unobserve(hStatsBox);
+          hStatsIO.observe(hStatsBox);
+        };
+        hStatsArm();
+        addEventListener("hashchange", () =>
+          setTimeout(() => {
+            if (document.body.classList.contains("home")) hStatsArm();
+          }),
+        );
+        /* the splash hides the figures at first: count once it has gone */
+        new MutationObserver(() => {
+          if (!document.documentElement.classList.contains("splash")) hStatsArm();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+        function riseCards(id) {
+          const pg = document.getElementById(id);
+          if (!pg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          /* highlighter stroke under the page title, replayed each time the page opens */
+          const h = pg.querySelector("h2");
+          if (h) {
+            h.classList.remove("hlw");
+            void h.offsetWidth;
+            h.classList.add("hlw");
+          }
+          requestAnimationFrame(() => {
+            let i = 0;
+            pg.querySelectorAll(".ctci,.mem,.axprob>div,.axcrit>div,a.axi,.stat,.invcards>*,.invwhy>*,.wi,.seekc,.card:not(#botCard):not(.tpanel)").forEach((el) => {
+              const r = el.getBoundingClientRect();
+              if (!r.height || r.top > innerHeight || i > 11) return;
+              el.style.setProperty("--ri", i++);
+              el.classList.remove("rise");
+              void el.offsetWidth;
+              el.classList.add("rise");
+              const end = (e) => {
+                if (e.target !== el || e.animationName !== "riseIn") return;
+                el.classList.remove("rise");
+                el.removeEventListener("animationend", end);
+              };
+              el.addEventListener("animationend", end);
+            });
+          });
+        }
         function show(id) {
-          if (id === "pelabur" || id === "peta") bpLoad();
           if (!document.getElementById(id)) id = "peta";
-          if (id === "peta" || id === "pelabur") botPlace(id);
+          if (id !== "about") bpLoad(); /* About loads it after its story animation (see the load handler) */
+          botPlace(id);
           document.body.classList.remove("home");
           document.querySelectorAll("main .mod").forEach((x) => x.classList.toggle("on", x.id === id));
           document
@@ -6653,7 +7224,7 @@
               initMap();
               if (GEO) drawDist(fellBack);
               drawMap(fZone.value !== "" || fSch.value !== "");
-            } else setTimeout(() => lmap.invalidateSize(), 30);
+            } else setTimeout(() => lmap.invalidateSize({ animate: false }), 30);
           }
           if (id === "bakat") {
             let rNow = ROLE_NOW;
@@ -6677,8 +7248,8 @@
               aboutWatch();
             }
           }
-          if (id === "pelabur" || id === "peta") {
-            /* "Any questions?" intro bubble plays every time the visitor opens Investor Gateway or the Halal Map */
+          {
+            /* "Any questions?" intro bubble plays every time the visitor opens a page */
             const f = document.getElementById("botFab"),
               say = document.getElementById("botSay");
             clearTimeout(show.bubT);
@@ -6687,9 +7258,11 @@
             say.style.animation = "none";
             void say.offsetWidth;
             say.style.animation = "";
-            show.bubT = setTimeout(() => f.classList.add("seen"), 6600);
+            show.bubT = setTimeout(() => f.classList.add("seen"), 8400); /* intro bubble pops up ~2.4 s after the page opens (CSS), stays ~5.5 s */
           }
           askMode();
+          riseCards(id);
+          if (id === "pelabur") stepsWatch(true);
           if (id === "pelabur" && invNext) {
             const t = invNext;
             invNext = null;
